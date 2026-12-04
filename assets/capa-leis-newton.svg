@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+  <defs>
+    <linearGradient id="bgNewt" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090d16"/>
+      <stop offset="50%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="400" fill="url(#bgNewt)"/>
+  <!-- Subtle Grid -->
+  <g stroke="#334155" stroke-width="1" opacity="0.35">
+    <line x1="0" y1="80" x2="600" y2="80"/>
+    <line x1="0" y1="160" x2="600" y2="160"/>
+    <line x1="0" y1="240" x2="600" y2="240"/>
+    <line x1="0" y1="320" x2="600" y2="320"/>
+    <line x1="120" y1="0" x2="120" y2="400"/>
+    <line x1="240" y1="0" x2="240" y2="400"/>
+    <line x1="360" y1="0" x2="360" y2="400"/>
+    <line x1="480" y1="0" x2="480" y2="400"/>
+  </g>
+
+  <!-- Inclined Plane Triangle -->
+  <polygon points="80,310 520,310 520,115" fill="#1e293b" stroke="#64748b" stroke-width="3"/>
+  <!-- Angle Arc theta -->
+  <path d="M 165 310 A 85 85 0 0 0 158 275" fill="none" stroke="#fbbf24" stroke-width="3"/>
+  <text x="182" y="298" fill="#fbbf24" font-family="Georgia, serif" font-size="22" font-style="italic" font-weight="bold">θ</text>
+
+  <!-- Rotated coordinate group aligned with ramp (angle ~ -23.9 deg) -->
+  <g transform="translate(300, 212) rotate(-23.9)">
+    <!-- Block on Ramp -->
+    <rect x="-45" y="-64" width="90" height="64" rx="8" fill="#3b82f6" stroke="#93c5fd" stroke-width="3"/>
+    <text x="0" y="-26" fill="#ffffff" font-family="sans-serif" font-size="20" font-weight="bold" text-anchor="middle">m</text>
+
+    <!-- Normal Force N (upward perpendicular) -->
+    <line x1="0" y1="-64" x2="0" y2="-142" stroke="#34d399" stroke-width="4.5" stroke-linecap="round"/>
+    <polygon points="0,-152 -8,-136 8,-136" fill="#34d399"/>
+    <text x="18" y="-132" fill="#6ee7b7" font-family="monospace" font-size="20" font-weight="bold">N</text>
+
+    <!-- Applied Force F_ap (up the ramp) -->
+    <line x1="45" y1="-32" x2="145" y2="-32" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>
+    <polygon points="157,-32 139,-41 139,-23" fill="#38bdf8"/>
+    <text x="115" y="-48" fill="#7dd3fc" font-family="monospace" font-size="20" font-weight="bold">F_ap</text>
+
+    <!-- Friction Force f_at (down the ramp) -->
+    <line x1="-45" y1="-16" x2="-125" y2="-16" stroke="#f97316" stroke-width="4.5" stroke-linecap="round"/>
+    <polygon points="-137,-16 -119,-25 -119,-7" fill="#f97316"/>
+    <text x="-105" y="-32" fill="#fdba74" font-family="monospace" font-size="19" font-weight="bold">f_at</text>
+  </g>
+
+  <!-- Weight P (strictly vertical downward from block center at ~(287, 183)) -->
+  <line x1="287" y1="183" x2="287" y2="292" stroke="#f43f5e" stroke-width="4.5" stroke-linecap="round"/>
+  <polygon points="287,304 279,286 295,286" fill="#f43f5e"/>
+  <text x="306" y="288" fill="#fda4af" font-family="monospace" font-size="20" font-weight="bold">P = m·g</text>
+
+  <!-- Formula Banner -->
+  <rect x="75" y="330" width="450" height="50" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="300" y="362" fill="#f8fafc" font-family="Georgia, serif" font-size="22" font-style="italic" text-anchor="middle">F_R = m · a   |   f_at = μ · N   |   P_x = P · sen θ</text>
+</svg>

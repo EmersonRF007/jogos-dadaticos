@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+  <defs>
+    <linearGradient id="bgDom" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="50%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#312e81"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="400" fill="url(#bgDom)"/>
+  <!-- Function Banner -->
+  <rect x="70" y="48" width="460" height="105" rx="20" fill="#1e293b" stroke="#818cf8" stroke-width="2"/>
+  <text x="300" y="84" fill="#a5b4fc" font-family="sans-serif" font-size="14" font-weight="bold" text-anchor="middle">CONDIÇÃO DE EXISTÊNCIA (DOMÍNIO ℝ)</text>
+  <text x="300" y="128" fill="#ffffff" font-family="Georgia, serif" font-size="34" font-style="italic" text-anchor="middle">f(x) = log_(x - 2)(10 - 2x)</text>
+
+  <!-- Number line visualization -->
+  <line x1="70" y1="230" x2="530" y2="230" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
+  <!-- Highlighted valid interval (2, 5) -->
+  <line x1="180" y1="230" x2="430" y2="230" stroke="#34d399" stroke-width="8"/>
+  <!-- Open circles at x=2, x=3 (base != 1), x=5 -->
+  <circle cx="180" cy="230" r="11" fill="#0f172a" stroke="#34d399" stroke-width="4"/>
+  <circle cx="290" cy="230" r="11" fill="#0f172a" stroke="#f87171" stroke-width="4"/>
+  <circle cx="430" cy="230" r="11" fill="#0f172a" stroke="#34d399" stroke-width="4"/>
+  <text x="180" y="268" fill="#e2e8f0" font-family="monospace" font-size="20" font-weight="bold" text-anchor="middle">2</text>
+  <text x="290" y="268" fill="#fca5a5" font-family="monospace" font-size="20" font-weight="bold" text-anchor="middle">3 ≠</text>
+  <text x="430" y="268" fill="#e2e8f0" font-family="monospace" font-size="20" font-weight="bold" text-anchor="middle">5</text>
+
+  <!-- Rules Pills -->
+  <rect x="85" y="305" width="430" height="54" rx="14" fill="#0f172a" stroke="#6366f1" stroke-width="1.5"/>
+  <text x="300" y="339" fill="#c7d2fe" font-family="monospace" font-size="21" font-weight="bold" text-anchor="middle">CE = { x ∈ ℝ | x &gt; 2  e  x &lt; 5  e  x ≠ 3 }</text>
+</svg>

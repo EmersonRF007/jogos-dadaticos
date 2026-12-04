@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+  <defs>
+    <linearGradient id="bgPratica" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="55%" stop-color="#172554"/>
+      <stop offset="100%" stop-color="#0f3d5e"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="400" fill="url(#bgPratica)"/>
+  <circle cx="510" cy="80" r="140" fill="#3b82f6" opacity="0.12"/>
+  <circle cx="90" cy="330" r="160" fill="#06b6d4" opacity="0.1"/>
+  <!-- Cards showing log properties -->
+  <rect x="55" y="55" width="230" height="115" rx="18" fill="#1e293b" stroke="#3b82f6" stroke-width="2"/>
+  <text x="170" y="98" fill="#93c5fd" font-family="sans-serif" font-size="14" font-weight="bold" text-anchor="middle">DEFINIÇÃO</text>
+  <text x="170" y="138" fill="#ffffff" font-family="Georgia, serif" font-size="26" font-style="italic" text-anchor="middle">log_b(a) = x ⇔ b^x = a</text>
+
+  <rect x="315" y="55" width="230" height="115" rx="18" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="430" y="98" fill="#7dd3fc" font-family="sans-serif" font-size="14" font-weight="bold" text-anchor="middle">PRODUTO E POTÊNCIA</text>
+  <text x="430" y="138" fill="#ffffff" font-family="Georgia, serif" font-size="24" font-style="italic" text-anchor="middle">log(a·b) = log a + log b</text>
+
+  <rect x="110" y="205" width="380" height="140" rx="22" fill="#0f172a" stroke="#60a5fa" stroke-width="2.5"/>
+  <text x="300" y="250" fill="#fbbf24" font-family="monospace" font-size="18" font-weight="bold" text-anchor="middle">★ DESAFIO PROGRESSIVO ★</text>
+  <text x="300" y="295" fill="#f8fafc" font-family="Georgia, serif" font-size="34" font-weight="bold" text-anchor="middle">log₂(64) + log₃(81) = 10</text>
+  <text x="300" y="328" fill="#94a3b8" font-family="sans-serif" font-size="14" text-anchor="middle">Resolva passo a passo com dicas e níveis de dificuldade</text>
+</svg>
