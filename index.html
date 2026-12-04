@@ -1,53 +1,207 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hub de Jogos Educacionais</title>
+    <title>Hub de Jogos Didáticos | Física & Matemática</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- Cabeçalho com imagem de fundo -->
+    <!-- Barra de Topo -->
+    <nav class="top-navbar">
+        <div class="nav-container">
+            <div class="brand">
+                <span class="brand-icon" aria-hidden="true">⚛️</span>
+                <div>
+                    <span class="brand-title">Laboratório Didático</span>
+                    <span class="brand-subtitle">Jogos & Simuladores de Física e Matemática</span>
+                </div>
+            </div>
+            <div class="nav-actions">
+                <button type="button" id="btnResetProgress" class="btn-ghost" title="Limpar histórico de atividades praticadas">
+                    ↺ Resetar Histórico
+                </button>
+                <button type="button" id="btnThemeToggle" class="btn-theme" aria-label="Alternar tema claro ou escuro">
+                    <span id="themeIcon">☀️</span>
+                    <span id="themeLabel">Modo Claro</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Cabeçalho Hero -->
     <header class="hero-header">
-        <div class="hero-overlay"></div>
         <div class="header-content">
-            <h1>Jogos Educacionais</h1>
-            <p>Selecione um jogo abaixo para iniciar a atividade</p>
+            <div class="hero-badge">Ensino Fundamental (5º ao 9º Ano) & Ensino Médio (BNCC)</div>
+            <h1>Explore Conceitos na Prática</h1>
+            <p>Simuladores interativos e desafios gamificados organizados por área, série de introdução curricular e tópico específico.</p>
+            
             <div class="search-container">
-                <input type="text" id="searchInput" placeholder="Buscar jogo pelo nome...">
+                <span class="search-icon" aria-hidden="true">🔍</span>
+                <input type="text" id="searchInput" placeholder="Buscar jogo por título, série (ex: 6º ano, 1º ano EM), código BNCC ou assunto..." autocomplete="off">
+                <button type="button" id="btnClearSearch" class="btn-clear-search hidden" aria-label="Limpar busca">✕</button>
+            </div>
+
+            <!-- Painel de Estatísticas Rápidas -->
+            <div class="stats-bar" id="statsBar">
+                <div class="stat-pill">
+                    <span class="stat-value" id="statTotal">11</span>
+                    <span class="stat-label">Jogos Ativos</span>
+                </div>
+                <div class="stat-pill">
+                    <span class="stat-value" id="statSeries">3</span>
+                    <span class="stat-label">Séries de 1º Contato</span>
+                </div>
+                <div class="stat-pill">
+                    <span class="stat-value" id="statPraticados">0</span>
+                    <span class="stat-label">Já Praticados</span>
+                </div>
+                <div class="stat-pill">
+                    <span class="stat-value" id="statFavoritos">0</span>
+                    <span class="stat-label">Favoritos</span>
+                </div>
             </div>
         </div>
     </header>
 
-    <main>
+    <main class="main-container" id="mainCatalog">
         <!-- Sistema de Filtros -->
-        <section class="filters-section">
-            
-            <!-- Filtro de Área do Conhecimento -->
-            <div class="filter-group">
-                <span class="filter-label">Área do Conhecimento:</span>
-                <div id="areaContainer" class="filter-buttons">
-                    <!-- Botões de área injetados via JS -->
+        <section class="filters-section" aria-label="Filtros de busca">
+            <!-- Linha 1: Área e Status -->
+            <div class="filters-row">
+                <div class="filter-group">
+                    <span class="filter-label">Área do Conhecimento:</span>
+                    <div id="areaContainer" class="filter-buttons"></div>
+                </div>
+
+                <div class="filter-group">
+                    <span class="filter-label">Exibir:</span>
+                    <div id="statusContainer" class="filter-buttons"></div>
                 </div>
             </div>
 
-            <!-- Filtro de Tags (dinâmico baseado na área) -->
-            <div class="filter-group">
-                <span class="filter-label">Assuntos:</span>
-                <div id="tagContainer" class="filter-buttons">
-                    <!-- Botões de tags injetados via JS -->
+            <!-- Linha 2: Filtro por Série / Turma (1º Contato vs Revisão) -->
+            <div class="filter-block">
+                <div class="filter-block-header">
+                    <div class="filter-title-wrap">
+                        <span class="filter-label">Série / Turma:</span>
+                        <span class="filter-hint" id="turmaModeHint">Filtrando pela turma em que o conteúdo é visto em 1ª mão</span>
+                    </div>
+                    <label class="toggle-revisao" for="chkIncluirRevisao" title="Quando ativado, exibe também jogos indicados como revisão ou aprofundamento para a turma selecionada">
+                        <input type="checkbox" id="chkIncluirRevisao">
+                        <span>Incluir turmas de revisão/aprofundamento</span>
+                    </label>
                 </div>
+                <div id="turmaContainer" class="filter-buttons"></div>
             </div>
 
+            <!-- Linha 3: Filtro de Assuntos / Tópicos com Pesquisa Interna e Exibir Menos/Mais -->
+            <div class="filter-block filter-block-tags">
+                <div class="filter-block-header">
+                    <div class="filter-title-wrap">
+                        <span class="filter-label">Assuntos & Tópicos:</span>
+                        <span id="tagCountBadge" class="tag-total-badge">0 tópicos</span>
+                    </div>
+                    <div class="tags-controls">
+                        <div class="tag-search-wrap">
+                            <span class="tag-search-icon" aria-hidden="true">🔎</span>
+                            <input type="text" id="tagSearchInput" class="tag-search-input" placeholder="Pesquisar tópico..." autocomplete="off">
+                            <button type="button" id="btnClearTagSearch" class="btn-clear-tag-search hidden" aria-label="Limpar busca de tópico">✕</button>
+                        </div>
+                        <button type="button" id="btnToggleTagsExpand" class="btn-toggle-tags">
+                            Mostrar todos
+                        </button>
+                    </div>
+                </div>
+                <div id="tagContainer" class="filter-buttons"></div>
+            </div>
+
+            <!-- Barra de Resumo de Resultados, Ordenação e Limite por Página -->
+            <div class="results-toolbar">
+                <p id="resultsCount" class="results-count">Mostrando todos os jogos</p>
+                <div class="toolbar-controls">
+                    <div class="sort-control">
+                        <label for="perPageSelect">Itens por página:</label>
+                        <select id="perPageSelect" class="sort-select"></select>
+                    </div>
+                    <div class="sort-control">
+                        <label for="sortSelect">Ordenar por:</label>
+                        <select id="sortSelect" class="sort-select">
+                            <option value="padrao">Ordem Recomendada</option>
+                            <option value="turma">Série / Ano Escolar</option>
+                            <option value="az">Ordem Alfabética (A–Z)</option>
+                            <option value="area">Área do Conhecimento</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
         </section>
 
         <!-- Vitrine de Jogos -->
-        <section class="games-section">
-            <div id="gamesGrid" class="games-grid">
-                <!-- Os cards dos jogos serão injetados aqui pelo JavaScript -->
-            </div>
+        <section class="games-section" aria-label="Lista de jogos educacionais">
+            <div id="gamesGrid" class="games-grid"></div>
+
+            <!-- Barra de Paginação -->
+            <nav id="paginationBar" class="pagination-bar" aria-label="Paginação de jogos">
+                <div class="pagination-info" id="paginationInfo">Página 1 de 1</div>
+                <div class="pagination-controls" id="paginationControls"></div>
+            </nav>
         </section>
     </main>
+
+    <!-- Modal de Ficha Pedagógica / Detalhes do Jogo -->
+    <div id="gameModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-card">
+            <div class="modal-header">
+                <div>
+                    <span id="modalAreaBadge" class="card-area-badge">Matemática</span>
+                    <h2 id="modalTitle" class="modal-title">Título do Jogo</h2>
+                </div>
+                <button type="button" id="btnCloseModal" class="btn-close-modal" aria-label="Fechar janela">✕</button>
+            </div>
+            <div class="modal-body">
+                <p id="modalDesc" class="modal-desc"></p>
+                <div class="modal-meta-grid">
+                    <div class="meta-box">
+                        <span class="meta-label">Série (1º Contato)</span>
+                        <strong id="modalNivel" class="meta-val"></strong>
+                    </div>
+                    <div class="meta-box">
+                        <span class="meta-label">Revisão / Outras Turmas</span>
+                        <strong id="modalRevisao" class="meta-val"></strong>
+                    </div>
+                    <div class="meta-box">
+                        <span class="meta-label">Habilidades BNCC</span>
+                        <strong id="modalBncc" class="meta-val"></strong>
+                    </div>
+                    <div class="meta-box">
+                        <span class="meta-label">Tempo Estimado</span>
+                        <strong id="modalTempo" class="meta-val"></strong>
+                    </div>
+                    <div class="meta-box">
+                        <span class="meta-label">Modo de Uso</span>
+                        <strong id="modalModo" class="meta-val"></strong>
+                    </div>
+                </div>
+                <div class="modal-section">
+                    <h3>Objetivos Pedagógicos & Habilidades</h3>
+                    <ul id="modalObjetivos" class="modal-list"></ul>
+                </div>
+                <div class="modal-section">
+                    <h3>Tópicos Abordados</h3>
+                    <div id="modalTags" class="card-tags"></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" id="btnModalCancel" class="btn-secondary">Fechar</button>
+                <button type="button" id="btnModalLaunch" class="btn-jogar modal-launch-btn">Iniciar Atividade →</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <p>Hub de Jogos Didáticos • Desenvolvido para o ensino interativo de Física e Matemática • Alinhado à BNCC</p>
+    </footer>
 
     <script src="script.js"></script>
 </body>
