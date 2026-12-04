@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mercadinho dos Descontos (5º Ano EF)</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --panel: #111827;
+    --panel2: #1e293b;
+    --text: #f8fafc;
+    --muted: #cbd5e1;
+    --accent: #10b981;
+    --accent-hover: #059669;
+    --blue: #38bdf8;
+    --amber: #fbbf24;
+    --bad: #ef4444;
+    --border: #334155;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    background: radial-gradient(circle at 15% 0%, rgba(16, 185, 129, 0.14), transparent 45%),
+                radial-gradient(circle at 85% 100%, rgba(251, 191, 36, 0.1), transparent 45%),
+                linear-gradient(180deg, #0f172a, #111827);
+    color: var(--text);
+    display: flex;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .app {
+    width: min(1080px, 100%);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .home-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.96rem;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: rgba(30, 41, 59, 0.8);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .home-link:hover { color: #fff; border-color: var(--accent); }
+
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .btn-pill {
+    background: var(--panel2);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.86rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-pill:hover { color: #fff; border-color: var(--accent); }
+
+  header { text-align: center; margin-bottom: 18px; }
+  .grade-pill {
+    display: inline-block;
+    background: rgba(16, 185, 129, 0.16);
+    color: #6ee7b7;
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  h1 { margin: 0; font-size: clamp(1.6rem, 3.5vw, 2.3rem); color: #ffffff; }
+  .subtitle { color: var(--muted); font-size: 1rem; margin: 6px 0 14px; }
+
+  .level-bar {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .btn-level {
+    background: var(--panel);
+    color: var(--muted);
+    border: 1.5px solid var(--border);
+    padding: 9px 16px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-level:hover { border-color: var(--accent); color: #fff; }
+  .btn-level.active {
+    background: rgba(16, 185, 129, 0.2);
+    border-color: var(--accent);
+    color: #6ee7b7;
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.25);
+  }
+
+  .hud {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .hud-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    text-align: center;
+  }
+  .hud-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #94a3b8;
+    margin-bottom: 2px;
+  }
+  .hud-val { font-size: 1.35rem; font-weight: 800; }
+  .hud-val.score { color: var(--amber); }
+  .hud-val.clients { color: var(--accent); }
+  .hud-val.streak { color: var(--blue); }
+  .hud-val.errors { color: var(--bad); }
+
+  .main-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.05fr;
+    gap: 18px;
+    align-items: start;
+  }
+
+  .panel-box {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+  }
+
+  /* Carrinho e Cupom do Cliente */
+  .client-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .client-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(56, 189, 248, 0.16);
+    border: 2px solid rgba(56, 189, 248, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.65rem;
+    flex-shrink: 0;
+  }
+  .client-speech {
+    font-size: 0.94rem;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+  .client-speech strong { color: #ffffff; }
+
+  .receipt-paper {
+    background: #f8fafc;
+    color: #0f172a;
+    border-radius: 12px;
+    padding: 16px;
+    border-top: 6px solid var(--accent);
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.06);
+  }
+  .receipt-title {
+    text-align: center;
+    font-weight: 800;
+    font-size: 0.9rem;
+    letter-spacing: 0.06em;
+    color: #065f46;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    border-bottom: 2px dashed #cbd5e1;
+  }
+  .item-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 0.95rem;
+  }
+  .item-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+  }
+  .item-emoji { font-size: 1.35rem; }
+  .item-price {
+    font-family: monospace;
+    font-weight: 700;
+    color: #334155;
+    font-size: 0.95rem;
+  }
+
+  .coupon-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fef3c7;
+    border: 2px dashed #f59e0b;
+    color: #92400e;
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    font-weight: 800;
+    font-size: 0.95rem;
+  }
+  .coupon-pct {
+    background: #f59e0b;
+    color: #ffffff;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 1rem;
+  }
+
+  .payment-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #e0f2fe;
+    border: 1.5px solid #38bdf8;
+    color: #0369a1;
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-weight: 800;
+    font-size: 0.96rem;
+  }
+
+  /* Painel da Caixa Registradora */
+  .register-title {
+    margin: 0 0 14px 0;
+    font-size: 1.15rem;
+    color: var(--accent);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .calc-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .field-row {
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .field-row label {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .field-input-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .currency-prefix {
+    font-weight: 800;
+    color: var(--accent);
+    font-family: monospace;
+    font-size: 1rem;
+  }
+  .field-input-wrap input {
+    width: 115px;
+    background: #0f172a;
+    border: 2px solid var(--border);
+    color: #ffffff;
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-family: monospace;
+    font-size: 1.08rem;
+    font-weight: 800;
+    text-align: right;
+    outline: none;
+  }
+  .field-input-wrap input:focus { border-color: var(--accent); }
+  .field-row.hidden { display: none; }
+
+  /* Bandeja de Dinheiro (Notas e Moedas do Real) */
+  .tray-box {
+    background: rgba(15, 23, 42, 0.7);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 14px;
+  }
+  .tray-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 0.86rem;
+    color: var(--muted);
+  }
+  .tray-total {
+    font-family: monospace;
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--amber);
+  }
+  .money-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .btn-money {
+    border: 1.5px solid transparent;
+    border-radius: 8px;
+    padding: 8px 4px;
+    font-family: monospace;
+    font-weight: 800;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: transform 0.15s ease, filter 0.15s ease;
+    color: #ffffff;
+  }
+  .btn-money:hover { transform: translateY(-2px); filter: brightness(1.12); }
+  .btn-money:active { transform: scale(0.96); }
+  .note-50 { background: #b45309; border-color: #fcd34d; }
+  .note-20 { background: #ca8a04; border-color: #fef08a; }
+  .note-10 { background: #be123c; border-color: #fda4af; }
+  .note-5  { background: #7e22ce; border-color: #d8b4fe; }
+  .note-2  { background: #0369a1; border-color: #7dd3fc; }
+  .coin-100 { background: #d97706; border-color: #fde68a; border-radius: 999px; }
+  .coin-50  { background: #475569; border-color: #cbd5e1; border-radius: 999px; }
+  .coin-25  { background: #92400e; border-color: #fdba74; border-radius: 999px; }
+  .coin-10  { background: #78350f; border-color: #fcd34d; border-radius: 999px; }
+  .coin-05  { background: #7c2d12; border-color: #fb923c; border-radius: 999px; }
+
+  .tray-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .tray-chips {
+    font-size: 0.78rem;
+    color: #94a3b8;
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .btn-clear-tray {
+    background: #334155;
+    color: #f8fafc;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-clear-tray:hover { background: #475569; }
+
+  .hint-box {
+    display: none;
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    color: #e0f2fe;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    line-height: 1.45;
+    margin-bottom: 12px;
+  }
+  .hint-box.show { display: block; }
+
+  .action-buttons {
+    display: flex;
+    gap: 10px;
+  }
+  .btn-primary {
+    flex: 1;
+    background: var(--accent);
+    color: #052e16;
+    border: none;
+    padding: 13px 16px;
+    border-radius: 10px;
+    font-size: 1.02rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-primary:hover { background: var(--accent-hover); color: #ffffff; }
+  .btn-hint {
+    background: var(--panel2);
+    color: var(--blue);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    padding: 13px 14px;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-hint:hover { background: rgba(56, 189, 248, 0.16); }
+
+  .feedback {
+    display: none;
+    margin-top: 14px;
+    border-radius: 12px;
+    padding: 16px;
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+  .feedback.show { display: block; }
+  .feedback.success {
+    background: rgba(16, 185, 129, 0.14);
+    border: 1.5px solid rgba(16, 185, 129, 0.45);
+  }
+  .feedback.error {
+    background: rgba(239, 68, 68, 0.12);
+    border: 1.5px solid rgba(239, 68, 68, 0.45);
+  }
+  .feedback h3 { margin: 0 0 8px 0; font-size: 1.1rem; }
+  .feedback.success h3 { color: #6ee7b7; }
+  .feedback.error h3 { color: #fca5a5; }
+
+  .step-box {
+    background: #0f172a;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-top: 10px;
+    font-family: monospace;
+    font-size: 0.88rem;
+    color: #e2e8f0;
+    line-height: 1.65;
+  }
+  .step-box strong { color: var(--amber); }
+
+  @media (max-width: 860px) {
+    .main-grid { grid-template-columns: 1fr; }
+    .hud { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 480px) {
+    .money-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <div class="top-bar">
+    <a href="../../index.html" class="home-link" id="home-link-el"><span>←</span> Voltar para Home</a>
+    <div class="top-actions">
+      <button type="button" class="btn-pill" id="btn-mute">🔊 Som Ativo</button>
+      <button type="button" class="btn-pill" id="btn-new-client">↻ Trocar Cliente</button>
+    </div>
+  </div>
+
+  <header>
+    <div class="grade-pill">5º Ano EF • BNCC EF05MA06 / EF05MA07 / EF05MA08</div>
+    <h1>🛒 Mercadinho dos Descontos</h1>
+    <div class="subtitle">Atenda os clientes calculando somas em reais, descontos em porcentagem e o troco exato!</div>
+  </header>
+
+  <div class="level-bar" role="tablist" aria-label="Níveis do Mercadinho">
+    <button type="button" class="btn-level active" data-level="1">Nível 1: Caixa Rápido (Decimais e Troco)</button>
+    <button type="button" class="btn-level" data-level="2">Nível 2: Dia de Promoção (Descontos %)</button>
+    <button type="button" class="btn-level" data-level="3">Nível 3: Gerente (Tudo + Bandeja de Troco)</button>
+  </div>
+
+  <section class="hud">
+    <div class="hud-card"><div class="hud-label">Pontuação</div><div class="hud-val score" id="hud-score">0</div></div>
+    <div class="hud-card"><div class="hud-label">Clientes Atendidos</div><div class="hud-val clients" id="hud-clients">0</div></div>
+    <div class="hud-card"><div class="hud-label">Sequência</div><div class="hud-val streak" id="hud-streak">0 🔥</div></div>
+    <div class="hud-card"><div class="hud-label">Erros</div><div class="hud-val errors" id="hud-errors">0</div></div>
+  </section>
+
+  <main class="main-grid">
+    <!-- Lado Esquerdo: Carrinho e Cupom do Cliente -->
+    <section class="panel-box">
+      <div class="client-header">
+        <div class="client-avatar" id="client-avatar">🧑🏽‍🎓</div>
+        <div class="client-speech" id="client-speech">
+          Olá! Quero passar estes produtos no caixa, por favor!
+        </div>
+      </div>
+
+      <div class="receipt-paper">
+        <div class="receipt-title">LISTA DE COMPRAS DO CLIENTE</div>
+        <div class="item-list" id="cart-items"></div>
+
+        <div class="coupon-banner" id="coupon-banner" style="display: none;">
+          <span>🏷️ Cupom de Desconto aplicado:</span>
+          <span class="coupon-pct" id="coupon-pct">-25%</span>
+        </div>
+
+        <div class="payment-banner" id="payment-banner">
+          <span>💵 Cliente pagou com:</span>
+          <span id="payment-amount">R$ 20,00</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lado Direito: Caixa Registradora e Bandeja de Troco -->
+    <section class="panel-box">
+      <h2 class="register-title">
+        <span>🖥️ Caixa Registradora</span>
+        <span style="font-size:0.8rem; color:#94a3b8; font-weight:600;">Use vírgula ou ponto (ex: 7,50)</span>
+      </h2>
+
+      <div class="calc-fields">
+        <div class="field-row" id="row-subtotal">
+          <label for="in-subtotal">1. Subtotal dos Produtos:</label>
+          <div class="field-input-wrap">
+            <span class="currency-prefix">R$</span>
+            <input type="text" inputmode="decimal" id="in-subtotal" placeholder="0,00" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="field-row" id="row-discount">
+          <label for="in-discount" id="lbl-discount">2. Valor do Desconto:</label>
+          <div class="field-input-wrap">
+            <span class="currency-prefix">R$</span>
+            <input type="text" inputmode="decimal" id="in-discount" placeholder="0,00" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="field-row" id="row-final">
+          <label for="in-final">3. Total a Pagar (com desconto):</label>
+          <div class="field-input-wrap">
+            <span class="currency-prefix">R$</span>
+            <input type="text" inputmode="decimal" id="in-final" placeholder="0,00" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="field-row" id="row-change">
+          <label for="in-change" id="lbl-change">Troco a Devolver:</label>
+          <div class="field-input-wrap">
+            <span class="currency-prefix">R$</span>
+            <input type="text" inputmode="decimal" id="in-change" placeholder="0,00" autocomplete="off">
+          </div>
+        </div>
+      </div>
+
+      <!-- Bandeja de Notas e Moedas para Montar o Troco -->
+      <div class="tray-box" id="tray-box">
+        <div class="tray-header">
+          <span>💰 Clique nas notas/moedas para preencher o troco:</span>
+          <span class="tray-total" id="tray-total">R$ 0,00</span>
+        </div>
+        <div class="money-grid">
+          <button type="button" class="btn-money note-50" data-cents="5000">R$ 50</button>
+          <button type="button" class="btn-money note-20" data-cents="2000">R$ 20</button>
+          <button type="button" class="btn-money note-10" data-cents="1000">R$ 10</button>
+          <button type="button" class="btn-money note-5"  data-cents="500">R$ 5</button>
+          <button type="button" class="btn-money note-2"  data-cents="200">R$ 2</button>
+          <button type="button" class="btn-money coin-100" data-cents="100">R$ 1,00</button>
+          <button type="button" class="btn-money coin-50"  data-cents="50">R$ 0,50</button>
+          <button type="button" class="btn-money coin-25"  data-cents="25">R$ 0,25</button>
+        </div>
+        <div class="tray-footer">
+          <span class="tray-chips" id="tray-chips">Nenhuma nota ou moeda selecionada</span>
+          <button type="button" class="btn-clear-tray" id="btn-clear-tray">Limpar Troco</button>
+        </div>
+      </div>
+
+      <div class="hint-box" id="hint-box"></div>
+
+      <div class="action-buttons">
+        <button type="button" class="btn-hint" id="btn-hint">💡 Dica</button>
+        <button type="button" class="btn-primary" id="btn-submit">Fechar Compra ✓</button>
+      </div>
+
+      <div class="feedback" id="feedback"></div>
+    </section>
+  </main>
+</div>
+
+<script>
+"use strict";
+
+// Produtos com preços em centavos (inteiros exatos evitam erros de ponto flutuante)
+const PRODUCTS = [
+  { name: "Suco Natural", emoji: "🧃", priceCents: 400 },
+  { name: "Maçã (pacote)", emoji: "🍎", priceCents: 600 },
+  { name: "Pão Integral", emoji: "🥖", priceCents: 500 },
+  { name: "Leite (1L)", emoji: "🥛", priceCents: 450 },
+  { name: "Bolo de Cenoura", emoji: "🍰", priceCents: 800 },
+  { name: "Biscoito Caseiro", emoji: "🍪", priceCents: 350 },
+  { name: "Queijo Minas", emoji: "🧀", priceCents: 1200 },
+  { name: "Caderno Escolar", emoji: "📓", priceCents: 1000 },
+  { name: "Caixa de Lápis", emoji: "✏️", priceCents: 800 },
+  { name: "Iogurte", emoji: "🥤", priceCents: 250 }
+];
+
+const CLIENTS = [
+  { name: "Lucas", avatar: "👦🏽" },
+  { name: "Marina", avatar: "👧🏻" },
+  { name: "Dona Rosa", avatar: "👵🏾" },
+  { name: "Prof. Carlos", avatar: "👨🏻‍🏫" },
+  { name: "Bia", avatar: "👧🏾" },
+  { name: "Seu João", avatar: "👨🏽‍🌾" }
+];
+
+const state = {
+  level: 1,
+  score: 0,
+  clients: 0,
+  streak: 0,
+  errors: 0,
+  roundPhase: "playing", // "playing" | "feedback"
+  cart: [],
+  subtotalCents: 0,
+  discountPct: 0,
+  discountCents: 0,
+  finalCents: 0,
+  paidCents: 0,
+  changeCents: 0,
+  trayCents: 0,
+  trayItems: [],
+  muted: false,
+  audioCtx: null
+};
+
+const DOM = {
+  score: document.getElementById("hud-score"),
+  clients: document.getElementById("hud-clients"),
+  streak: document.getElementById("hud-streak"),
+  errors: document.getElementById("hud-errors"),
+  clientAvatar: document.getElementById("client-avatar"),
+  clientSpeech: document.getElementById("client-speech"),
+  cartItems: document.getElementById("cart-items"),
+  couponBanner: document.getElementById("coupon-banner"),
+  couponPct: document.getElementById("coupon-pct"),
+  paymentAmount: document.getElementById("payment-amount"),
+  rowSubtotal: document.getElementById("row-subtotal"),
+  rowDiscount: document.getElementById("row-discount"),
+  rowFinal: document.getElementById("row-final"),
+  rowChange: document.getElementById("row-change"),
+  lblDiscount: document.getElementById("lbl-discount"),
+  lblChange: document.getElementById("lbl-change"),
+  inSubtotal: document.getElementById("in-subtotal"),
+  inDiscount: document.getElementById("in-discount"),
+  inFinal: document.getElementById("in-final"),
+  inChange: document.getElementById("in-change"),
+  trayTotal: document.getElementById("tray-total"),
+  trayChips: document.getElementById("tray-chips"),
+  btnClearTray: document.getElementById("btn-clear-tray"),
+  hintBox: document.getElementById("hint-box"),
+  btnHint: document.getElementById("btn-hint"),
+  btnSubmit: document.getElementById("btn-submit"),
+  feedback: document.getElementById("feedback"),
+  btnMute: document.getElementById("btn-mute"),
+  btnNewClient: document.getElementById("btn-new-client")
+};
+
+function fmtBRL(cents) {
+  return (cents / 100).toFixed(2).replace(".", ",");
+}
+
+function parseCents(str) {
+  const clean = String(str || "").trim().replace("R$", "").replace(/\s+/g, "").replace(",", ".");
+  if (clean === "") return NaN;
+  const val = parseFloat(clean);
+  if (isNaN(val)) return NaN;
+  return Math.round(val * 100);
+}
+
+function pick(arr) {
+  return arr[Math.floor(Math.random() * arr.length)];
+}
+
+// Web Audio API
+function playTone(freq, dur, type = "sine") {
+  if (state.muted) return;
+  try {
+    if (!state.audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      state.audioCtx = new AC();
+    }
+    if (state.audioCtx.state === "suspended") state.audioCtx.resume();
+    const osc = state.audioCtx.createOscillator();
+    const gain = state.audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, state.audioCtx.currentTime);
+    gain.gain.setValueAtTime(0.08, state.audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, state.audioCtx.currentTime + dur);
+    osc.connect(gain);
+    gain.connect(state.audioCtx.destination);
+    osc.start();
+    osc.stop(state.audioCtx.currentTime + dur);
+  } catch (e) {}
+}
+
+function sfxCoin() { playTone(880, 0.08, "sine"); }
+function sfxCashRegister() {
+  playTone(587.33, 0.1, "triangle");
+  setTimeout(() => playTone(880, 0.22, "triangle"), 100);
+}
+function sfxError() {
+  playTone(210, 0.18, "sawtooth");
+  setTimeout(() => playTone(170, 0.22, "sawtooth"), 150);
+}
+
+// Gera uma compra garantidamente "amigável" para o 5º ano (múltiplos limpos de R$ 0,25)
+function generateClientRound() {
+  state.roundPhase = "playing";
+  state.trayCents = 0;
+  state.trayItems = [];
+
+  const client = pick(CLIENTS);
+  DOM.clientAvatar.textContent = client.avatar;
+
+  // Escolhe porcentagem conforme o nível
+  if (state.level === 1) {
+    state.discountPct = 0;
+  } else if (state.level === 2) {
+    state.discountPct = pick([10, 25, 50]);
+  } else {
+    state.discountPct = pick([10, 20, 25, 50]);
+  }
+
+  // Sorteia 2 ou 3 itens garantindo que o desconto seja exato em múltiplos de 25 centavos
+  let valid = false;
+  let attempts = 0;
+  while (!valid && attempts < 100) {
+    attempts++;
+    const numItems = state.level === 1 ? 2 : pick([2, 3]);
+    const pool = [...PRODUCTS].sort(() => Math.random() - 0.5).slice(0, numItems);
+    const cart = pool.map(prod => {
+      const qty = state.level === 1 ? pick([1, 2]) : pick([1, 2, 3]);
+      return { ...prod, qty, lineTotal: prod.priceCents * qty };
+    });
+    const subtotal = cart.reduce((acc, it) => acc + it.lineTotal, 0);
+    const discRaw = (subtotal * state.discountPct) / 100;
+
+    // Garante que desconto é exato e múltiplo de 25 centavos (para dar troco na bandeja)
+    if (Number.isInteger(discRaw) && discRaw % 25 === 0 && subtotal <= 6000) {
+      state.cart = cart;
+      state.subtotalCents = subtotal;
+      state.discountCents = discRaw;
+      state.finalCents = subtotal - discRaw;
+      valid = true;
+    }
+  }
+
+  // Escolhe uma cédula de pagamento imediatamente acima do Total Final
+  const bills = [1000, 2000, 3000, 4000, 5000, 7000, 10000];
+  state.paidCents = bills.find(b => b >= state.finalCents) || 10000;
+  state.changeCents = state.paidCents - state.finalCents;
+
+  // Fala contextualizada do cliente
+  DOM.clientSpeech.innerHTML = state.discountPct > 0
+    ? `<strong>${client.name}:</strong> "Oi! Trouxe meu cupom de <strong>${state.discountPct}% de desconto</strong>. Vou pagar com <strong>R$ ${fmtBRL(state.paidCents)}</strong>!"`
+    : `<strong>${client.name}:</strong> "Bom dia! Pode passar estes itens? Vou pagar com <strong>R$ ${fmtBRL(state.paidCents)}</strong>."`;
+
+  // Renderizar carrinho
+  DOM.cartItems.innerHTML = state.cart.map(it => `
+    <div class="cart-item">
+      <span class="item-left">
+        <span class="item-emoji">${it.emoji}</span>
+        <span>${it.qty}x ${it.name}</span>
+      </span>
+      <span class="item-price">R$ ${fmtBRL(it.priceCents)} cada</span>
+    </div>
+  `).join("");
+
+  if (state.discountPct > 0) {
+    DOM.couponBanner.style.display = "flex";
+    DOM.couponPct.textContent = `-${state.discountPct}%`;
+    DOM.rowDiscount.classList.remove("hidden");
+    DOM.rowFinal.classList.remove("hidden");
+    DOM.lblDiscount.textContent = `2. Desconto (${state.discountPct}%):`;
+    DOM.lblChange.textContent = "4. Troco a Devolver:";
+  } else {
+    DOM.couponBanner.style.display = "none";
+    DOM.rowDiscount.classList.add("hidden");
+    DOM.rowFinal.classList.add("hidden");
+    DOM.lblChange.textContent = "2. Troco a Devolver:";
+  }
+
+  DOM.paymentAmount.textContent = `R$ ${fmtBRL(state.paidCents)}`;
+
+  // Limpar campos e feedback
+  [DOM.inSubtotal, DOM.inDiscount, DOM.inFinal, DOM.inChange].forEach(el => {
+    el.value = "";
+    el.disabled = false;
+  });
+  updateTrayUI();
+  DOM.hintBox.classList.remove("show");
+  DOM.feedback.className = "feedback";
+  DOM.feedback.innerHTML = "";
+  DOM.btnSubmit.textContent = "Fechar Compra ✓";
+  DOM.inSubtotal.focus();
+}
+
+function updateTrayUI() {
+  DOM.trayTotal.textContent = `R$ ${fmtBRL(state.trayCents)}`;
+  if (state.trayItems.length === 0) {
+    DOM.trayChips.textContent = "Nenhuma nota ou moeda selecionada";
+  } else {
+    DOM.trayChips.textContent = "Separado: " + state.trayItems.map(c => `R$ ${fmtBRL(c)}`).join(" + ");
+  }
+}
+
+function addMoneyToTray(cents) {
+  if (state.roundPhase !== "playing") return;
+  sfxCoin();
+  state.trayCents += cents;
+  state.trayItems.push(cents);
+  updateTrayUI();
+  DOM.inChange.value = fmtBRL(state.trayCents);
+}
+
+function clearTray() {
+  if (state.roundPhase !== "playing") return;
+  state.trayCents = 0;
+  state.trayItems = [];
+  updateTrayUI();
+  DOM.inChange.value = "";
+}
+
+function showHint() {
+  let pctTip = "";
+  if (state.discountPct === 50) pctTip = "Para calcular <strong>50%</strong>, basta dividir o subtotal por <strong>2</strong> (metade).";
+  else if (state.discountPct === 25) pctTip = "Para calcular <strong>25%</strong>, divida o subtotal por <strong>4</strong> (metade da metade).";
+  else if (state.discountPct === 10) pctTip = "Para calcular <strong>10%</strong>, divida o subtotal por <strong>10</strong> (basta andar a vírgula uma casa para a esquerda).";
+  else if (state.discountPct === 20) pctTip = "Para calcular <strong>20%</strong>, ache 10% (divida por 10) e multiplique por <strong>2</strong> (ou divida por 5).";
+  else pctTip = "Multiplique a quantidade pelo preço de cada item, some tudo e subtraia do valor pago pelo cliente para achar o troco.";
+
+  DOM.hintBox.innerHTML = `<strong>💡 Dica do Caixa:</strong> ${pctTip}`;
+  DOM.hintBox.classList.toggle("show");
+}
+
+function buildResolutionSteps() {
+  const lines = state.cart.map(it =>
+    `• ${it.qty} &times; R$ ${fmtBRL(it.priceCents)} (${it.name}) = R$ ${fmtBRL(it.lineTotal)}`
+  ).join("<br>");
+
+  let html = `<strong>1) Subtotal:</strong><br>${lines}<br>Subtotal = <strong>R$ ${fmtBRL(state.subtotalCents)}</strong>`;
+  if (state.discountPct > 0) {
+    html += `<br><strong>2) Desconto (${state.discountPct}%):</strong> ${state.discountPct}% de R$ ${fmtBRL(state.subtotalCents)} = <strong>R$ ${fmtBRL(state.discountCents)}</strong>`;
+    html += `<br><strong>3) Total com Desconto:</strong> R$ ${fmtBRL(state.subtotalCents)} - R$ ${fmtBRL(state.discountCents)} = <strong>R$ ${fmtBRL(state.finalCents)}</strong>`;
+    html += `<br><strong>4) Troco:</strong> R$ ${fmtBRL(state.paidCents)} - R$ ${fmtBRL(state.finalCents)} = <strong>R$ ${fmtBRL(state.changeCents)}</strong>`;
+  } else {
+    html += `<br><strong>2) Troco:</strong> R$ ${fmtBRL(state.paidCents)} - R$ ${fmtBRL(state.finalCents)} = <strong>R$ ${fmtBRL(state.changeCents)}</strong>`;
+  }
+  return html;
+}
+
+function checkTransaction() {
+  if (state.roundPhase === "feedback") {
+    generateClientRound();
+    return;
+  }
+
+  const uSub = parseCents(DOM.inSubtotal.value);
+  const uChg = parseCents(DOM.inChange.value);
+  const hasDisc = state.discountPct > 0;
+  const uDisc = hasDisc ? parseCents(DOM.inDiscount.value) : 0;
+  const uFin = hasDisc ? parseCents(DOM.inFinal.value) : uSub;
+
+  if (isNaN(uSub) || isNaN(uChg) || (hasDisc && (isNaN(uDisc) || isNaN(uFin)))) {
+    sfxError();
+    DOM.feedback.className = "feedback show error";
+    DOM.feedback.innerHTML = `<h3>⚠️ Preencha todos os campos do caixa!</h3>Digite os valores em reais (ex.: 12,50) ou clique nas notas e moedas para preencher o troco.`;
+    return;
+  }
+
+  const okSub = uSub === state.subtotalCents;
+  const okDisc = !hasDisc || uDisc === state.discountCents;
+  const okFin = !hasDisc || uFin === state.finalCents;
+  const okChg = uChg === state.changeCents;
+
+  state.roundPhase = "feedback";
+  [DOM.inSubtotal, DOM.inDiscount, DOM.inFinal, DOM.inChange].forEach(el => el.disabled = true);
+
+  if (okSub && okDisc && okFin && okChg) {
+    const pts = state.level * 100;
+    state.score += pts;
+    state.clients++;
+    state.streak++;
+    sfxCashRegister();
+
+    DOM.feedback.className = "feedback show success";
+    DOM.feedback.innerHTML = `
+      <h3>✓ Compra Fechada com Perfeição! (+${pts} pts)</h3>
+      O cliente ficou muito satisfeito com o atendimento exato no caixa!
+      <div class="step-box">${buildResolutionSteps()}</div>
+    `;
+  } else {
+    state.errors++;
+    state.streak = 0;
+    sfxError();
+
+    const wrongFields = [];
+    if (!okSub) wrongFields.push("Subtotal");
+    if (!okDisc) wrongFields.push("Desconto");
+    if (!okFin) wrongFields.push("Total com Desconto");
+    if (!okChg) wrongFields.push("Troco");
+
+    DOM.feedback.className = "feedback show error";
+    DOM.feedback.innerHTML = `
+      <h3>✗ Ops! Confira os campos: ${wrongFields.join(", ")}</h3>
+      Veja o passo a passo completo do cupom fiscal abaixo:
+      <div class="step-box">${buildResolutionSteps()}</div>
+    `;
+  }
+
+  DOM.score.textContent = String(state.score);
+  DOM.clients.textContent = String(state.clients);
+  DOM.streak.textContent = `${state.streak} 🔥`;
+  DOM.errors.textContent = String(state.errors);
+  DOM.btnSubmit.textContent = "Próximo Cliente ➔";
+  DOM.btnSubmit.focus();
+}
+
+// Event Listeners
+document.querySelectorAll(".btn-level").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".btn-level").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    state.level = parseInt(btn.dataset.level, 10);
+    generateClientRound();
+  });
+});
+
+document.querySelectorAll(".btn-money").forEach(btn => {
+  btn.addEventListener("click", () => addMoneyToTray(parseInt(btn.dataset.cents, 10)));
+});
+
+DOM.btnClearTray.addEventListener("click", clearTray);
+DOM.btnHint.addEventListener("click", showHint);
+DOM.btnSubmit.addEventListener("click", checkTransaction);
+DOM.btnNewClient.addEventListener("click", generateClientRound);
+DOM.btnMute.addEventListener("click", () => {
+  state.muted = !state.muted;
+  DOM.btnMute.textContent = state.muted ? "🔇 Som Mudo" : "🔊 Som Ativo";
+});
+
+[DOM.inSubtotal, DOM.inDiscount, DOM.inFinal, DOM.inChange].forEach(inp => {
+  inp.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") checkTransaction();
+  });
+});
+
+window.addEventListener("load", generateClientRound);
+</script>
+</body>
+</html>

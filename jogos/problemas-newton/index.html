@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Problemas de Leis de Newton (Estilo ENEM)</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --panel: #111827;
+    --panel2: #1f2937;
+    --text: #f8fafc;
+    --muted: #cbd5e1;
+    --accent: #f59e0b;
+    --accent-hover: #d97706;
+    --blue: #38bdf8;
+    --good: #22c55e;
+    --bad: #ef4444;
+    --border: #334155;
+    --enem-bg: #f8fafc;
+    --enem-text: #1e293b;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    background: linear-gradient(180deg, #0f172a, #111827);
+    color: var(--text);
+    display: flex;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .app {
+    width: min(860px, 100%);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .home-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: rgba(30, 41, 59, 0.7);
+    border: 1px solid var(--border);
+    transition: all 0.2s;
+  }
+  .home-link:hover { color: #fff; border-color: var(--accent); }
+
+  .topic-filter {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--panel);
+    padding: 6px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+  .topic-filter label {
+    font-size: 0.85rem;
+    color: #94a3b8;
+    font-weight: 600;
+  }
+  .topic-filter select {
+    background: var(--panel2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    outline: none;
+    cursor: pointer;
+  }
+  .topic-filter select:focus { border-color: var(--accent); }
+
+  header { text-align: center; margin-bottom: 20px; }
+  h1 { margin: 0; font-size: clamp(1.75rem, 4vw, 2.4rem); color: var(--accent); }
+  .subtitle { color: var(--muted); font-size: 1.05rem; margin: 6px 0 0; }
+
+  .hud {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.12);
+  }
+  .label {
+    color: #94a3b8;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 4px;
+  }
+  .value { font-weight: 800; font-size: 1.45rem; }
+  .value.score { color: var(--accent); }
+  .value.good { color: var(--good); }
+  .value.bad { color: var(--bad); }
+  .value.streak { color: var(--blue); }
+
+  .game-panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+  }
+
+  .enem-card {
+    background: var(--enem-bg);
+    color: var(--enem-text);
+    border-radius: 12px;
+    padding: 22px 24px;
+    margin-bottom: 20px;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.05);
+    border-left: 6px solid var(--accent);
+  }
+
+  .enem-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .enem-badge {
+    background: #fef3c7;
+    color: #b45309;
+    border: 1px solid #fcd34d;
+    font-size: 0.76rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 999px;
+    letter-spacing: 0.04em;
+  }
+  .enem-topic-tag {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #475569;
+    background: #e2e8f0;
+    padding: 3px 10px;
+    border-radius: 6px;
+  }
+
+  .question-text {
+    font-size: 1.1rem;
+    line-height: 1.62;
+    margin-bottom: 16px;
+  }
+
+  .diagram-box {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 10px;
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .diagram-box svg {
+    max-width: 100%;
+    height: auto;
+    max-height: 165px;
+  }
+
+  .data-box {
+    background: #e2e8f0;
+    border: 1px dashed #64748b;
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-family: monospace;
+    font-size: 0.96rem;
+    color: #1e293b;
+    font-weight: 600;
+  }
+
+  .controls-row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+
+  input[type="number"] {
+    flex: 1;
+    background: var(--panel2);
+    border: 2px solid var(--border);
+    color: var(--text);
+    padding: 14px;
+    border-radius: 10px;
+    outline: none;
+    font-weight: bold;
+    font-size: 1.2rem;
+    transition: 0.2s;
+  }
+  input[type="number"]:focus { border-color: var(--accent); }
+
+  .unit {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--accent);
+    min-width: 52px;
+    text-align: center;
+    background: var(--panel2);
+    padding: 14px 10px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+
+  .btn-submit {
+    background: var(--accent);
+    color: #0f172a;
+    border: 0;
+    padding: 14px 24px;
+    border-radius: 10px;
+    font-size: 1.05rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .btn-submit:hover { background: var(--accent-hover); color: #fff; }
+
+  .btn-hint {
+    background: var(--panel2);
+    color: var(--blue);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    padding: 14px 16px;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .btn-hint:hover { background: rgba(56, 189, 248, 0.15); }
+
+  .hint-box {
+    display: none;
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    color: #e0f2fe;
+    padding: 12px 16px;
+    border-radius: 10px;
+    margin-bottom: 14px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+  .hint-box.show { display: block; animation: fadeIn 0.25s ease; }
+
+  .feedback {
+    border-radius: 10px;
+    padding: 20px;
+    font-size: 1.02rem;
+    line-height: 1.6;
+    display: none;
+    margin-top: 10px;
+  }
+  .feedback.show { display: block; animation: fadeIn 0.3s ease; }
+  .feedback.success {
+    background: rgba(34, 197, 94, 0.1);
+    border: 1px solid rgba(34, 197, 94, 0.28);
+  }
+  .feedback.error {
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.28);
+  }
+
+  .feedback h3 { margin: 0 0 10px 0; font-size: 1.22rem; }
+  .feedback.success h3 { color: var(--good); }
+  .feedback.error h3 { color: var(--bad); }
+
+  .step-box {
+    background: #0f172a;
+    border-radius: 8px;
+    padding: 14px 16px;
+    font-family: monospace;
+    margin-top: 12px;
+    border: 1px solid var(--border);
+    color: #cbd5e1;
+    line-height: 1.65;
+  }
+  .step-box strong { color: var(--accent); }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+  @media (max-width: 650px) {
+    .hud { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .controls-row { flex-direction: column; align-items: stretch; }
+    .unit { text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <div class="top-bar">
+    <a href="../../index.html" class="home-link" id="home-link-el"><span>←</span> Voltar para Home</a>
+    <div class="topic-filter">
+      <label for="topic-select">Filtrar Assunto:</label>
+      <select id="topic-select">
+        <option value="todos">Todos os Tópicos (Modo ENEM)</option>
+        <option value="resultante">1. 2ª Lei de Newton &amp; Resultante</option>
+        <option value="atrito">2. Força de Atrito e Frenagem</option>
+        <option value="inclinado">3. Plano Inclinado</option>
+        <option value="obliqua">4. Força Oblíqua (Trenó / Reboque)</option>
+        <option value="sistemas">5. Blocos em Contato &amp; Tração</option>
+      </select>
+    </div>
+  </div>
+
+  <header>
+    <h1>Física: Problemas de Leis de Newton</h1>
+    <div class="subtitle">Resolva questões contextualizadas estilo ENEM sobre Dinâmica, Atrito e Plano Inclinado</div>
+  </header>
+
+  <section class="hud">
+    <div class="card"><div class="label">Pontuação</div><div class="value score" id="ui-score">0</div></div>
+    <div class="card"><div class="label">Acertos</div><div class="value good" id="ui-hits">0</div></div>
+    <div class="card"><div class="label">Erros</div><div class="value bad" id="ui-misses">0</div></div>
+    <div class="card"><div class="label">Sequência</div><div class="value streak" id="ui-streak">0 🔥</div></div>
+  </section>
+
+  <main class="game-panel">
+    <div class="enem-card">
+      <div class="enem-header">
+        <span class="enem-badge">Competência de Mecânica • BNCC EM13CNT101</span>
+        <span class="enem-topic-tag" id="q-topic-tag">Dinâmica</span>
+      </div>
+      <div class="question-text" id="q-text">Gerando questão contextualizada...</div>
+      <div class="diagram-box" id="q-diagram"></div>
+      <div class="data-box" id="q-data"></div>
+    </div>
+
+    <div class="hint-box" id="hint-box"></div>
+
+    <div class="controls-row">
+      <input type="number" id="answer-input" step="0.01" placeholder="Digite o valor numérico da resposta..." autocomplete="off">
+      <span class="unit" id="q-unit">N</span>
+      <button type="button" class="btn-hint" id="btn-hint" title="Ver dica de fórmula">💡 Dica</button>
+      <button type="button" class="btn-submit" id="btn-submit">Responder</button>
+    </div>
+
+    <div class="feedback" id="feedback"></div>
+  </main>
+</div>
+
+<script>
+"use strict";
+
+const UI = {
+  score: document.getElementById("ui-score"),
+  hits: document.getElementById("ui-hits"),
+  misses: document.getElementById("ui-misses"),
+  streak: document.getElementById("ui-streak"),
+  topicSelect: document.getElementById("topic-select"),
+  qTopicTag: document.getElementById("q-topic-tag"),
+  qText: document.getElementById("q-text"),
+  qDiagram: document.getElementById("q-diagram"),
+  qData: document.getElementById("q-data"),
+  qUnit: document.getElementById("q-unit"),
+  hintBox: document.getElementById("hint-box"),
+  btnHint: document.getElementById("btn-hint"),
+  input: document.getElementById("answer-input"),
+  btn: document.getElementById("btn-submit"),
+  feedback: document.getElementById("feedback")
+};
+
+let score = 0, hits = 0, misses = 0, streak = 0;
+let currentAnswer = 0;
+let currentExplanation = "";
+let currentHint = "";
+let gameState = "waiting";
+let historyTemplates = [];
+const HISTORY_LIMIT = 4;
+
+const TRIG = {
+  30: { sin: 0.50, cos: 0.87 },
+  37: { sin: 0.60, cos: 0.80 },
+  53: { sin: 0.80, cos: 0.60 }
+};
+const G = 10;
+
+function pick(arr) {
+  return arr[Math.floor(Math.random() * arr.length)];
+}
+
+// ============================================================================
+// GERADORES DE ESQUEMAS VETORIAIS SVG PARA CADA ARQUÉTIPO DE QUESTÃO
+// ============================================================================
+function svgHorizontalForce(labelM, labelF, labelLeft) {
+  return `<svg viewBox="0 0 460 120" xmlns="http://www.w3.org/2000/svg">
+    <line x1="30" y1="95" x2="430" y2="95" stroke="#475569" stroke-width="3"/>
+    <rect x="175" y="40" width="100" height="55" rx="8" fill="#2563eb" stroke="#1e3a8a" stroke-width="2"/>
+    <text x="225" y="73" fill="#fff" font-family="sans-serif" font-size="16" font-weight="bold" text-anchor="middle">${labelM}</text>
+    <line x1="275" y1="68" x2="365" y2="68" stroke="#0284c7" stroke-width="4"/>
+    <polygon points="375,68 360,61 360,75" fill="#0284c7"/>
+    <text x="335" y="56" fill="#0369a1" font-family="monospace" font-size="14" font-weight="bold">${labelF}</text>
+    ${labelLeft ? `<line x1="175" y1="80" x2="95" y2="80" stroke="#ea580c" stroke-width="3.5"/><polygon points="85,80 100,73 100,87" fill="#ea580c"/><text x="125" y="68" fill="#c2410c" font-family="monospace" font-size="13" font-weight="bold">${labelLeft}</text>` : ""}
+  </svg>`;
+}
+
+function svgInclinedPlane(angle, labelM, labelUp) {
+  return `<svg viewBox="0 0 460 145" xmlns="http://www.w3.org/2000/svg">
+    <polygon points="60,130 390,130 390,25" fill="#f1f5f9" stroke="#64748b" stroke-width="2.5"/>
+    <path d="M 125 130 A 65 65 0 0 0 120 110" fill="none" stroke="#d97706" stroke-width="2.5"/>
+    <text x="135" y="124" fill="#b45309" font-family="Georgia, serif" font-size="16" font-weight="bold">θ = ${angle}°</text>
+    <g transform="translate(235, 74) rotate(-17.6)">
+      <rect x="-40" y="-44" width="80" height="44" rx="6" fill="#2563eb" stroke="#1e3a8a" stroke-width="2"/>
+      <text x="0" y="-17" fill="#fff" font-family="sans-serif" font-size="15" font-weight="bold" text-anchor="middle">${labelM}</text>
+      ${labelUp ? `<line x1="40" y1="-22" x2="115" y2="-22" stroke="#0284c7" stroke-width="3.5"/><polygon points="125,-22 110,-29 110,-15" fill="#0284c7"/><text x="85" y="-32" fill="#0369a1" font-family="monospace" font-size="13" font-weight="bold">${labelUp}</text>` : ""}
+      <line x1="-40" y1="-15" x2="-100" y2="-15" stroke="#dc2626" stroke-width="3" stroke-dasharray="4 3"/>
+      <polygon points="-110,-15 -96,-21 -96,-9" fill="#dc2626"/>
+      <text x="-85" y="-26" fill="#b91c1c" font-family="monospace" font-size="13" font-weight="bold">Px</text>
+    </g>
+  </svg>`;
+}
+
+function svgObliqueSled(angle, labelM, labelF) {
+  return `<svg viewBox="0 0 460 135" xmlns="http://www.w3.org/2000/svg">
+    <line x1="30" y1="115" x2="430" y2="115" stroke="#475569" stroke-width="3"/>
+    <rect x="145" y="55" width="110" height="60" rx="8" fill="#0d9488" stroke="#115e59" stroke-width="2"/>
+    <text x="200" y="90" fill="#fff" font-family="sans-serif" font-size="16" font-weight="bold" text-anchor="middle">${labelM}</text>
+    <line x1="255" y1="80" x2="365" y2="80" stroke="#64748b" stroke-width="2" stroke-dasharray="5 4"/>
+    <line x1="255" y1="80" x2="355" y2="22" stroke="#d97706" stroke-width="4"/>
+    <polygon points="364,17 347,19 354,31" fill="#d97706"/>
+    <text x="372" y="28" fill="#b45309" font-family="monospace" font-size="15" font-weight="bold">${labelF}</text>
+    <path d="M 305 80 A 50 50 0 0 0 298 55" fill="none" stroke="#d97706" stroke-width="2"/>
+    <text x="315" y="72" fill="#b45309" font-family="Georgia, serif" font-size="15" font-weight="bold">${angle}°</text>
+  </svg>`;
+}
+
+function svgTwoBlocks(mA, mB, F) {
+  return `<svg viewBox="0 0 460 125" xmlns="http://www.w3.org/2000/svg">
+    <line x1="30" y1="105" x2="430" y2="105" stroke="#475569" stroke-width="3"/>
+    <line x1="75" y1="70" x2="155" y2="70" stroke="#0284c7" stroke-width="4"/>
+    <polygon points="165,70 150,63 150,77" fill="#0284c7"/>
+    <text x="115" y="56" fill="#0369a1" font-family="monospace" font-size="15" font-weight="bold">F = ${F} N</text>
+    <rect x="168" y="35" width="90" height="70" rx="6" fill="#2563eb" stroke="#1e3a8a" stroke-width="2"/>
+    <text x="213" y="75" fill="#fff" font-family="sans-serif" font-size="16" font-weight="bold" text-anchor="middle">A (${mA}kg)</text>
+    <rect x="260" y="50" width="75" height="55" rx="6" fill="#7c3aed" stroke="#4c1d95" stroke-width="2"/>
+    <text x="297" y="83" fill="#fff" font-family="sans-serif" font-size="15" font-weight="bold" text-anchor="middle">B (${mB}kg)</text>
+  </svg>`;
+}
+
+function svgElevator(m, accText) {
+  return `<svg viewBox="0 0 460 140" xmlns="http://www.w3.org/2000/svg">
+    <line x1="230" y1="8" x2="230" y2="48" stroke="#0284c7" stroke-width="4"/>
+    <polygon points="230,8 223,22 237,22" fill="#0284c7"/>
+    <text x="245" y="28" fill="#0369a1" font-family="monospace" font-size="15" font-weight="bold">Tração (T)</text>
+    <rect x="180" y="48" width="100" height="52" rx="8" fill="#334155" stroke="#0f172a" stroke-width="2"/>
+    <text x="230" y="79" fill="#fff" font-family="sans-serif" font-size="15" font-weight="bold" text-anchor="middle">${m} kg</text>
+    <line x1="230" y1="100" x2="230" y2="132" stroke="#dc2626" stroke-width="4"/>
+    <polygon points="230,137 223,124 237,124" fill="#dc2626"/>
+    <text x="245" y="128" fill="#b91c1c" font-family="monospace" font-size="14" font-weight="bold">Peso (P)</text>
+    <text x="335" y="78" fill="#0f766e" font-family="monospace" font-size="14" font-weight="bold">↑ ${accText}</text>
+  </svg>`;
+}
+
+// ============================================================================
+// BANCO DE 10 GERADORES DE QUESTÕES CONTEXTUALIZADAS ESTILO ENEM
+// ============================================================================
+const templates = [
+  // 0. [resultante] 2ª Lei de Newton + Cinemática (Carro Elétrico)
+  {
+    topic: "resultante",
+    topicLabel: "2ª Lei de Newton & Cinemática",
+    generate() {
+      const m = pick([800, 1000, 1200, 1500]);
+      const vf = pick([15, 20, 25, 30]);
+      const dt = pick([5, 8, 10]);
+      const a = vf / dt;
+      const Fr = m * a;
+      return {
+        text: `Em um teste de eficiência energética, um veículo elétrico de massa total igual a <strong>${m} kg</strong> parte do repouso em uma pista horizontal e atinge a velocidade de <strong>${vf} m/s</strong> em <strong>${dt} segundos</strong>, com aceleração constante. Qual é a intensidade da <strong>força resultante (F<sub>R</sub>)</strong> que atua sobre o veículo durante essa arrancada?`,
+        diagram: svgHorizontalForce(`${m} kg`, "F_R = ?", `a = ${a.toFixed(1)} m/s²`),
+        data: `Dados: v₀ = 0 m/s; a = Δv / Δt; F_R = m · a`,
+        unit: "N",
+        answer: Fr,
+        hint: `Calcule primeiro a aceleração escalar média (a = ${vf} / ${dt}) e depois multiplique pela massa m = ${m} kg usando a 2ª Lei de Newton (F_R = m · a).`,
+        explanation: `1) Cálculo da aceleração: a = Δv / Δt = ${vf} / ${dt} = <strong>${a.toFixed(2)} m/s²</strong><br>
+                      2) Pela 2ª Lei de Newton: F<sub>R</sub> = m &times; a<br>
+                      3) F<sub>R</sub> = ${m} &times; ${a.toFixed(2)} = <strong>${Fr.toFixed(2)} N</strong>`
+      };
+    }
+  },
+
+  // 1. [resultante] Forças Opostas (Rebocador / Drone de Carga)
+  {
+    topic: "resultante",
+    topicLabel: "Resultante de Forças Colineares",
+    generate() {
+      const m = pick([4, 5, 8, 10, 20]);
+      const a = pick([2, 3, 4, 5]);
+      const Fres = pick([10, 15, 20, 30]);
+      const Fm = m * a + Fres;
+      return {
+        text: `Um drone de entregas logísticas de massa <strong>${m} kg</strong> avança horizontalmente impulsionado por uma força motriz de seus rotores igual a <strong>${Fm} N</strong>. Durante o voo, o vento contrário exerce uma força de resistência do ar constante de <strong>${Fres} N</strong> oposta ao movimento. Qual é o módulo da <strong>aceleração horizontal (a)</strong> adquirida pelo drone?`,
+        diagram: svgHorizontalForce(`${m} kg`, `F_m = ${Fm} N`, `F_ar = ${Fres} N`),
+        data: `Dados: Forças de sentidos opostos subtraem-se (F_R = F_m - F_ar); F_R = m · a`,
+        unit: "m/s²",
+        answer: a,
+        hint: `Subtraia a resistência do ar da força motriz para achar a Força Resultante (F_R = ${Fm} - ${Fres}) e divida pela massa (${m} kg).`,
+        explanation: `1) Força Resultante: F<sub>R</sub> = F<sub>motriz</sub> - F<sub>ar</sub> = ${Fm} - ${Fres} = <strong>${Fm - Fres} N</strong><br>
+                      2) Aplicando a 2ª Lei de Newton (F<sub>R</sub> = m &times; a):<br>
+                      3) a = ${Fm - Fres} / ${m} = <strong>${a.toFixed(2)} m/s²</strong>`
+      };
+    }
+  },
+
+  // 2. [atrito] Atrito Estático Máximo (Limiar de Movimento)
+  {
+    topic: "atrito",
+    topicLabel: "Força de Atrito Estático",
+    generate() {
+      const m = pick([40, 50, 60, 80, 100]);
+      const muE = pick([0.25, 0.30, 0.40, 0.50, 0.60]);
+      const N = m * G;
+      const fatMax = muE * N;
+      return {
+        text: `Durante a reorganização de um laboratório escolar, um estudante precisa empurrar uma bancada de massa <strong>${m} kg</strong> que está em repouso sobre o piso plano horizontal. Sabendo que o coeficiente de atrito estático entre os pés da bancada e o piso vale <strong>&mu;<sub>e</sub> = ${muE.toFixed(2)}</strong>, qual é a intensidade da <strong>força horizontal mínima</strong> necessária para colocar a bancada na iminência de movimento?`,
+        diagram: svgHorizontalForce(`${m} kg`, "F_mín = ?", `f_at,máx`),
+        data: `Dados: g = 10 m/s²; N = P = m · g; f_at,máx = μ_e · N`,
+        unit: "N",
+        answer: fatMax,
+        hint: `No plano horizontal sem forças verticais extras, a Normal iguala o Peso (N = m · g). Multiplique N pelo coeficiente de atrito estático μ_e.`,
+        explanation: `1) Força Normal no plano horizontal: N = P = m &times; g = ${m} &times; 10 = <strong>${N} N</strong><br>
+                      2) Atrito estático máximo (destaque): f<sub>at,máx</sub> = &mu;<sub>e</sub> &times; N<br>
+                      3) F<sub>mín</sub> = ${muE.toFixed(2)} &times; ${N} = <strong>${fatMax.toFixed(2)} N</strong>`
+      };
+    }
+  },
+
+  // 3. [atrito] Frenagem e Segurança Viária (Distância de Frenagem com Torricelli)
+  {
+    topic: "atrito",
+    topicLabel: "Atrito Cinético & Frenagem Viária",
+    generate() {
+      const v0 = pick([10, 20, 30]);
+      const muC = pick([0.40, 0.50, 0.80]);
+      const decel = muC * G;
+      const dist = (v0 * v0) / (2 * decel);
+      return {
+        text: `Em uma rodovia plana e horizontal, um automóvel trafega a <strong>${v0} m/s</strong> (${v0 * 3.6} km/h) quando o motorista avista um obstáculo e aciona os freios, mantendo os pneus sob coeficiente de atrito efetivo <strong>&mu; = ${muC.toFixed(2)}</strong> com o asfalto até parar completamente. Desprezando a resistência do ar, qual é a <strong>distância mínima de frenagem (&Delta;s)</strong> percorrida pelo carro até o repouso?`,
+        diagram: svgHorizontalForce("Veículo", `v₀ = ${v0} m/s`, `f_at = μ·m·g`),
+        data: `Dados: g = 10 m/s²; |a| = f_at / m = μ · g; Equação de Torricelli: v² = v₀² - 2 · |a| · Δs`,
+        unit: "m",
+        answer: dist,
+        hint: `A desaceleração provocada pelo atrito independe da massa: |a| = μ · g = ${muC.toFixed(2)} × 10 = ${decel.toFixed(1)} m/s². Depois use v² = v₀² - 2·|a|·Δs com v = 0.`,
+        explanation: `1) Como a única força horizontal é o atrito: F<sub>R</sub> = f<sub>at</sub> &rArr; m·|a| = &mu;·m·g &rArr; |a| = &mu;·g = ${muC.toFixed(2)} &times; 10 = <strong>${decel.toFixed(2)} m/s²</strong><br>
+                      2) Pela Equação de Torricelli até parar (v = 0): 0² = (${v0})² - 2 &times; ${decel.toFixed(2)} &times; &Delta;s<br>
+                      3) &Delta;s = ${v0 * v0} / ${(2 * decel).toFixed(2)} = <strong>${dist.toFixed(2)} m</strong>`
+      };
+    }
+  },
+
+  // 4. [atrito] Bloco Puxado com Atrito Cinético (Cálculo da Aceleração)
+  {
+    topic: "atrito",
+    topicLabel: "2ª Lei de Newton com Atrito",
+    generate() {
+      const m = pick([5, 8, 10, 20]);
+      const mu = pick([0.20, 0.30, 0.40]);
+      const a = pick([1.5, 2.0, 2.5, 3.0, 4.0]);
+      const fat = mu * m * G;
+      const Fap = fat + m * a;
+      return {
+        text: `Em um centro de distribuição, um operador puxa horizontalmente um caixote de <strong>${m} kg</strong> com uma força constante de <strong>${Fap.toFixed(0)} N</strong>. Sabendo que o coeficiente de atrito cinético entre o caixote e o piso vale <strong>&mu;<sub>c</sub> = ${mu.toFixed(2)}</strong>, qual é a <strong>aceleração (a)</strong> adquirida pelo caixote?`,
+        diagram: svgHorizontalForce(`${m} kg`, `F = ${Fap.toFixed(0)} N`, `f_at = μ·N`),
+        data: `Dados: g = 10 m/s²; N = m · g; f_at = μ_c · N; F_R = F - f_at = m · a`,
+        unit: "m/s²",
+        answer: a,
+        hint: `Calcule f_at = μ_c · m · g = ${mu.toFixed(2)} × ${m * 10} = ${fat.toFixed(0)} N. Depois faça a = (F - f_at) / m.`,
+        explanation: `1) Normal e Atrito: N = ${m} &times; 10 = ${m * 10} N &rArr; f<sub>at</sub> = ${mu.toFixed(2)} &times; ${m * 10} = <strong>${fat.toFixed(1)} N</strong><br>
+                      2) Força Resultante: F<sub>R</sub> = F - f<sub>at</sub> = ${Fap.toFixed(0)} - ${fat.toFixed(1)} = <strong>${(Fap - fat).toFixed(1)} N</strong><br>
+                      3) Aceleração: a = F<sub>R</sub> / m = ${(Fap - fat).toFixed(1)} / ${m} = <strong>${a.toFixed(2)} m/s²</strong>`
+      };
+    }
+  },
+
+  // 5. [inclinado] Plano Inclinado Sem Atrito (Componente tangencial Px e Equilíbrio/MRU)
+  {
+    topic: "inclinado",
+    topicLabel: "Plano Inclinado Sem Atrito",
+    generate() {
+      const m = pick([10, 15, 20, 30, 50]);
+      const angle = pick([30, 37, 53]);
+      const { sin, cos } = TRIG[angle];
+      const Px = m * G * sin;
+      return {
+        text: `Em uma obra civil, um guincho puxa um carrinho de materiais de <strong>${m} kg</strong> ao longo de uma rampa inclinada de <strong>${angle}&deg;</strong> em relação à horizontal. Desprezando o atrito, qual deve ser a intensidade da <strong>força paralela à rampa (F)</strong> exercida pelo cabo para que o carrinho suba com <strong>velocidade constante (MRU)</strong>?`,
+        diagram: svgInclinedPlane(angle, `${m} kg`, "F = ? (MRU)"),
+        data: `Dados: g = 10 m/s²; sen(${angle}°) = ${sin.toFixed(2)}; cos(${angle}°) = ${cos.toFixed(2)}; Em MRU: F_R = 0`,
+        unit: "N",
+        answer: Px,
+        hint: `Para subir com velocidade constante (MRU), a força resultante deve ser nula (F_R = 0), logo a força F deve equilibrar exatamente a componente tangencial do peso: F = P_x = m · g · sen(${angle}°).`,
+        explanation: `1) Peso total do carrinho: P = m &times; g = ${m} &times; 10 = <strong>${m * 10} N</strong><br>
+                      2) Componente tangencial à rampa: P<sub>x</sub> = P &times; sen(${angle}&deg;) = ${m * 10} &times; ${sin.toFixed(2)} = <strong>${Px.toFixed(2)} N</strong><br>
+                      3) Como a velocidade é constante (a = 0 &rArr; F<sub>R</sub> = 0): F = P<sub>x</sub> = <strong>${Px.toFixed(2)} N</strong>`
+      };
+    }
+  },
+
+  // 6. [inclinado] Plano Inclinado Com Atrito (Subida Acelerada)
+  {
+    topic: "inclinado",
+    topicLabel: "Plano Inclinado Com Atrito",
+    generate() {
+      const m = pick([5, 10, 20]);
+      const angle = pick([37, 53]);
+      const { sin, cos } = TRIG[angle];
+      const mu = pick([0.25, 0.50]);
+      const a = pick([1, 2, 3]);
+      const Px = m * G * sin;
+      const N = m * G * cos;
+      const fat = mu * N;
+      const F = Px + fat + m * a;
+      return {
+        text: `Um caixote de <strong>${m} kg</strong> é puxado rampa acima em um plano inclinado de <strong>${angle}&deg;</strong> com a horizontal. O coeficiente de atrito cinético entre o caixote e a rampa é <strong>&mu; = ${mu.toFixed(2)}</strong>. Qual deve ser o módulo da <strong>força motriz paralela à rampa (F)</strong> para que o caixote suba com aceleração constante de <strong>${a} m/s²</strong>?`,
+        diagram: svgInclinedPlane(angle, `${m} kg`, `F = ? (a=${a}m/s²)`),
+        data: `Dados: g = 10 m/s²; sen(${angle}°) = ${sin.toFixed(2)}; cos(${angle}°) = ${cos.toFixed(2)}; N = P·cos(θ); f_at = μ·N`,
+        unit: "N",
+        answer: F,
+        hint: `Na subida acelerada, F precisa vencer P_x e f_at além de produzir a aceleração: F = P_x + f_at + m·a, onde P_x = m·g·sen(${angle}°) e f_at = μ·m·g·cos(${angle}°).`,
+        explanation: `1) Componente tangencial do Peso: P<sub>x</sub> = ${m * 10} &times; ${sin.toFixed(2)} = <strong>${Px.toFixed(1)} N</strong><br>
+                      2) Normal na rampa: N = P<sub>y</sub> = ${m * 10} &times; ${cos.toFixed(2)} = <strong>${N.toFixed(1)} N</strong><br>
+                      3) Força de Atrito oposta à subida: f<sub>at</sub> = ${mu.toFixed(2)} &times; ${N.toFixed(1)} = <strong>${fat.toFixed(1)} N</strong><br>
+                      4) Pela 2ª Lei de Newton (F - P<sub>x</sub> - f<sub>at</sub> = m·a): F = ${Px.toFixed(1)} + ${fat.toFixed(1)} + (${m} &times; ${a}) = <strong>${F.toFixed(2)} N</strong>`
+      };
+    }
+  },
+
+  // 7. [obliqua] Trenó / Caixa Puxada por Força Oblíqua com Atrito (Alívio da Normal)
+  {
+    topic: "obliqua",
+    topicLabel: "Força Oblíqua & Alívio da Normal",
+    generate() {
+      const m = pick([10, 12, 15, 20]);
+      const angle = pick([37, 53]);
+      const { sin, cos } = TRIG[angle];
+      const F = pick([50, 60, 80, 100]);
+      const mu = pick([0.20, 0.25, 0.50]);
+      const Fx = F * cos;
+      const Fy = F * sin;
+      const P = m * G;
+      const N = P - Fy;
+      const fat = mu * N;
+      const Fr = Fx - fat;
+      const a = Fr / m;
+      return {
+        text: `Uma pessoa puxa um trenó de carga de <strong>${m} kg</strong> sobre uma superfície horizontal aplicando, por meio de uma corda, uma força de <strong>F = ${F} N</strong> inclinada de <strong>${angle}&deg;</strong> acima da horizontal. O coeficiente de atrito cinético entre o trenó e o solo vale <strong>&mu; = ${mu.toFixed(2)}</strong>. Considerando a redução da força normal provocada pela componente vertical da corda, qual é a <strong>aceleração horizontal (a)</strong> do trenó?`,
+        diagram: svgObliqueSled(angle, `${m} kg`, `F = ${F} N`),
+        data: `Dados: g = 10 m/s²; sen(${angle}°) = ${sin.toFixed(2)}; cos(${angle}°) = ${cos.toFixed(2)}; N = P - F·sen(θ); f_at = μ·N`,
+        unit: "m/s²",
+        answer: a,
+        hint: `Decomponha F em F_x = F·cos(${angle}°) e F_y = F·sen(${angle}°). Como F_y puxa para cima, a Normal diminui: N = m·g - F_y. Depois calcule f_at = μ·N e a = (F_x - f_at) / m.`,
+        explanation: `1) Componentes da força oblíqua: F<sub>x</sub> = ${F} &times; ${cos.toFixed(2)} = <strong>${Fx.toFixed(1)} N</strong> | F<sub>y</sub> = ${F} &times; ${sin.toFixed(2)} = <strong>${Fy.toFixed(1)} N</strong><br>
+                      2) Equilíbrio vertical (Normal reduzida): N = P - F<sub>y</sub> = ${P} - ${Fy.toFixed(1)} = <strong>${N.toFixed(1)} N</strong><br>
+                      3) Força de atrito: f<sub>at</sub> = &mu; &times; N = ${mu.toFixed(2)} &times; ${N.toFixed(1)} = <strong>${fat.toFixed(2)} N</strong><br>
+                      4) Aceleração horizontal: a = (F<sub>x</sub> - f<sub>at</sub>) / m = (${Fx.toFixed(1)} - ${fat.toFixed(2)}) / ${m} = <strong>${a.toFixed(2)} m/s²</strong>`
+      };
+    }
+  },
+
+  // 8. [sistemas] Dois Blocos em Contato (2ª e 3ª Leis de Newton — Ação e Reação)
+  {
+    topic: "sistemas",
+    topicLabel: "Blocos em Contato (2ª e 3ª Leis)",
+    generate() {
+      const pairs = [[3, 2], [4, 6], [6, 4], [5, 3], [7, 3]];
+      const [mA, mB] = pick(pairs);
+      const a = pick([2, 3, 4, 5, 6]);
+      const mTotal = mA + mB;
+      const F = mTotal * a;
+      const Fab = mB * a;
+      return {
+        text: `Sobre uma bancada horizontal sem atrito, dois blocos <strong>A (${mA} kg)</strong> e <strong>B (${mB} kg)</strong> encontram-se encostados. Uma força horizontal constante <strong>F = ${F} N</strong> é aplicada diretamente sobre o bloco A, empurrando o conjunto. Qual é a intensidade da <strong>força de contato (F<sub>AB</sub>)</strong> que o bloco A exerce sobre o bloco B?`,
+        diagram: svgTwoBlocks(mA, mB, F),
+        data: `Dados: Superfície sem atrito; a_conjunto = F / (m_A + m_B); No bloco B: F_AB = m_B · a`,
+        unit: "N",
+        answer: Fab,
+        hint: `Primeiro ache a aceleração do conjunto dividindo F pela soma das massas (${mA} + ${mB} = ${mTotal} kg). Depois, isole o bloco B: a única força horizontal que o empurra é F_AB = m_B · a.`,
+        explanation: `1) Aceleração do sistema (A + B): a = F / (m<sub>A</sub> + m<sub>B</sub>) = ${F} / (${mA} + ${mB}) = <strong>${a.toFixed(2)} m/s²</strong><br>
+                      2) Isolando o bloco B, a resultante sobre ele é a própria força de contato F<sub>AB</sub>:<br>
+                      3) F<sub>AB</sub> = m<sub>B</sub> &times; a = ${mB} &times; ${a.toFixed(2)} = <strong>${Fab.toFixed(2)} N</strong>`
+      };
+    }
+  },
+
+  // 9. [sistemas] Elevador / Cabo de Guindaste (Tração Vertical)
+  {
+    topic: "sistemas",
+    topicLabel: "Tração & Dinâmica no Elevador",
+    generate() {
+      const m = pick([50, 80, 100, 120, 200]);
+      const a = pick([1.5, 2.0, 2.5, 3.0, 4.0]);
+      const P = m * G;
+      const T = m * (G + a);
+      return {
+        text: `Em um canteiro de obras, um guindaste iça verticalmente para cima um palete de blocos de <strong>${m} kg</strong>, imprimindo-lhe uma aceleração constante de <strong>${a.toFixed(1)} m/s²</strong> orientada para cima. Desprezando a massa do cabo de aço, qual é a intensidade da <strong>força de tração (T)</strong> suportada pelo cabo durante essa subida acelerada?`,
+        diagram: svgElevator(m, `a = ${a.toFixed(1)} m/s²`),
+        data: `Dados: g = 10 m/s²; P = m · g; Subida acelerada: T - P = m · a`,
+        unit: "N",
+        answer: T,
+        hint: `Para acelerar para cima, a Tração (T) precisa vencer o Peso (P = m·g) e ainda fornecer a resultante m·a: T = P + m·a = m·(g + a).`,
+        explanation: `1) Peso da carga: P = m &times; g = ${m} &times; 10 = <strong>${P} N</strong><br>
+                      2) Como acelera para cima, T &gt; P: F<sub>R</sub> = T - P = m &times; a<br>
+                      3) T = ${P} + (${m} &times; ${a.toFixed(1)}) = <strong>${T.toFixed(2)} N</strong>`
+      };
+    }
+  }
+];
+
+function generateProblem() {
+  const selectedTopic = UI.topicSelect.value;
+  const candidateIndices = templates
+    .map((t, idx) => ({ topic: t.topic, idx }))
+    .filter(item => selectedTopic === "todos" || item.topic === selectedTopic)
+    .map(item => item.idx);
+
+  let chosenIdx = candidateIndices[0];
+  if (candidateIndices.length > 1) {
+    let attempts = 0;
+    do {
+      chosenIdx = pick(candidateIndices);
+      attempts++;
+    } while (historyTemplates.includes(chosenIdx) && attempts < 30);
+  } else {
+    chosenIdx = candidateIndices[0];
+  }
+
+  historyTemplates.push(chosenIdx);
+  if (historyTemplates.length > HISTORY_LIMIT) {
+    historyTemplates.shift();
+  }
+
+  const tpl = templates[chosenIdx];
+  const pData = tpl.generate();
+
+  currentAnswer = pData.answer;
+  currentExplanation = pData.explanation;
+  currentHint = pData.hint;
+
+  UI.qTopicTag.textContent = tpl.topicLabel;
+  UI.qText.innerHTML = pData.text;
+  UI.qDiagram.innerHTML = pData.diagram;
+  UI.qData.innerHTML = pData.data;
+  UI.qUnit.innerHTML = pData.unit;
+
+  UI.hintBox.className = "hint-box";
+  UI.hintBox.innerHTML = "";
+  UI.input.value = "";
+  UI.input.disabled = false;
+  UI.input.focus();
+
+  UI.btn.textContent = "Responder";
+  UI.feedback.className = "feedback";
+  UI.feedback.innerHTML = "";
+
+  gameState = "waiting";
+}
+
+function toggleHint() {
+  if (!currentHint) return;
+  if (UI.hintBox.classList.contains("show")) {
+    UI.hintBox.classList.remove("show");
+  } else {
+    UI.hintBox.innerHTML = `<strong>💡 Dica de Resolução:</strong> ${currentHint}`;
+    UI.hintBox.classList.add("show");
+  }
+}
+
+function checkAnswer() {
+  if (gameState === "waiting") {
+    const raw = UI.input.value.trim().replace(",", ".");
+    const userVal = parseFloat(raw);
+
+    if (isNaN(userVal)) {
+      UI.feedback.className = "feedback show error";
+      UI.feedback.innerHTML = `<h3>⚠️ Digite um valor numérico antes de verificar</h3>Insira sua resposta no campo acima para corrigir a questão.`;
+      UI.input.focus();
+      return;
+    }
+
+    UI.input.disabled = true;
+    gameState = "feedback";
+
+    const diff = Math.abs(userVal - currentAnswer);
+    const isCorrect = diff <= 0.15;
+
+    if (isCorrect) {
+      score += 100;
+      hits++;
+      streak++;
+      UI.feedback.className = "feedback show success";
+      UI.feedback.innerHTML = `
+        <h3>✓ Resposta Exata! (+100 pts)</h3>
+        O valor calculado está correto: <strong>${currentAnswer.toFixed(2)} ${UI.qUnit.textContent}</strong>.
+        <div class="step-box">${currentExplanation}</div>
+      `;
+    } else {
+      score = Math.max(0, score - 20);
+      misses++;
+      streak = 0;
+      UI.feedback.className = "feedback show error";
+      UI.feedback.innerHTML = `
+        <h3>✗ Resposta Incorreta</h3>
+        O valor correto é <strong>${currentAnswer.toFixed(2)} ${UI.qUnit.textContent}</strong> (Sua resposta: ${userVal}).
+        <div class="step-box">${currentExplanation}</div>
+      `;
+    }
+
+    UI.score.textContent = String(score);
+    UI.hits.textContent = String(hits);
+    UI.misses.textContent = String(misses);
+    UI.streak.textContent = `${streak} 🔥`;
+
+    UI.btn.textContent = "Próxima Questão ➔";
+    UI.btn.focus();
+  } else if (gameState === "feedback") {
+    generateProblem();
+  }
+}
+
+UI.btn.addEventListener("click", checkAnswer);
+UI.btnHint.addEventListener("click", toggleHint);
+UI.topicSelect.addEventListener("change", generateProblem);
+UI.input.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") checkAnswer();
+});
+
+generateProblem();
+</script>
+</body>
+</html>
