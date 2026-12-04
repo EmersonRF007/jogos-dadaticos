@@ -254,6 +254,27 @@ const jogos = [
         tags: ["Operações Fundamentais", "Números Decimais", "Porcentagem", "Sistema Monetário", "Educação Financeira"],
         link: "./jogos/mercadinho-descontos/index.html",
         imagem: "./assets/capa-mercadinho.svg"
+    },
+    {
+        id: 12,
+        slug: "bingo-porcentagem",
+        titulo: "Bingo das Frações e Porcentagens",
+        area: "Matemática",
+        turmaPrincipal: "5º Ano EF",
+        turmasRevisao: ["6º Ano EF", "7º Ano EF", "8º Ano EF", "9º Ano EF"],
+        bncc: "EF05MA06 / EF06MA13 / EF07MA02 / EF09MA05",
+        tempo: "10–20 min",
+        modo: "Bingo Interativo & Modo Projetor",
+        status: "disponivel",
+        descricao: "Bingo matemático com HUD pré-jogo para escolher turma (5º ao 9º Ano EF), regra de vitória (Linha/Coluna/Diagonal ou Cartela Cheia), de 1 a 4 cartelas simultâneas com nomes personalizados, seleção entre 8 cartelas e Modo Projetor.",
+        objetivos: [
+            "Calcular mentalmente porcentagens notáveis, frações de quantidades, descontos, acréscimos e aumentos sucessivos.",
+            "Adaptar o nível de dificuldade automaticamente por série (5º Ano EF, 6º Ano EF, 7º Ano EF e 8º/9º Ano EF).",
+            "Permitir uso individual com validação automática ou uso coletivo em sala pelo Modo Professor/Projetor."
+        ],
+        tags: ["Porcentagem", "Frações", "Bingo", "Números Decimais", "Operações Fundamentais"],
+        link: "./jogos/bingo-porcentagem/index.html",
+        imagem: "./assets/capa-bingo-porcentagem.svg"
     }
 ];
 
