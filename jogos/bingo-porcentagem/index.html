@@ -1,0 +1,1942 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bingo das Frações e Porcentagens — Jogos Didáticos</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-soft: #111c33;
+      --card: #1e293b;
+      --card-2: #26354d;
+      --border: rgba(148, 163, 184, 0.22);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-dark: #0284c7;
+      --accent: #a855f7;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #f43f5e;
+      --radius: 16px;
+      --shadow: 0 14px 34px rgba(2, 6, 23, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #1e1b4b 0%, #0f172a 52%, #090f1d 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.45;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 20px;
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .home-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #e0f2fe;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .home-link:hover {
+      background: rgba(56, 189, 248, 0.26);
+      transform: translateY(-1px);
+    }
+
+    .brand-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: rgba(168, 85, 247, 0.18);
+      border: 1px solid rgba(168, 85, 247, 0.4);
+      color: #e9d5ff;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      color: var(--text);
+      background: var(--card-2);
+    }
+
+    .btn:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.08); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+    .btn-sm { padding: 7px 12px; font-size: 0.82rem; border-radius: 10px; }
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      border-color: rgba(56, 189, 248, 0.45);
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.35);
+    }
+    .btn-success {
+      background: linear-gradient(135deg, #059669, #10b981);
+      border-color: rgba(52, 211, 153, 0.45);
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.3);
+    }
+    .btn-warning {
+      background: rgba(245, 158, 11, 0.18);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #fde68a;
+    }
+    .btn-ghost {
+      background: rgba(30, 41, 59, 0.75);
+      border-color: var(--border);
+      color: #cbd5e1;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px 18px 40px;
+    }
+
+    .hidden { display: none !important; }
+
+    /* ================= PRE-GAME SETUP HUD ================= */
+    .setup-shell {
+      max-width: 920px;
+      margin: 12px auto 0;
+      background: rgba(30, 41, 59, 0.86);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .setup-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .setup-header h1 {
+      font-size: clamp(1.45rem, 2.8vw, 2rem);
+      font-weight: 800;
+      margin-bottom: 6px;
+      background: linear-gradient(90deg, #38bdf8, #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .setup-header p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .setup-section {
+      margin-bottom: 22px;
+    }
+
+    .setup-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #cbd5e1;
+      margin-bottom: 10px;
+    }
+
+    .option-grid {
+      display: grid;
+      gap: 10px;
+    }
+    .option-grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .option-grid.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    .choice-card {
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.7);
+      border: 2px solid var(--border);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .choice-card:hover {
+      border-color: rgba(56, 189, 248, 0.55);
+      background: rgba(30, 41, 59, 0.95);
+    }
+
+    .choice-card.active {
+      border-color: var(--primary);
+      background: rgba(56, 189, 248, 0.15);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35), 0 8px 20px rgba(2, 132, 199, 0.22);
+    }
+
+    .choice-title {
+      font-weight: 800;
+      font-size: 0.96rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .choice-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .setup-footer {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 12px;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ================= DRAFT / CARD SELECTION SCREEN ================= */
+    .draft-header {
+      background: rgba(30, 41, 59, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .draft-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .draft-title h2 {
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .draft-title p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .player-slots {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+
+    .player-slot {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.75);
+      border: 2px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .player-slot.active-turn {
+      background: rgba(30, 41, 59, 0.98);
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.08);
+    }
+
+    .slot-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .slot-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 6px;
+    }
+
+    .slot-input {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    .slot-input:focus {
+      border-color: var(--primary);
+    }
+
+    .slot-status {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .pool-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .pool-card {
+      position: relative;
+      background: rgba(30, 41, 59, 0.85);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .pool-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(56, 189, 248, 0.65);
+    }
+
+    .pool-card.taken {
+      background: rgba(15, 23, 42, 0.92);
+    }
+
+    .pool-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .pool-card-num {
+      font-weight: 800;
+      font-size: 0.86rem;
+      color: #e2e8f0;
+    }
+
+    .owner-badge {
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #0f172a;
+      max-width: 145px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px;
+    }
+
+    .mini-cell {
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 6px;
+      padding: 5px 2px;
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .draft-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: rgba(30, 41, 59, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 18px;
+    }
+
+    /* ================= GAMEPLAY STAGE ================= */
+    .caller-panel {
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .caller-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .meta-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge-chip {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--border);
+      color: #e2e8f0;
+    }
+
+    .badge-chip.goal {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(245, 158, 11, 0.4);
+      color: #fde68a;
+    }
+
+    .caller-main {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .ball-sphere {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 25%, #7dd3fc, #0284c7 65%, #0c4a6e 100%);
+      border: 3px solid rgba(224, 242, 254, 0.8);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.4rem;
+      color: #ffffff;
+      box-shadow: 0 8px 22px rgba(2, 132, 199, 0.45);
+      flex-shrink: 0;
+    }
+
+    .ball-sphere span {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      opacity: 0.9;
+      text-transform: uppercase;
+    }
+
+    .question-box {
+      min-width: 0;
+    }
+
+    .question-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .question-text {
+      font-size: clamp(1.15rem, 2.2vw, 1.55rem);
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.25;
+    }
+
+    .caller-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 210px;
+    }
+
+    .feedback-strip {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+    }
+
+    .feedback-strip.good {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(16, 185, 129, 0.45);
+      color: #a7f3d0;
+    }
+
+    .feedback-strip.bad {
+      background: rgba(244, 63, 94, 0.14);
+      border-color: rgba(244, 63, 94, 0.45);
+      color: #fecdd3;
+    }
+
+    .feedback-strip.info {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: #bae6fd;
+    }
+
+    /* ================= BOARDS GRID (1 to 4 Players) ================= */
+    .boards-grid {
+      display: grid;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .boards-grid.count-1 {
+      grid-template-columns: minmax(0, 540px);
+      justify-content: center;
+    }
+    .boards-grid.count-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .boards-grid.count-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .boards-grid.count-4 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .player-board {
+      background: rgba(30, 41, 59, 0.88);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .player-board.winner-board {
+      box-shadow: 0 0 0 2px #f59e0b, 0 14px 32px rgba(245, 158, 11, 0.25);
+    }
+
+    .board-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .board-name-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .board-color-bar {
+      width: 12px;
+      height: 24px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .board-name {
+      font-weight: 800;
+      font-size: 1rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .board-stats {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid var(--border);
+      color: #e2e8f0;
+    }
+
+    .stat-pill.hot {
+      background: rgba(245, 158, 11, 0.2);
+      border-color: rgba(245, 158, 11, 0.55);
+      color: #fde68a;
+    }
+
+    .stat-pill.done-round {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: rgba(16, 185, 129, 0.55);
+      color: #a7f3d0;
+    }
+
+    .bingo-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .bingo-cell {
+      position: relative;
+      min-height: 62px;
+      padding: 8px 4px;
+      border-radius: 12px;
+      border: 2px solid rgba(148, 163, 184, 0.22);
+      background: rgba(15, 23, 42, 0.78);
+      color: #f8fafc;
+      font-weight: 800;
+      font-size: clamp(0.86rem, 1.3vw, 1.05rem);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      transition: all 0.16s ease;
+      user-select: none;
+    }
+
+    .bingo-cell:hover:not(.marked) {
+      border-color: var(--primary);
+      background: rgba(30, 41, 59, 0.98);
+      transform: translateY(-1px);
+    }
+
+    .bingo-cell.marked {
+      color: #ffffff;
+      cursor: default;
+      transform: none;
+    }
+
+    .bingo-cell.marked::after {
+      content: "✓";
+      position: absolute;
+      top: 4px;
+      right: 6px;
+      font-size: 0.72rem;
+      font-weight: 900;
+      opacity: 0.9;
+    }
+
+    .bingo-cell.win-line {
+      border-color: #fbbf24 !important;
+      box-shadow: 0 0 14px rgba(251, 191, 36, 0.55);
+      animation: pulseWin 1.1s ease-in-out infinite alternate;
+    }
+
+    .bingo-cell.wrong-shake {
+      border-color: var(--danger) !important;
+      background: rgba(244, 63, 94, 0.22) !important;
+      animation: shake 0.35s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    @keyframes pulseWin {
+      from { transform: scale(1); }
+      to { transform: scale(1.03); }
+    }
+
+    /* ================= PROJECTOR MODE ================= */
+    .projector-card {
+      max-width: 960px;
+      margin: 0 auto 20px;
+      background: rgba(30, 41, 59, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 30px 26px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .projector-q {
+      font-size: clamp(1.65rem, 3.6vw, 2.55rem);
+      font-weight: 900;
+      margin: 18px 0 16px;
+      line-height: 1.2;
+      color: #ffffff;
+    }
+
+    .projector-ans {
+      display: inline-block;
+      margin: 10px auto 16px;
+      padding: 12px 22px;
+      border-radius: 14px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #a7f3d0;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .projector-btns {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    /* ================= HISTORY ================= */
+    .history-panel {
+      background: rgba(30, 41, 59, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 18px;
+    }
+
+    .history-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .history-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .history-chip {
+      padding: 5px 10px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: #e2e8f0;
+    }
+
+    .history-chip strong {
+      color: #38bdf8;
+    }
+
+    /* ================= WIN MODAL ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 520px;
+      background: #1e293b;
+      border: 2px solid rgba(245, 158, 11, 0.55);
+      border-radius: 22px;
+      padding: 26px;
+      text-align: center;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    .modal-card h2 {
+      font-size: 1.7rem;
+      font-weight: 900;
+      color: #fde68a;
+      margin-bottom: 8px;
+    }
+
+    .modal-card p {
+      color: #e2e8f0;
+      font-size: 0.96rem;
+      margin-bottom: 16px;
+    }
+
+    .ranking-list {
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .rank-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 980px) {
+      .pool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .boards-grid.count-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .option-grid.cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 720px) {
+      .caller-main { grid-template-columns: 1fr; text-align: center; }
+      .ball-sphere { margin: 0 auto; }
+      .caller-controls { min-width: 0; width: 100%; }
+      .boards-grid.count-2,
+      .boards-grid.count-3,
+      .boards-grid.count-4 { grid-template-columns: 1fr; }
+      .option-grid.cols-2 { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 520px) {
+      .pool-grid { grid-template-columns: 1fr; }
+      .setup-shell { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a href="../../index.html" class="home-link" id="home-link-el"><span>←</span> Voltar para Home</a>
+      <div class="brand-title">🎱 Bingo das Frações e Porcentagens</div>
+      <span class="pill" id="bncc-pill">5º Ano EF • BNCC EF05MA03 / EF05MA06</span>
+    </div>
+    <div class="topbar-actions">
+      <button type="button" class="btn btn-sm btn-ghost hidden" id="btn-back-setup">⚙️ Configurar Partida</button>
+      <button type="button" class="btn btn-sm btn-ghost" id="btn-mute">🔊 Som Ativo</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== ETAPA 1: HUD PRÉ-JOGO ==================== -->
+    <section id="view-setup" class="setup-shell">
+      <div class="setup-header">
+        <h1>Configure sua Partida de Bingo</h1>
+        <p>Escolha a turma, o tipo de bingo e quantas cartelas vão participar antes de selecionar as cartelas.</p>
+      </div>
+
+      <div class="setup-section">
+        <div class="setup-label">1. Modo de Jogo</div>
+        <div class="option-grid cols-2" id="opt-app-mode">
+          <button type="button" class="choice-card active" data-val="cartelas">
+            <div class="choice-title">🎮 Jogar com Cartelas (1 a 4 Jogadores)</div>
+            <div class="choice-desc">Escolha cartelas entre 8 opções, personalize os nomes e dispute na tela.</div>
+          </button>
+          <button type="button" class="choice-card" data-val="professor">
+            <div class="choice-title">📽️ Modo Professor / Projetor</div>
+            <div class="choice-desc">Sorteio em tela grande para projetar no quadro enquanto a turma marca cartelas físicas.</div>
+          </button>
+        </div>
+      </div>
+
+      <div class="setup-section">
+        <div class="setup-label">2. Turma / Nível de Dificuldade</div>
+        <div class="option-grid cols-4" id="opt-grade">
+          <button type="button" class="choice-card active" data-val="5ef">
+            <div class="choice-title">5º Ano EF</div>
+            <div class="choice-desc">Porcentagens notáveis (10%, 25%, 50%), frações básicas e decimais.</div>
+          </button>
+          <button type="button" class="choice-card" data-val="6ef">
+            <div class="choice-title">6º Ano EF</div>
+            <div class="choice-desc">Frações de quantidades (2/3, 3/5, 5/6) e conversões.</div>
+          </button>
+          <button type="button" class="choice-card" data-val="7ef">
+            <div class="choice-title">7º Ano EF</div>
+            <div class="choice-desc">Descontos, acréscimos, razões e frações irredutíveis.</div>
+          </button>
+          <button type="button" class="choice-card" data-val="89ef">
+            <div class="choice-title">8º/9º Ano &amp; 1º EM</div>
+            <div class="choice-desc">Aumentos sucessivos, inversas, juros simples e fatores.</div>
+          </button>
+        </div>
+      </div>
+
+      <div id="cartelas-only-options">
+        <div class="setup-section">
+          <div class="setup-label">3. Tipo de Bingo (Regra de Vitória)</div>
+          <div class="option-grid cols-2" id="opt-win-mode">
+            <button type="button" class="choice-card active" data-val="linha">
+              <div class="choice-title">➖ Linha, Coluna ou Diagonal</div>
+              <div class="choice-desc">Vence quem fechar primeiro 4 casas seguidas na horizontal, vertical ou diagonal.</div>
+            </button>
+            <button type="button" class="choice-card" data-val="cheia">
+              <div class="choice-title">🏆 Cartela Cheia</div>
+              <div class="choice-desc">Partida completa: vence quem marcar todas as 16 casas da cartela primeiro.</div>
+            </button>
+          </div>
+        </div>
+
+        <div class="setup-section">
+          <div class="setup-label">4. Quantidade de Cartelas (Jogadores / Equipes)</div>
+          <div class="option-grid cols-4" id="opt-player-count">
+            <button type="button" class="choice-card active" data-val="1">
+              <div class="choice-title">👤 1 Cartela</div>
+              <div class="choice-desc">Treino individual</div>
+            </button>
+            <button type="button" class="choice-card" data-val="2">
+              <div class="choice-title">👥 2 Cartelas</div>
+              <div class="choice-desc">Duelo 1 vs 1</div>
+            </button>
+            <button type="button" class="choice-card" data-val="3">
+              <div class="choice-title">👥 3 Cartelas</div>
+              <div class="choice-desc">Disputa em trio</div>
+            </button>
+            <button type="button" class="choice-card" data-val="4">
+              <div class="choice-title">👥 4 Cartelas</div>
+              <div class="choice-desc">Torneio em quarteto</div>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="setup-footer">
+        <button type="button" class="btn btn-primary" id="btn-setup-next">Escolher Cartelas (8 opções) ➔</button>
+      </div>
+    </section>
+
+    <!-- ==================== ETAPA 2: SELEÇÃO DE CARTELAS ==================== -->
+    <section id="view-draft" class="hidden">
+      <div class="draft-header">
+        <div class="draft-top">
+          <div class="draft-title">
+            <h2>Escolha o Nome e a Cartela de cada Jogador</h2>
+            <p id="draft-turn-hint">Clique em uma das 8 cartelas abaixo para atribuí-la ao jogador selecionado.</p>
+          </div>
+          <div class="meta-badges">
+            <span class="badge-chip" id="draft-grade-badge">5º Ano EF</span>
+            <span class="badge-chip goal" id="draft-rule-badge">Regra: Linha / Coluna / Diagonal</span>
+          </div>
+        </div>
+        <div class="player-slots" id="player-slots"></div>
+      </div>
+
+      <div class="pool-grid" id="pool-grid"></div>
+
+      <div class="draft-actions">
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-ghost" id="btn-draft-back">← Voltar ao HUD</button>
+          <button type="button" class="btn btn-ghost" id="btn-regen-pool">🔀 Gerar 8 Novas Cartelas</button>
+          <button type="button" class="btn btn-warning" id="btn-auto-pick">⚡ Escolher Aleatoriamente</button>
+        </div>
+        <button type="button" class="btn btn-success" id="btn-start-match" disabled>🚀 Iniciar Partida!</button>
+      </div>
+    </section>
+
+    <!-- ==================== ETAPA 3A: PARTIDA COM CARTELAS ==================== -->
+    <section id="view-game" class="hidden">
+      <div class="caller-panel">
+        <div class="caller-meta">
+          <div class="meta-badges">
+            <span class="badge-chip" id="game-grade-badge">5º Ano EF</span>
+            <span class="badge-chip goal" id="game-rule-badge">Objetivo: Linha / Coluna / Diagonal</span>
+            <span class="badge-chip" id="game-balls-badge">Bolas: 0 / 20</span>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm btn-ghost" id="btn-change-cards">🃏 Trocar Cartelas</button>
+            <button type="button" class="btn btn-sm btn-ghost" id="btn-restart-same">🔄 Reiniciar Rodada</button>
+          </div>
+        </div>
+
+        <div class="caller-main">
+          <div class="ball-sphere" id="ball-sphere">
+            <span>Bola</span>
+            <div id="ball-num">--</div>
+          </div>
+          <div class="question-box">
+            <div class="question-label" id="question-label">Pronto para começar</div>
+            <div class="question-text" id="question-text">Clique em "Sortear Próxima Bola" para iniciar o bingo!</div>
+          </div>
+          <div class="caller-controls">
+            <button type="button" class="btn btn-primary" id="btn-draw">🎱 Sortear Próxima Bola</button>
+            <button type="button" class="btn btn-warning" id="btn-not-in-cards" disabled>⏭️ Não está nas cartelas</button>
+            <button type="button" class="btn btn-sm btn-ghost hidden" id="btn-reveal-skip">👁️ Revelar resposta e avançar</button>
+          </div>
+        </div>
+
+        <div class="feedback-strip" id="feedback-strip">
+          Dica: Quando a bola for sorteada, cada jogador deve clicar na resposta correta em sua própria cartela.
+        </div>
+      </div>
+
+      <div class="boards-grid count-1" id="boards-grid"></div>
+
+      <div class="history-panel">
+        <div class="history-title">Histórico de Bolas Sorteadas (Conferência)</div>
+        <div class="history-list" id="history-list">
+          <span style="color: var(--muted); font-size: 0.84rem;">Nenhuma bola sorteada ainda.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ETAPA 3B: MODO PROFESSOR / PROJETOR ==================== -->
+    <section id="view-projector" class="hidden">
+      <div class="projector-card">
+        <div class="meta-badges" style="justify-content:center; margin-bottom:12px;">
+          <span class="badge-chip" id="prof-grade-badge">5º Ano EF</span>
+          <span class="badge-chip goal" id="prof-balls-badge">Bolas Sorteadas: 0 / 20</span>
+        </div>
+        <div class="ball-sphere" style="margin:0 auto; width:82px; height:82px; font-size:1.7rem;">
+          <span>Bola</span>
+          <div id="prof-ball-num">--</div>
+        </div>
+        <div class="projector-q" id="prof-question">Clique em "Sortear Próxima Bola" para projetar o desafio!</div>
+        <div class="projector-ans hidden" id="prof-answer"></div>
+        <div class="projector-btns">
+          <button type="button" class="btn btn-primary" id="btn-prof-draw">🎱 Sortear Próxima Bola</button>
+          <button type="button" class="btn btn-warning" id="btn-prof-reveal" disabled>👁️ Revelar Resposta</button>
+          <button type="button" class="btn btn-ghost" id="btn-prof-reset">🔄 Reiniciar Sorteio</button>
+        </div>
+      </div>
+
+      <div class="history-panel">
+        <div class="history-title">Conferência do Professor — Bolas já sorteadas</div>
+        <div class="history-list" id="prof-history-list">
+          <span style="color: var(--muted); font-size: 0.84rem;">Nenhuma bola sorteada ainda.</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== MODAL DE VITÓRIA ==================== -->
+  <div class="modal-backdrop hidden" id="win-modal">
+    <div class="modal-card">
+      <h2 id="win-title">🎉 BINGO!</h2>
+      <p id="win-msg"></p>
+      <div class="ranking-list" id="win-ranking"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-warning hidden" id="btn-continue-full">🏆 Continuar p/ Cartela Cheia</button>
+        <button type="button" class="btn btn-primary" id="btn-modal-rematch">🔄 Jogar Novamente</button>
+        <button type="button" class="btn btn-ghost" id="btn-modal-draft">🃏 Trocar Cartelas</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+const CURATED_BANKS = {
+  "5ef": {
+    label: "5º Ano EF",
+    bncc: "5º Ano EF • BNCC EF05MA03 / EF05MA06",
+    items: [
+      { q: "Quanto é 50% de 20?", a: "10", exp: "50% é metade: 20 ÷ 2 = 10." },
+      { q: "Quanto é 25% de 60?", a: "15", exp: "25% é 1/4: 60 ÷ 4 = 15." },
+      { q: "Quanto é 10% de 80?", a: "8", exp: "10% é dividir por 10: 80 ÷ 10 = 8." },
+      { q: "Quanto é 1/2 de 36?", a: "18", exp: "Metade de 36 é 36 ÷ 2 = 18." },
+      { q: "Quanto é 1/4 de 28?", a: "7", exp: "28 ÷ 4 = 7." },
+      { q: "Quanto é 3/4 de 16?", a: "12", exp: "16 ÷ 4 = 4; 4 × 3 = 12." },
+      { q: "Quanto é 20% de 30?", a: "6", exp: "20% equivale a 1/5: 30 ÷ 5 = 6." },
+      { q: "Quanto é 1/5 de 45?", a: "9", exp: "45 ÷ 5 = 9." },
+      { q: "Quanto é 75% de 32?", a: "24", exp: "75% = 3/4: (32 ÷ 4) × 3 = 24." },
+      { q: "Quanto é 50% de 42?", a: "21", exp: "42 ÷ 2 = 21." },
+      { q: "Quanto é 10% de 140?", a: "14", exp: "140 ÷ 10 = 14." },
+      { q: "Quanto é 25% de 100?", a: "25", exp: "25% de 100 é exatamente 25." },
+      { q: "Qual fração simplificada equivale a 50%?", a: "1/2", exp: "50/100 dividido por 50 resulta em 1/2." },
+      { q: "Qual fração simplificada equivale a 25%?", a: "1/4", exp: "25/100 dividido por 25 resulta em 1/4." },
+      { q: "Qual fração simplificada equivale a 75%?", a: "3/4", exp: "75/100 dividido por 25 resulta em 3/4." },
+      { q: "Qual fração simplificada equivale a 20%?", a: "1/5", exp: "20/100 dividido por 20 resulta em 1/5." },
+      { q: "Qual número decimal representa 50%?", a: "0,5", exp: "50 ÷ 100 = 0,5." },
+      { q: "Qual número decimal representa 25%?", a: "0,25", exp: "25 ÷ 100 = 0,25." },
+      { q: "Qual número decimal representa 10%?", a: "0,1", exp: "10 ÷ 100 = 0,1." },
+      { q: "Quanto é 100% de 35?", a: "35", exp: "100% é o valor inteiro: 35." }
+    ]
+  },
+  "6ef": {
+    label: "6º Ano EF",
+    bncc: "6º Ano EF • BNCC EF06MA09 / EF06MA13",
+    items: [
+      { q: "Quanto é 2/3 de 27?", a: "18", exp: "27 ÷ 3 = 9; 9 × 2 = 18." },
+      { q: "Quanto é 3/5 de 40?", a: "24", exp: "40 ÷ 5 = 8; 8 × 3 = 24." },
+      { q: "Quanto é 4/5 de 35?", a: "28", exp: "35 ÷ 5 = 7; 7 × 4 = 28." },
+      { q: "Quanto é 3/8 de 32?", a: "12", exp: "32 ÷ 8 = 4; 4 × 3 = 12." },
+      { q: "Quanto é 15% de 200?", a: "30", exp: "10% = 20 e 5% = 10; 20 + 10 = 30." },
+      { q: "Quanto é 30% de 90?", a: "27", exp: "10% de 90 = 9; 9 × 3 = 27." },
+      { q: "Quanto é 40% de 80?", a: "32", exp: "10% de 80 = 8; 8 × 4 = 32." },
+      { q: "Quanto é 60% de 75?", a: "45", exp: "3/5 de 75 = (75 ÷ 5) × 3 = 45." },
+      { q: "Quanto é 75% de 48?", a: "36", exp: "(48 ÷ 4) × 3 = 36." },
+      { q: "Quanto é 5% de 400?", a: "20", exp: "10% = 40; metade (5%) = 20." },
+      { q: "Quanto é 5/6 de 42?", a: "35", exp: "42 ÷ 6 = 7; 7 × 5 = 35." },
+      { q: "Quanto é 2/7 de 49?", a: "14", exp: "49 ÷ 7 = 7; 7 × 2 = 14." },
+      { q: "Qual porcentagem equivale à fração 3/5?", a: "60%", exp: "3/5 = 60/100 = 60%." },
+      { q: "Qual porcentagem equivale à fração 4/5?", a: "80%", exp: "4/5 = 80/100 = 80%." },
+      { q: "Qual porcentagem equivale à fração 2/5?", a: "40%", exp: "2/5 = 40/100 = 40%." },
+      { q: "Qual fração simplificada equivale a 60%?", a: "3/5", exp: "60/100 dividido por 20 = 3/5." },
+      { q: "Qual número decimal equivale a 3/4?", a: "0,75", exp: "3 ÷ 4 = 0,75." },
+      { q: "Quanto é 1/2 + 1/4 em fração?", a: "3/4", exp: "2/4 + 1/4 = 3/4." },
+      { q: "Quanto é 80% de 50?", a: "40", exp: "80/100 × 50 = 40." },
+      { q: "Qual número decimal equivale a 3/5?", a: "0,6", exp: "3 ÷ 5 = 0,6." }
+    ]
+  },
+  "7ef": {
+    label: "7º Ano EF",
+    bncc: "7º Ano EF • BNCC EF07MA02",
+    items: [
+      { q: "Um produto de R$ 80 teve 25% de desconto. Novo preço?", a: "R$ 60", exp: "25% de 80 = 20; 80 - 20 = R$ 60." },
+      { q: "Um produto de R$ 50 teve 10% de aumento. Novo preço?", a: "R$ 55", exp: "10% de 50 = 5; 50 + 5 = R$ 55." },
+      { q: "Um livro de R$ 120 teve 10% de desconto. Novo preço?", a: "R$ 108", exp: "10% de 120 = 12; 120 - 12 = R$ 108." },
+      { q: "Uma mochila de R$ 200 teve 15% de desconto. Novo preço?", a: "R$ 170", exp: "15% de 200 = 30; 200 - 30 = R$ 170." },
+      { q: "Uma conta de R$ 100 teve 12% de acréscimo. Novo valor?", a: "R$ 112", exp: "100 + 12 = R$ 112." },
+      { q: "Um fone de R$ 150 teve 20% de desconto. Novo preço?", a: "R$ 120", exp: "20% de 150 = 30; 150 - 30 = R$ 120." },
+      { q: "Um ingresso de R$ 40 subiu 25%. Novo valor?", a: "R$ 50", exp: "25% de 40 = 10; 40 + 10 = R$ 50." },
+      { q: "Um jogo de R$ 90 teve 30% de desconto. Novo preço?", a: "R$ 63", exp: "30% de 90 = 27; 90 - 27 = R$ 63." },
+      { q: "De 40 alunos, 30 passaram direto. Qual a porcentagem?", a: "75%", exp: "30/40 = 3/4 = 75%." },
+      { q: "De 25 questões, acertei 20. Qual a porcentagem de acerto?", a: "80%", exp: "20/25 = 80/100 = 80%." },
+      { q: "De 50 jogos, um time venceu 15. Qual % de vitórias?", a: "30%", exp: "15/50 = 30/100 = 30%." },
+      { q: "De 20 peças, 7 têm defeito. Qual a porcentagem defeituosa?", a: "35%", exp: "7/20 = 35/100 = 35%." },
+      { q: "Um item de R$ 80 subiu 5%. Qual o novo valor?", a: "R$ 84", exp: "5% de 80 = 4; 80 + 4 = R$ 84." },
+      { q: "Um item de R$ 60 teve 15% de desconto. Novo preço?", a: "R$ 51", exp: "15% de 60 = 9; 60 - 9 = R$ 51." },
+      { q: "Qual fração irredutível representa 15%?", a: "3/20", exp: "15/100 dividido por 5 = 3/20." },
+      { q: "Qual fração irredutível representa 35%?", a: "7/20", exp: "35/100 dividido por 5 = 7/20." },
+      { q: "Quanto é 2/5 de R$ 250?", a: "R$ 100", exp: "(250 ÷ 5) × 2 = R$ 100." },
+      { q: "Quanto é 3/4 de R$ 180?", a: "R$ 135", exp: "(180 ÷ 4) × 3 = R$ 135." },
+      { q: "Um produto de R$ 400 teve 5% de desconto. Novo preço?", a: "R$ 380", exp: "5% de 400 = 20; 400 - 20 = R$ 380." },
+      { q: "Qual porcentagem corresponde à razão 9/20?", a: "45%", exp: "9/20 = 45/100 = 45%." }
+    ]
+  },
+  "89ef": {
+    label: "8º/9º Ano & 1º EM",
+    bncc: "8º/9º Ano EF & 1º EM • BNCC EF08MA04 / EF09MA05",
+    items: [
+      { q: "Um item de R$ 100 sobe 10% e depois sobe mais 10%. Valor final?", a: "R$ 121", exp: "100 × 1,1 × 1,1 = R$ 121." },
+      { q: "Um item de R$ 100 cai 20% e depois cai mais 10%. Valor final?", a: "R$ 72", exp: "100 × 0,8 × 0,9 = R$ 72." },
+      { q: "Se 25% de um valor é 18, qual é o valor total (100%)?", a: "72", exp: "18 × 4 = 72." },
+      { q: "Se 20% de um número vale 13, qual é o número?", a: "65", exp: "13 × 5 = 65." },
+      { q: "Se 2/3 de uma quantia vale 24, qual é a quantia total?", a: "36", exp: "(24 ÷ 2) × 3 = 36." },
+      { q: "Se 3/5 de um percurso são 45 km, qual é o percurso total?", a: "75 km", exp: "(45 ÷ 3) × 5 = 75 km." },
+      { q: "Um item de R$ 100 sobe 20% e depois cai 20%. Valor final?", a: "R$ 96", exp: "100 × 1,2 = 120; 120 × 0,8 = R$ 96." },
+      { q: "Qual o aumento único equivalente a dois aumentos de 10%?", a: "21%", exp: "1,1 × 1,1 = 1,21 ⇒ +21%." },
+      { q: "Qual o desconto único equivalente a 20% seguido de 10%?", a: "28%", exp: "0,8 × 0,9 = 0,72 ⇒ 100% - 72% = 28%." },
+      { q: "Se um preço passou de R$ 80 para R$ 100, qual foi o aumento %?", a: "25%", exp: "Aumento de 20 sobre 80: 20/80 = 1/4 = 25%." },
+      { q: "Se um preço caiu de R$ 50 para R$ 40, qual foi o desconto %?", a: "20%", exp: "Queda de 10 sobre 50: 10/50 = 20%." },
+      { q: "Quanto é 50% de 50% de 160?", a: "40", exp: "0,5 × 0,5 = 0,25 (25%); 160 ÷ 4 = 40." },
+      { q: "Quanto é 1/2 de 1/3 de 90?", a: "15", exp: "(1/6) × 90 = 15." },
+      { q: "Um capital de R$ 200 rende 10% ao mês (juros simples) em 3 meses. Juros?", a: "R$ 60", exp: "J = 200 × 0,10 × 3 = R$ 60." },
+      { q: "Qual fração equivale a 12,5%?", a: "1/8", exp: "12,5 / 100 = 1/8." },
+      { q: "Se 40% de um total é 32, qual é o total?", a: "80", exp: "32 ÷ 0,4 = 80." },
+      { q: "Um item de R$ 200 sobe 25% e depois cai 20%. Valor final?", a: "R$ 200", exp: "200 × 1,25 = 250; 250 × 0,8 = R$ 200." },
+      { q: "Quanto é 3/4 de 2/3 de 60?", a: "30", exp: "(3/4 × 2/3) = 1/2; 1/2 de 60 = 30." },
+      { q: "Se 15% de um valor é 9, qual é o valor total?", a: "60", exp: "9 ÷ 0,15 = 60." },
+      { q: "Qual é o fator multiplicativo para um aumento de 15%?", a: "1,15", exp: "1 + 0,15 = 1,15." }
+    ]
+  }
+};
+
+const PLAYER_COLORS = [
+  { hex: "#38bdf8", bg: "rgba(56, 189, 248, 0.25)", border: "#38bdf8" },
+  { hex: "#10b981", bg: "rgba(16, 185, 129, 0.25)", border: "#10b981" },
+  { hex: "#f59e0b", bg: "rgba(245, 158, 11, 0.25)", border: "#f59e0b" },
+  { hex: "#f43f5e", bg: "rgba(244, 63, 94, 0.25)", border: "#f43f5e" }
+];
+
+const WIN_LINES = [
+  [0,1,2,3], [4,5,6,7], [8,9,10,11], [12,13,14,15],
+  [0,4,8,12], [1,5,9,13], [2,6,10,14], [3,7,11,15],
+  [0,5,10,15], [3,6,9,12]
+];
+
+const state = {
+  appMode: "cartelas",   // "cartelas" | "professor"
+  grade: "5ef",
+  winMode: "linha",      // "linha" | "cheia"
+  playerCount: 1,
+  // Draft state
+  poolCards: [],         // 8 arrays of 16 items
+  players: [],           // [{ id, name, color, poolIndex, cells, score, won, winLine, markedCurrent }]
+  activePickerIdx: 0,
+  // Match state
+  drawQueue: [],
+  drawnHistory: [],
+  currentBall: null,
+  waitingRound: false,
+  matchFinished: false,
+  // Audio
+  muted: false,
+  audioCtx: null
+};
+
+const $ = (id) => document.getElementById(id);
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+/* ================= SOUND EFFECTS ================= */
+function playTone(freq, dur, type = "sine", vol = 0.08, delay = 0) {
+  if (state.muted) return;
+  try {
+    if (!state.audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      state.audioCtx = new AC();
+    }
+    if (state.audioCtx.state === "suspended") state.audioCtx.resume();
+    const t = state.audioCtx.currentTime + delay;
+    const osc = state.audioCtx.createOscillator();
+    const gain = state.audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, t);
+    gain.gain.setValueAtTime(vol, t);
+    gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    osc.connect(gain);
+    gain.connect(state.audioCtx.destination);
+    osc.start(t);
+    osc.stop(t + dur);
+  } catch (e) {}
+}
+
+function sfxDraw() { playTone(440, 0.09, "triangle", 0.07); playTone(587, 0.12, "triangle", 0.07, 0.07); }
+function sfxHit() { playTone(523, 0.1, "sine", 0.09); playTone(784, 0.16, "sine", 0.09, 0.08); }
+function sfxErr() { playTone(210, 0.18, "sawtooth", 0.06); }
+function sfxBingo() {
+  [523, 659, 784, 1046].forEach((f, i) => playTone(f, 0.22, "triangle", 0.1, i * 0.1));
+}
+
+/* ================= VIEW SWITCHER ================= */
+function showView(name) {
+  $("view-setup").classList.toggle("hidden", name !== "setup");
+  $("view-draft").classList.toggle("hidden", name !== "draft");
+  $("view-game").classList.toggle("hidden", name !== "game");
+  $("view-projector").classList.toggle("hidden", name !== "projector");
+  $("btn-back-setup").classList.toggle("hidden", name === "setup");
+  $("win-modal").classList.add("hidden");
+  updateBnccPill();
+}
+
+function updateBnccPill() {
+  $("bncc-pill").textContent = CURATED_BANKS[state.grade].bncc;
+}
+
+/* ================= SETUP HUD LOGIC ================= */
+function bindChoiceGroup(containerId, onSelect) {
+  const container = $(containerId);
+  container.querySelectorAll(".choice-card").forEach(btn => {
+    btn.addEventListener("click", () => {
+      container.querySelectorAll(".choice-card").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      onSelect(btn.dataset.val);
+    });
+  });
+}
+
+function syncSetupUI() {
+  const isProf = state.appMode === "professor";
+  $("cartelas-only-options").classList.toggle("hidden", isProf);
+  $("btn-setup-next").textContent = isProf
+    ? "Iniciar Sorteio no Projetor ➔"
+    : "Escolher Cartelas (8 opções) ➔";
+  updateBnccPill();
+}
+
+/* ================= DRAFT / 8-CARD SELECTION ================= */
+function generateCardPool() {
+  const items = CURATED_BANKS[state.grade].items;
+  state.poolCards = [];
+  for (let i = 0; i < 8; i++) {
+    state.poolCards.push(shuffle(items).slice(0, 16));
+  }
+}
+
+function openDraftScreen(keepNames = false) {
+  const prevNames = keepNames ? state.players.map(p => p.name) : [];
+  state.players = [];
+  for (let i = 0; i < state.playerCount; i++) {
+    state.players.push({
+      id: i,
+      name: prevNames[i] || (state.playerCount === 1 ? "Minha Cartela" : `Jogador ${i + 1}`),
+      color: PLAYER_COLORS[i % PLAYER_COLORS.length],
+      poolIndex: null,
+      cells: [],
+      score: 0,
+      won: false,
+      winLine: null,
+      markedCurrent: false
+    });
+  }
+  state.activePickerIdx = 0;
+  generateCardPool();
+  $("draft-grade-badge").textContent = CURATED_BANKS[state.grade].label;
+  $("draft-rule-badge").textContent = state.winMode === "linha"
+    ? "Regra: Linha / Coluna / Diagonal"
+    : "Regra: Cartela Cheia (16 casas)";
+  renderDraft();
+  showView("draft");
+}
+
+function renderDraft() {
+  const slotsEl = $("player-slots");
+  slotsEl.innerHTML = "";
+
+  state.players.forEach((p, idx) => {
+    const isActive = idx === state.activePickerIdx;
+    const slot = document.createElement("div");
+    slot.className = "player-slot" + (isActive ? " active-turn" : "");
+    slot.style.borderColor = isActive ? p.color.hex : "var(--border)";
+
+    const statusTxt = p.poolIndex !== null
+      ? `✓ Cartela #${p.poolIndex + 1} escolhida`
+      : (isActive ? "👉 Escolha uma cartela abaixo" : "Aguardando escolha...");
+
+    slot.innerHTML = `
+      <div class="slot-head">
+        <span><span class="slot-dot" style="background:${p.color.hex}"></span>${state.playerCount === 1 ? "Nome da Cartela" : `Jogador ${idx + 1}`}</span>
+        <span style="color:${p.poolIndex !== null ? p.color.hex : "var(--muted)"}">${p.poolIndex !== null ? `#${p.poolIndex + 1}` : "—"}</span>
+      </div>
+      <input type="text" class="slot-input" maxlength="20" value="${escapeHtml(p.name)}" placeholder="Nome da cartela..." />
+      <div class="slot-status">${statusTxt}</div>
+    `;
+
+    const input = slot.querySelector(".slot-input");
+    input.addEventListener("input", (e) => {
+      p.name = e.target.value.trim() || (state.playerCount === 1 ? "Minha Cartela" : `Jogador ${idx + 1}`);
+      renderPoolBadgesOnly();
+    });
+    input.addEventListener("click", (e) => {
+      e.stopPropagation();
+      state.activePickerIdx = idx;
+      highlightActiveSlot();
+    });
+
+    slot.addEventListener("click", () => {
+      state.activePickerIdx = idx;
+      renderDraft();
+    });
+
+    slotsEl.appendChild(slot);
+  });
+
+  const activePlayer = state.players[state.activePickerIdx];
+  const allPicked = state.players.every(p => p.poolIndex !== null);
+  $("draft-turn-hint").innerHTML = allPicked
+    ? `✅ Todas as cartelas foram escolhidas! Você ainda pode ajustar nomes ou trocar alguma cartela antes de iniciar.`
+    : `Vez de <strong style="color:${activePlayer.color.hex}">${escapeHtml(activePlayer.name)}</strong> escolher uma das 8 cartelas disponíveis abaixo.`;
+
+  $("btn-start-match").disabled = !allPicked;
+  renderPoolGrid();
+}
+
+function highlightActiveSlot() {
+  const slots = $("player-slots").querySelectorAll(".player-slot");
+  slots.forEach((el, idx) => {
+    const isActive = idx === state.activePickerIdx;
+    el.classList.toggle("active-turn", isActive);
+    el.style.borderColor = isActive ? state.players[idx].color.hex : "var(--border)";
+  });
+}
+
+function renderPoolBadgesOnly() {
+  const cards = $("pool-grid").querySelectorAll(".pool-card");
+  cards.forEach((cardEl, poolIdx) => {
+    const owner = state.players.find(p => p.poolIndex === poolIdx);
+    const badge = cardEl.querySelector(".owner-badge");
+    if (owner && badge) {
+      badge.textContent = `✓ ${owner.name}`;
+    }
+  });
+}
+
+function renderPoolGrid() {
+  const poolEl = $("pool-grid");
+  poolEl.innerHTML = "";
+
+  state.poolCards.forEach((cardItems, poolIdx) => {
+    const owner = state.players.find(p => p.poolIndex === poolIdx);
+    const cardEl = document.createElement("div");
+    cardEl.className = "pool-card" + (owner ? " taken" : "");
+    if (owner) {
+      cardEl.style.borderColor = owner.color.hex;
+      cardEl.style.boxShadow = `0 0 0 1px ${owner.color.hex}55`;
+    }
+
+    const badgeHtml = owner
+      ? `<span class="owner-badge" style="background:${owner.color.hex}">✓ ${escapeHtml(owner.name)}</span>`
+      : `<span style="font-size:0.74rem; color:var(--muted); font-weight:700;">Disponível</span>`;
+
+    const cellsHtml = cardItems.map(it => `<div class="mini-cell">${escapeHtml(it.a)}</div>`).join("");
+
+    cardEl.innerHTML = `
+      <div class="pool-card-head">
+        <span class="pool-card-num">Cartela #${poolIdx + 1}</span>
+        ${badgeHtml}
+      </div>
+      <div class="mini-grid">${cellsHtml}</div>
+    `;
+
+    cardEl.addEventListener("click", () => handlePoolCardClick(poolIdx));
+    poolEl.appendChild(cardEl);
+  });
+}
+
+function handlePoolCardClick(poolIdx) {
+  const active = state.players[state.activePickerIdx];
+  const existingOwner = state.players.find(p => p.poolIndex === poolIdx);
+
+  if (existingOwner && existingOwner.id !== active.id) {
+    sfxErr();
+    return;
+  }
+
+  if (existingOwner && existingOwner.id === active.id) {
+    active.poolIndex = null;
+  } else {
+    active.poolIndex = poolIdx;
+    sfxHit();
+    const nextUnpicked = state.players.findIndex(p => p.poolIndex === null);
+    if (nextUnpicked !== -1) {
+      state.activePickerIdx = nextUnpicked;
+    }
+  }
+  renderDraft();
+}
+
+function autoPickRemaining() {
+  const taken = new Set(state.players.map(p => p.poolIndex).filter(i => i !== null));
+  const free = [0,1,2,3,4,5,6,7].filter(i => !taken.has(i));
+  const shuffledFree = shuffle(free);
+  let k = 0;
+  state.players.forEach(p => {
+    if (p.poolIndex === null && k < shuffledFree.length) {
+      p.poolIndex = shuffledFree[k++];
+    }
+  });
+  sfxHit();
+  renderDraft();
+}
+
+/* ================= MATCH GAMEPLAY (1 TO 4 BOARDS) ================= */
+function startMatch() {
+  const bank = CURATED_BANKS[state.grade];
+  state.drawQueue = shuffle(bank.items);
+  state.drawnHistory = [];
+  state.currentBall = null;
+  state.waitingRound = false;
+  state.matchFinished = false;
+
+  state.players.forEach(p => {
+    const baseCards = state.poolCards[p.poolIndex] || shuffle(bank.items).slice(0, 16);
+    p.cells = baseCards.map(it => ({ q: it.q, a: it.a, exp: it.exp, marked: false }));
+    p.score = 0;
+    p.won = false;
+    p.winLine = null;
+    p.markedCurrent = false;
+  });
+
+  $("game-grade-badge").textContent = bank.label;
+  updateRuleBadge();
+  $("ball-num").textContent = "--";
+  $("question-label").textContent = "Pronto para começar";
+  $("question-text").textContent = 'Clique em "Sortear Próxima Bola" para iniciar o bingo!';
+  $("btn-draw").disabled = false;
+  $("btn-not-in-cards").disabled = true;
+  $("btn-reveal-skip").classList.add("hidden");
+  setFeedback("info", "Quando a bola for sorteada, cada jogador deve clicar na resposta correta em sua cartela.");
+
+  renderBoards();
+  renderHistory();
+  updateMatchMeta();
+  showView("game");
+}
+
+function updateRuleBadge() {
+  $("game-rule-badge").textContent = state.winMode === "linha"
+    ? "Objetivo: Linha, Coluna ou Diagonal"
+    : "Objetivo: Cartela Cheia (16/16)";
+}
+
+function updateMatchMeta() {
+  const total = CURATED_BANKS[state.grade].items.length;
+  const drawn = state.drawnHistory.length + (state.waitingRound ? 1 : 0);
+  $("game-balls-badge").textContent = `Bolas: ${drawn} / ${total}`;
+}
+
+function setFeedback(kind, html) {
+  const el = $("feedback-strip");
+  el.className = "feedback-strip" + (kind ? ` ${kind}` : "");
+  el.innerHTML = html;
+}
+
+function getPlayersWithCurrentAnswerPending() {
+  if (!state.currentBall) return [];
+  return state.players.filter(p =>
+    p.cells.some(c => c.a === state.currentBall.a && !c.marked)
+  );
+}
+
+function drawNextBall() {
+  if (state.matchFinished) return;
+  if (state.drawQueue.length === 0) {
+    setFeedback("info", "Todas as 20 bolas deste nível já foram sorteadas! Clique em Reiniciar Rodada para jogar novamente.");
+    $("btn-draw").disabled = true;
+    return;
+  }
+
+  state.currentBall = state.drawQueue.shift();
+  state.waitingRound = true;
+  state.players.forEach(p => { p.markedCurrent = false; });
+
+  const ballIndex = state.drawnHistory.length + 1;
+  $("ball-num").textContent = String(ballIndex).padStart(2, "0");
+  $("question-label").textContent = `Desafio da Bola #${ballIndex}`;
+  $("question-text").textContent = state.currentBall.q;
+  $("btn-draw").disabled = true;
+  $("btn-not-in-cards").disabled = false;
+  $("btn-reveal-skip").classList.add("hidden");
+
+  sfxDraw();
+  setFeedback("", state.playerCount === 1
+    ? 'Encontre a resposta na sua cartela ou clique em "Não está nas cartelas".'
+    : 'Todos os jogadores que tiverem a resposta devem marcá-la em suas cartelas!'
+  );
+  renderBoards();
+  updateMatchMeta();
+}
+
+function completeCurrentRound(feedbackHtml) {
+  if (!state.currentBall) return;
+  state.waitingRound = false;
+  state.drawnHistory.push(state.currentBall);
+  $("btn-draw").disabled = state.matchFinished || state.drawQueue.length === 0;
+  $("btn-not-in-cards").disabled = true;
+  $("btn-reveal-skip").classList.add("hidden");
+  setFeedback("good", feedbackHtml);
+  renderHistory();
+  renderBoards();
+  updateMatchMeta();
+}
+
+function handleCellClick(playerIdx, cellIdx, btnEl) {
+  if (!state.waitingRound || !state.currentBall || state.matchFinished) return;
+  const player = state.players[playerIdx];
+  const cell = player.cells[cellIdx];
+  if (cell.marked) return;
+
+  if (cell.a === state.currentBall.a) {
+    cell.marked = true;
+    player.markedCurrent = true;
+    player.score += 100;
+    sfxHit();
+
+    const winners = evaluateWinConditions();
+    const pending = getPlayersWithCurrentAnswerPending();
+
+    if (winners.length > 0) {
+      completeCurrentRound(`✓ Resposta: <strong>${escapeHtml(state.currentBall.a)}</strong> (${escapeHtml(state.currentBall.exp)})`);
+      openWinModal(winners);
+      return;
+    }
+
+    if (pending.length === 0) {
+      completeCurrentRound(`✓ Todos conferiram! Resposta: <strong>${escapeHtml(state.currentBall.a)}</strong> — ${escapeHtml(state.currentBall.exp)} Sorteie a próxima bola!`);
+    } else {
+      const names = pending.map(p => `<strong>${escapeHtml(p.name)}</strong>`).join(", ");
+      setFeedback("info", `✓ <strong>${escapeHtml(player.name)}</strong> marcou <strong>${escapeHtml(cell.a)}</strong>! Ainda falta conferir: ${names}.`);
+      renderBoards();
+    }
+  } else {
+    player.score = Math.max(0, player.score - 15);
+    sfxErr();
+    btnEl.classList.remove("wrong-shake");
+    void btnEl.offsetWidth;
+    btnEl.classList.add("wrong-shake");
+    setFeedback("bad", `✗ <strong>${escapeHtml(player.name)}</strong> clicou em <strong>${escapeHtml(cell.a)}</strong> (-15 pts). Tente novamente!`);
+    updatePlayerHeaderOnly(playerIdx);
+  }
+}
+
+function handleNotInCards() {
+  if (!state.waitingRound || !state.currentBall || state.matchFinished) return;
+  const pending = getPlayersWithCurrentAnswerPending();
+
+  if (pending.length > 0) {
+    pending.forEach(p => { p.score = Math.max(0, p.score - 15); });
+    sfxErr();
+    const names = pending.map(p => `<strong>${escapeHtml(p.name)}</strong>`).join(", ");
+    setFeedback("bad", `⚠️ Atenção! A resposta ainda <strong>ESTÁ</strong> na cartela de: ${names}. Procure com calma antes de passar!`);
+    $("btn-reveal-skip").classList.remove("hidden");
+    renderBoards();
+  } else {
+    state.players.forEach(p => { p.score += 50; });
+    sfxHit();
+    completeCurrentRound(`✓ Conferência perfeita (+50 pts)! A resposta era <strong>${escapeHtml(state.currentBall.a)}</strong> (${escapeHtml(state.currentBall.exp)}), que não estava em nenhuma cartela.`);
+  }
+}
+
+function handleRevealAndSkip() {
+  if (!state.waitingRound || !state.currentBall || state.matchFinished) return;
+  const ball = state.currentBall;
+  completeCurrentRound(`👁️ Resposta revelada: <strong>${escapeHtml(ball.a)}</strong> (${escapeHtml(ball.exp)}). Bola avançada sem pontuação extra.`);
+}
+
+function evaluateWinConditions() {
+  const winners = [];
+
+  state.players.forEach(p => {
+    const markedCount = p.cells.filter(c => c.marked).length;
+    if (state.winMode === "cheia") {
+      if (markedCount === 16) {
+        p.won = true;
+        p.winLine = Array.from({ length: 16 }, (_, i) => i);
+        winners.push(p);
+      }
+    } else {
+      const foundLine = WIN_LINES.find(line => line.every(idx => p.cells[idx].marked));
+      if (foundLine) {
+        p.won = true;
+        p.winLine = foundLine;
+        winners.push(p);
+      }
+    }
+  });
+
+  if (winners.length > 0) {
+    state.matchFinished = true;
+    sfxBingo();
+  }
+  return winners;
+}
+
+function isOneAwayFromWin(p) {
+  if (state.winMode === "cheia") {
+    return p.cells.filter(c => c.marked).length === 15;
+  }
+  return WIN_LINES.some(line => line.filter(idx => p.cells[idx].marked).length === 3);
+}
+
+function updatePlayerHeaderOnly(playerIdx) {
+  const scoreEl = document.querySelector(`[data-player-score="${playerIdx}"]`);
+  if (scoreEl) scoreEl.textContent = `${state.players[playerIdx].score} pts`;
+}
+
+function renderBoards() {
+  const grid = $("boards-grid");
+  grid.className = `boards-grid count-${state.players.length}`;
+  grid.innerHTML = "";
+
+  state.players.forEach((p, pIdx) => {
+    const markedCount = p.cells.filter(c => c.marked).length;
+    const oneAway = !p.won && isOneAwayFromWin(p);
+    const hasLineInFull = state.winMode === "cheia" && WIN_LINES.some(line => line.every(i => p.cells[i].marked));
+
+    const board = document.createElement("div");
+    board.className = "player-board" + (p.won ? " winner-board" : "");
+    board.style.borderColor = p.won ? "#f59e0b" : `${p.color.hex}66`;
+
+    let statusPill = "";
+    if (p.won) {
+      statusPill = `<span class="stat-pill hot">🏆 VENCEDOR!</span>`;
+    } else if (p.markedCurrent && state.waitingRound) {
+      statusPill = `<span class="stat-pill done-round">✓ Marcou!</span>`;
+    } else if (oneAway) {
+      statusPill = `<span class="stat-pill hot">🔥 Falta 1!</span>`;
+    } else if (hasLineInFull) {
+      statusPill = `<span class="stat-pill done-round">★ Linha!</span>`;
+    }
+
+    board.innerHTML = `
+      <div class="board-head">
+        <div class="board-name-wrap">
+          <span class="board-color-bar" style="background:${p.color.hex}"></span>
+          <span class="board-name">${escapeHtml(p.name)}</span>
+        </div>
+        <div class="board-stats">
+          ${statusPill}
+          <span class="stat-pill">${markedCount}/16</span>
+          <span class="stat-pill" data-player-score="${pIdx}">${p.score} pts</span>
+        </div>
+      </div>
+      <div class="bingo-grid"></div>
+    `;
+
+    const cellsWrap = board.querySelector(".bingo-grid");
+    p.cells.forEach((cell, cIdx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "bingo-cell" + (cell.marked ? " marked" : "");
+      if (cell.marked) {
+        btn.style.background = p.color.bg;
+        btn.style.borderColor = p.color.hex;
+      }
+      if (p.winLine && p.winLine.includes(cIdx)) {
+        btn.classList.add("win-line");
+      }
+      btn.textContent = cell.a;
+      btn.addEventListener("click", () => handleCellClick(pIdx, cIdx, btn));
+      cellsWrap.appendChild(btn);
+    });
+
+    grid.appendChild(board);
+  });
+}
+
+function renderHistory() {
+  const listEl = $("history-list");
+  if (state.drawnHistory.length === 0) {
+    listEl.innerHTML = '<span style="color: var(--muted); font-size: 0.84rem;">Nenhuma bola sorteada ainda.</span>';
+    return;
+  }
+  listEl.innerHTML = state.drawnHistory
+    .map((item, idx) => `<div class="history-chip">#${idx + 1}: <strong>${escapeHtml(item.a)}</strong> <span style="color:var(--muted)">(${escapeHtml(item.q)})</span></div>`)
+    .reverse()
+    .join("");
+}
+
+function openWinModal(winners) {
+  const names = winners.map(w => `<strong>${escapeHtml(w.name)}</strong>`).join(" e ");
+  if (state.winMode === "cheia") {
+    $("win-title").textContent = "🏆 CARTELA CHEIA!";
+    $("win-msg").innerHTML = `${names} completou todas as <strong>16 casas</strong> e venceu a partida!`;
+    $("btn-continue-full").classList.add("hidden");
+  } else {
+    $("win-title").textContent = "🎉 BINGO!";
+    $("win-msg").innerHTML = `${names} fechou uma <strong>linha, coluna ou diagonal</strong> vencedora! Deseja continuar até a Cartela Cheia?`;
+    $("btn-continue-full").classList.remove("hidden");
+  }
+
+  const ranked = state.players.slice().sort((a, b) => {
+    const aw = a.won ? 1 : 0;
+    const bw = b.won ? 1 : 0;
+    if (bw !== aw) return bw - aw;
+    const am = a.cells.filter(c => c.marked).length;
+    const bm = b.cells.filter(c => c.marked).length;
+    if (bm !== am) return bm - am;
+    return b.score - a.score;
+  });
+
+  $("win-ranking").innerHTML = ranked.map((p, idx) => {
+    const marked = p.cells.filter(c => c.marked).length;
+    return `
+      <div class="rank-row">
+        <span><span class="slot-dot" style="background:${p.color.hex}"></span>${idx + 1}º ${escapeHtml(p.name)}</span>
+        <span>${marked}/16 casas • ${p.score} pts</span>
+      </div>
+    `;
+  }).join("");
+
+  $("win-modal").classList.remove("hidden");
+}
+
+/* ================= PROJECTOR MODE ================= */
+function startProjectorMode() {
+  const bank = CURATED_BANKS[state.grade];
+  state.drawQueue = shuffle(bank.items);
+  state.drawnHistory = [];
+  state.currentBall = null;
+
+  $("prof-grade-badge").textContent = bank.label;
+  $("prof-balls-badge").textContent = `Bolas Sorteadas: 0 / ${bank.items.length}`;
+  $("prof-ball-num").textContent = "--";
+  $("prof-question").textContent = 'Clique em "Sortear Próxima Bola" para projetar o desafio!';
+  $("prof-answer").classList.add("hidden");
+  $("btn-prof-draw").disabled = false;
+  $("btn-prof-reveal").disabled = true;
+  renderProjectorHistory();
+  showView("projector");
+}
+
+function drawProjectorBall() {
+  if (state.drawQueue.length === 0) {
+    $("prof-question").textContent = "Fim do sorteio! Todas as 20 bolas deste nível foram sorteadas.";
+    $("btn-prof-draw").disabled = true;
+    $("btn-prof-reveal").disabled = true;
+    return;
+  }
+  state.currentBall = state.drawQueue.shift();
+  state.drawnHistory.push(state.currentBall);
+  const n = state.drawnHistory.length;
+  $("prof-ball-num").textContent = String(n).padStart(2, "0");
+  $("prof-balls-badge").textContent = `Bolas Sorteadas: ${n} / ${CURATED_BANKS[state.grade].items.length}`;
+  $("prof-question").textContent = state.currentBall.q;
+  $("prof-answer").classList.add("hidden");
+  $("btn-prof-reveal").disabled = false;
+  sfxDraw();
+  renderProjectorHistory();
+}
+
+function revealProjectorAnswer() {
+  if (!state.currentBall) return;
+  $("prof-answer").innerHTML = `Resposta: <strong>${escapeHtml(state.currentBall.a)}</strong> — ${escapeHtml(state.currentBall.exp)}`;
+  $("prof-answer").classList.remove("hidden");
+  $("btn-prof-reveal").disabled = true;
+  sfxHit();
+}
+
+function renderProjectorHistory() {
+  const el = $("prof-history-list");
+  if (state.drawnHistory.length === 0) {
+    el.innerHTML = '<span style="color: var(--muted); font-size: 0.84rem;">Nenhuma bola sorteada ainda.</span>';
+    return;
+  }
+  el.innerHTML = state.drawnHistory
+    .map((item, idx) => `<div class="history-chip">#${idx + 1}: <strong>${escapeHtml(item.a)}</strong> <span style="color:var(--muted)">(${escapeHtml(item.q)})</span></div>`)
+    .reverse()
+    .join("");
+}
+
+/* ================= EVENT BINDINGS ================= */
+bindChoiceGroup("opt-app-mode", (val) => { state.appMode = val; syncSetupUI(); });
+bindChoiceGroup("opt-grade", (val) => { state.grade = val; syncSetupUI(); });
+bindChoiceGroup("opt-win-mode", (val) => { state.winMode = val; });
+bindChoiceGroup("opt-player-count", (val) => { state.playerCount = Number(val); });
+
+$("btn-setup-next").addEventListener("click", () => {
+  if (state.appMode === "professor") {
+    startProjectorMode();
+  } else {
+    openDraftScreen(false);
+  }
+});
+
+$("btn-back-setup").addEventListener("click", () => showView("setup"));
+$("btn-draft-back").addEventListener("click", () => showView("setup"));
+$("btn-regen-pool").addEventListener("click", () => {
+  state.players.forEach(p => { p.poolIndex = null; });
+  state.activePickerIdx = 0;
+  generateCardPool();
+  sfxDraw();
+  renderDraft();
+});
+$("btn-auto-pick").addEventListener("click", autoPickRemaining);
+$("btn-start-match").addEventListener("click", startMatch);
+
+$("btn-draw").addEventListener("click", drawNextBall);
+$("btn-not-in-cards").addEventListener("click", handleNotInCards);
+$("btn-reveal-skip").addEventListener("click", handleRevealAndSkip);
+$("btn-restart-same").addEventListener("click", startMatch);
+$("btn-change-cards").addEventListener("click", () => openDraftScreen(true));
+
+$("btn-prof-draw").addEventListener("click", drawProjectorBall);
+$("btn-prof-reveal").addEventListener("click", revealProjectorAnswer);
+$("btn-prof-reset").addEventListener("click", startProjectorMode);
+
+$("btn-continue-full").addEventListener("click", () => {
+  state.winMode = "cheia";
+  state.matchFinished = false;
+  state.players.forEach(p => { p.won = false; p.winLine = null; });
+  $("win-modal").classList.add("hidden");
+  updateRuleBadge();
+  $("btn-draw").disabled = state.drawQueue.length === 0;
+  setFeedback("info", "Modo atualizado para Cartela Cheia! Continue sorteando até alguém completar 16/16.");
+  renderBoards();
+});
+
+$("btn-modal-rematch").addEventListener("click", startMatch);
+$("btn-modal-draft").addEventListener("click", () => openDraftScreen(true));
+
+$("btn-mute").addEventListener("click", () => {
+  state.muted = !state.muted;
+  $("btn-mute").textContent = state.muted ? "🔇 Som Mudo" : "🔊 Som Ativo";
+});
+
+window.addEventListener("load", () => {
+  syncSetupUI();
+  showView("setup");
+});
+</script>
+</body>
+</html>
