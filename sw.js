@@ -1,0 +1,88 @@
+// ============================================================================
+// Service Worker — Portal de Jogos Didáticos (Cache-First Offline)
+// IMPORTANTE: Ao atualizar qualquer jogo ou arquivo do Hub, incremente
+// CACHE_NAME (ex.: v1 -> v2) para que os dispositivos baixem a nova versão.
+// ============================================================================
+const CACHE_NAME = "jogos-didaticos-v1";
+
+const PRECACHE_URLS = [
+    "./",
+    "./index.html",
+    "./style.css",
+    "./script.js",
+    "./favicon.svg",
+    "./manifest.json",
+    "./data/jogos.js",
+    "./shared/hub-bridge.js",
+    "./assets/capa-bingo-porcentagem.svg",
+    "./assets/capa-fatoracao.svg",
+    "./assets/capa-grafico-log.svg",
+    "./assets/capa-lancamento-obliquo.svg",
+    "./assets/capa-leis-newton.svg",
+    "./assets/capa-log-existencia.svg",
+    "./assets/capa-memoria-fracoes.svg",
+    "./assets/capa-mercadinho.svg",
+    "./assets/capa-mmc.svg",
+    "./assets/capa-pratica-log.svg",
+    "./assets/capa-problemas-lancamento.svg",
+    "./assets/capa-problemas-newton.svg",
+    "./jogos/bingo-porcentagem/index.html",
+    "./jogos/corrida-fatoracao/index.html",
+    "./jogos/grafico-logaritmo/index.html",
+    "./jogos/jogo-mmc/index.html",
+    "./jogos/lancamento-obliquo/index.html",
+    "./jogos/leis-newton/index.html",
+    "./jogos/log-existencia/index.html",
+    "./jogos/memoria-fracoes/index.html",
+    "./jogos/mercadinho-descontos/index.html",
+    "./jogos/pratica-logaritmos/index.html",
+    "./jogos/problemas-lancamento/index.html",
+    "./jogos/problemas-newton/index.html"
+];
+
+self.addEventListener("install", (event) => {
+    event.waitUntil(
+        caches.open(CACHE_NAME)
+            .then((cache) => cache.addAll(PRECACHE_URLS))
+            .then(() => self.skipWaiting())
+    );
+});
+
+self.addEventListener("activate", (event) => {
+    event.waitUntil(
+        caches.keys()
+            .then((keys) => Promise.all(
+                keys
+                    .filter((key) => key !== CACHE_NAME)
+                    .map((key) => caches.delete(key))
+            ))
+            .then(() => self.clients.claim())
+    );
+});
+
+self.addEventListener("fetch", (event) => {
+    const req = event.request;
+    if (req.method !== "GET") return;
+
+    const url = new URL(req.url);
+    if (url.origin !== self.location.origin) return;
+
+    event.respondWith(
+        caches.match(req, { ignoreSearch: true }).then((cached) => {
+            if (cached) return cached;
+            return fetch(req)
+                .then((response) => {
+                    if (response && response.status === 200 && response.type === "basic") {
+                        const clone = response.clone();
+                        caches.open(CACHE_NAME).then((cache) => cache.put(req, clone));
+                    }
+                    return response;
+                })
+                .catch(() => {
+                    if (req.mode === "navigate") {
+                        return caches.match("./index.html");
+                    }
+                });
+        })
+    );
+});

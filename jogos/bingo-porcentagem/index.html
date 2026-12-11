@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bingo das Frações e Porcentagens — Jogos Didáticos</title>
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
   <style>
     :root {
       --bg: #0f172a;
@@ -1050,7 +1051,7 @@
           </div>
         </div>
 
-        <div class="feedback-strip" id="feedback-strip">
+        <div class="feedback-strip" id="feedback-strip" aria-live="polite">
           Dica: Quando a bola for sorteada, cada jogador deve clicar na resposta correta em sua própria cartela.
         </div>
       </div>
@@ -1108,6 +1109,7 @@
     </div>
   </div>
 
+<script src="../../shared/hub-bridge.js"></script>
 <script>
 const CURATED_BANKS = {
   "5ef": {
@@ -1628,6 +1630,7 @@ function handleCellClick(playerIdx, cellIdx, btnEl) {
     if (winners.length > 0) {
       completeCurrentRound(`✓ Resposta: <strong>${escapeHtml(state.currentBall.a)}</strong> (${escapeHtml(state.currentBall.exp)})`);
       openWinModal(winners);
+        if (window.HubBridge) HubBridge.registrarProgresso("bingo-porcentagem", { acertos: 1 });
       return;
     }
 

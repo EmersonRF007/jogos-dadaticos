@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mercadinho dos Descontos (5º Ano EF)</title>
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
 <style>
   :root {
     --bg: #0f172a;
@@ -631,6 +632,7 @@
   </main>
 </div>
 
+<script src="../../shared/hub-bridge.js"></script>
 <script>
 "use strict";
 
@@ -904,6 +906,7 @@ function buildResolutionSteps() {
 }
 
 function checkTransaction() {
+  if (window.HubBridge) HubBridge.registrarProgresso("mercadinho-descontos", { acertos: 1 });
   if (state.roundPhase === "feedback") {
     generateClientRound();
     return;

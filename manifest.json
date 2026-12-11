@@ -1,0 +1,24 @@
+{
+  "name": "Laboratório Didático — Jogos de Física e Matemática",
+  "short_name": "Jogos Didáticos",
+  "description": "Portal interativo e 100% offline de jogos e simuladores de Física e Matemática alinhados à BNCC.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0f172a",
+  "theme_color": "#0284c7",
+  "lang": "pt-BR",
+  "categories": [
+    "education",
+    "games"
+  ],
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

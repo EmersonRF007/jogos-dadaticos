@@ -18,6 +18,7 @@
 >
 
 <title>Desafio dos Logaritmos</title>
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
 
 <style>
 
@@ -1213,6 +1214,7 @@
 
 </div>
 
+<script src="../../shared/hub-bridge.js"></script>
 <script>
 
 "use strict";
@@ -1813,6 +1815,7 @@ function showFeedback(
    ========================================================= */
 
 function handleSubmit() {
+  if (window.HubBridge) HubBridge.registrarProgresso("pratica-logaritmos", { acertos: 1 });
 
     /*
         Se não estiver aguardando resposta,

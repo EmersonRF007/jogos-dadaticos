@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Corrida da Fatoração</title>
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
 <style>
   :root{
     --bg:#0f172a;
@@ -259,6 +260,51 @@
   .startButton{margin-top:18px;font-size:1.05rem;padding:12px 24px}
   .startHint{margin-top:12px;font-size:.82rem;color:#94a3b8}
 
+
+  #game {
+    touch-action: none;
+  }
+  .touch-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .touch-group {
+    display: flex;
+    gap: 8px;
+    flex: 1;
+    min-width: 150px;
+  }
+  .touch-btn {
+    flex: 1;
+    min-height: 48px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    background: #1e293b;
+    color: #f8fafc;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: transform 0.1s ease, background-color 0.15s ease;
+  }
+  .touch-btn:active,
+  .touch-btn.pressed {
+    background: #2563eb;
+    transform: scale(0.97);
+  }
+  .touch-hint {
+    width: 100%;
+    text-align: center;
+    font-size: 0.82rem;
+    color: #64748b;
+  }
 </style>
 </head>
 <body>
@@ -303,9 +349,21 @@
         <h2>Corrida da Fatoração</h2>
         <p>Você tem <strong>3 Vidas</strong>. Controle o carrinho, pegue apenas os números primos que dividem exatamente o número atual e chegue até <strong>1</strong> para avançar para o próximo nível!</p>
         <button class="primary startButton" id="startBtn">▶ START</button>
-        <div class="startHint">Setas do Teclado para mover • Espaço para pausar</div>
+        <div class="startHint">Setas do Teclado ou Controles Táteis / Deslize na pista • Espaço para pausar</div>
       </div>
     </div>
+  </div>
+
+  <div class="touch-controls" aria-label="Controles táteis da pista">
+    <div class="touch-group">
+      <button type="button" class="touch-btn" id="btnTouchUp" aria-label="Subir faixa">▲ Subir</button>
+      <button type="button" class="touch-btn" id="btnTouchDown" aria-label="Descer faixa">▼ Descer</button>
+    </div>
+    <div class="touch-group">
+      <button type="button" class="touch-btn" id="btnTouchLeft" aria-label="Recuar carrinho">◀ Recuar</button>
+      <button type="button" class="touch-btn" id="btnTouchRight" aria-label="Avançar carrinho">Avançar ▶</button>
+    </div>
+    <div class="touch-hint">No celular ou tablet: use os botões acima ou deslize para cima/baixo na pista.</div>
   </div>
 
   <section class="bottom">
@@ -313,7 +371,7 @@
       <h2>Fatores coletados (Número Atual)</h2>
       <div id="factors" class="factorLine">Nenhum ainda.</div>
       <div id="history" class="history">A corrida começa automaticamente.</div>
-      <div id="status" class="status info">Use ↑ ↓ ← → para mover.</div>
+      <div id="status" class="status info" aria-live="polite">Use ↑ ↓ ← → para mover.</div>
       <div class="keys">Teclado: Setas = mover • Espaço = pausar • R = nova corrida</div>
     </div>
     <div class="panel">
@@ -335,11 +393,21 @@
   </div>
 </div>
 
+<script src="../../shared/hub-bridge.js"></script>
 <script>
 "use strict";
 
 const canvas = document.getElementById("game");
 const ctx = canvas.getContext("2d");
+const LOGICAL_WIDTH = 1280;
+const LOGICAL_HEIGHT = 520;
+function setupHiDPICanvas() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.round(LOGICAL_WIDTH * dpr);
+  canvas.height = Math.round(LOGICAL_HEIGHT * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+setupHiDPICanvas();
 
 const UI = {
   currentNumber: document.getElementById("currentNumber"),
@@ -613,6 +681,7 @@ function hitObstacle(){
 }
 
 function finishGame(){
+  if (window.HubBridge) HubBridge.registrarProgresso("corrida-fatoracao", { pontuacao: Math.max(0, Math.floor(game.score)), acertos: game.factoredCount || 0 });
   game.finished=true;
   game.elapsed = (performance.now()-game.startTime)/1000;
   setFeedback("Fim de Jogo!","bad",999999);
@@ -672,6 +741,63 @@ document.getElementById("pauseBtn").addEventListener("click",togglePause);
 document.getElementById("againBtn").addEventListener("click",startGame);
 document.getElementById("startBtn").addEventListener("click",launchGame);
 
+// Controles táteis e gesto swipe para celulares/tablets
+const btnTouchUp = document.getElementById("btnTouchUp");
+const btnTouchDown = document.getElementById("btnTouchDown");
+const btnTouchLeft = document.getElementById("btnTouchLeft");
+const btnTouchRight = document.getElementById("btnTouchRight");
+
+if (btnTouchUp) {
+  btnTouchUp.addEventListener("pointerdown", (e) => {
+    e.preventDefault();
+    moveLane(-1);
+  });
+}
+if (btnTouchDown) {
+  btnTouchDown.addEventListener("pointerdown", (e) => {
+    e.preventDefault();
+    moveLane(1);
+  });
+}
+
+function bindHoldKey(btn, keyName) {
+  if (!btn) return;
+  const startHold = (e) => {
+    e.preventDefault();
+    keysMap[keyName] = true;
+    btn.classList.add("pressed");
+  };
+  const stopHold = () => {
+    keysMap[keyName] = false;
+    btn.classList.remove("pressed");
+  };
+  btn.addEventListener("pointerdown", startHold);
+  btn.addEventListener("pointerup", stopHold);
+  btn.addEventListener("pointercancel", stopHold);
+  btn.addEventListener("pointerleave", stopHold);
+}
+bindHoldKey(btnTouchLeft, "ArrowLeft");
+bindHoldKey(btnTouchRight, "ArrowRight");
+
+// Gesto swipe vertical direto na pista
+let swipeStartY = null;
+canvas.addEventListener("pointerdown", (e) => {
+  swipeStartY = e.clientY;
+});
+canvas.addEventListener("pointerup", (e) => {
+  if (swipeStartY === null) return;
+  const dy = e.clientY - swipeStartY;
+  if (Math.abs(dy) >= 24) {
+    moveLane(dy < 0 ? -1 : 1);
+  }
+  swipeStartY = null;
+});
+canvas.addEventListener("pointercancel", () => {
+  swipeStartY = null;
+});
+window.addEventListener("resize", setupHiDPICanvas);
+
+
 function rectHit(ax,ay,aw,ah,bx,by,bw,bh){
   return ax < bx+bw && ax+aw > bx && ay < by+bh && ay+ah > by;
 }
@@ -697,7 +823,7 @@ function update(dt){
     game.newNumberTimer -= dt;
   }
 
-  while(game.trackEndX - game.worldX < canvas.width * 2.2 && !game.finished){
+  while(game.trackEndX - game.worldX < LOGICAL_WIDTH * 2.2 && !game.finished){
     appendTrackChunk();
   }
 
@@ -730,7 +856,7 @@ function update(dt){
 }
 
 function draw(){
-  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.clearRect(0,0,LOGICAL_WIDTH,LOGICAL_HEIGHT);
   drawSky();
   drawRoad();
   drawItems();
@@ -749,26 +875,26 @@ function draw(){
     ctx.strokeStyle = "#1e40af"; 
     
     // Texto do número principal
-    ctx.strokeText(game.newNumberMsg, canvas.width / 2, canvas.height / 2 - 30);
-    ctx.fillText(game.newNumberMsg, canvas.width / 2, canvas.height / 2 - 30);
+    ctx.strokeText(game.newNumberMsg, LOGICAL_WIDTH / 2, LOGICAL_HEIGHT / 2 - 30);
+    ctx.fillText(game.newNumberMsg, LOGICAL_WIDTH / 2, LOGICAL_HEIGHT / 2 - 30);
     
     // Subtexto "NOVO NÚMERO!"
     ctx.font = "800 35px system-ui";
     ctx.lineWidth = 6;
-    ctx.strokeText("NOVO NÚMERO!", canvas.width / 2, canvas.height / 2 + 55);
-    ctx.fillText("NOVO NÚMERO!", canvas.width / 2, canvas.height / 2 + 55);
+    ctx.strokeText("NOVO NÚMERO!", LOGICAL_WIDTH / 2, LOGICAL_HEIGHT / 2 + 55);
+    ctx.fillText("NOVO NÚMERO!", LOGICAL_WIDTH / 2, LOGICAL_HEIGHT / 2 + 55);
     ctx.restore();
   }
 
   if(game && game.paused && !game.finished){
     ctx.fillStyle="rgba(0,0,0,.5)";
-    ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.fillRect(0,0,LOGICAL_WIDTH,LOGICAL_HEIGHT);
     ctx.fillStyle="#fff";
     ctx.textAlign="center";
     ctx.font="800 32px system-ui";
-    ctx.fillText("JOGO PAUSADO",canvas.width/2,canvas.height/2);
+    ctx.fillText("JOGO PAUSADO",LOGICAL_WIDTH/2,LOGICAL_HEIGHT/2);
     ctx.font="18px system-ui";
-    ctx.fillText("Pressione Espaço ou clique em Continuar",canvas.width/2,canvas.height/2+36);
+    ctx.fillText("Pressione Espaço ou clique em Continuar",LOGICAL_WIDTH/2,LOGICAL_HEIGHT/2+36);
   }
 }
 
@@ -777,7 +903,7 @@ function drawSky(){
   g.addColorStop(0,"#60a5fa");
   g.addColorStop(1,"#dbeafe");
   ctx.fillStyle=g;
-  ctx.fillRect(0,0,canvas.width,ROAD_TOP);
+  ctx.fillRect(0,0,LOGICAL_WIDTH,ROAD_TOP);
 
   ctx.fillStyle="rgba(255,255,255,.72)";
   for(let i=0;i<6;i++){
@@ -794,13 +920,13 @@ function drawSky(){
 
 function drawRoad(){
   ctx.fillStyle="#84cc16";
-  ctx.fillRect(0,ROAD_TOP,canvas.width,ROAD_BOTTOM-ROAD_TOP);
+  ctx.fillRect(0,ROAD_TOP,LOGICAL_WIDTH,ROAD_BOTTOM-ROAD_TOP);
   ctx.fillStyle="#475569";
-  ctx.fillRect(0,ROAD_TOP+35,canvas.width,ROAD_BOTTOM-(ROAD_TOP+70));
+  ctx.fillRect(0,ROAD_TOP+35,LOGICAL_WIDTH,ROAD_BOTTOM-(ROAD_TOP+70));
 
   ctx.fillStyle="#f8fafc";
-  ctx.fillRect(0,ROAD_TOP+31,canvas.width,5);
-  ctx.fillRect(0,ROAD_BOTTOM-40,canvas.width,5);
+  ctx.fillRect(0,ROAD_TOP+31,LOGICAL_WIDTH,5);
+  ctx.fillRect(0,ROAD_BOTTOM-40,LOGICAL_WIDTH,5);
 
   ctx.strokeStyle="rgba(255,255,255,.35)";
   ctx.lineWidth=4;
@@ -809,7 +935,7 @@ function drawRoad(){
     const y = (LANES[i]+LANES[i+1])/2;
     ctx.beginPath();
     ctx.moveTo(0,y);
-    ctx.lineTo(canvas.width,y);
+    ctx.lineTo(LOGICAL_WIDTH,y);
     ctx.stroke();
   }
   ctx.setLineDash([]);
@@ -827,7 +953,7 @@ function drawItems(){
   for(const item of game.items){
     if(item.collected) continue;
     const x=item.x-game.worldX;
-    if(x<-80 || x>canvas.width+80) continue;
+    if(x<-80 || x>LOGICAL_WIDTH+80) continue;
     if(item.kind==="prime") drawPrime(x,LANES[item.lane],item.value);
     else drawObstacle(x,LANES[item.lane]);
   }

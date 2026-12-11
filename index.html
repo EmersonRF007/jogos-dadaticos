@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hub de Jogos Didáticos | Física & Matemática</title>
+    <meta name="theme-color" content="#0284c7">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -18,6 +21,9 @@
                 </div>
             </div>
             <div class="nav-actions">
+                <button type="button" id="btnCopyFilterLink" class="btn-ghost" title="Copiar link com os filtros atuais para compartilhar com a turma">
+                    🔗 Copiar Link do Filtro
+                </button>
                 <button type="button" id="btnResetProgress" class="btn-ghost" title="Limpar histórico de atividades praticadas">
                     ↺ Resetar Histórico
                 </button>
@@ -49,7 +55,7 @@
                     <span class="stat-label">Jogos Ativos</span>
                 </div>
                 <div class="stat-pill">
-                    <span class="stat-value" id="statSeries">3</span>
+                    <span class="stat-value" id="statSeries">4</span>
                     <span class="stat-label">Séries de 1º Contato</span>
                 </div>
                 <div class="stat-pill">
@@ -203,6 +209,7 @@
         <p>Hub de Jogos Didáticos • Desenvolvido para o ensino interativo de Física e Matemática • Alinhado à BNCC</p>
     </footer>
 
+    <script src="./data/jogos.js"></script>
     <script src="script.js"></script>
 </body>
 </html>

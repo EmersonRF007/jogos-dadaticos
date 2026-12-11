@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Gráfico da Função Logarítmica</title>
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
 <style>
   :root {
     --bg: #0b1120;
@@ -439,6 +440,8 @@
       gap: 6px;
     }
   }
+
+#graph { touch-action: none; }
 </style>
 </head>
 
@@ -581,6 +584,7 @@
   </main>
 </div>
 
+<script src="../../shared/hub-bridge.js"></script>
 <script>
 "use strict";
 
@@ -589,6 +593,15 @@
    ========================================================= */
 const canvas = document.getElementById("graph");
 const ctx = canvas.getContext("2d");
+const LOGICAL_WIDTH = 600;
+const LOGICAL_HEIGHT = 400;
+function setupHiDPICanvas() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.round(LOGICAL_WIDTH * dpr);
+  canvas.height = Math.round(LOGICAL_HEIGHT * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+setupHiDPICanvas();
 
 const uiScore = document.getElementById("ui-score");
 const uiHits = document.getElementById("ui-hits");
@@ -911,10 +924,10 @@ function toPlaneY(cy) {
    DESENHO DO PLANO
    ========================================================= */
 function drawPlane() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.clearRect(0, 0, LOGICAL_WIDTH, LOGICAL_HEIGHT);
 
   ctx.fillStyle = COLORS.background;
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.fillRect(0, 0, LOGICAL_WIDTH, LOGICAL_HEIGHT);
 
   drawGrid();
   drawAxes();
@@ -938,15 +951,15 @@ function drawGrid() {
   ctx.beginPath();
 
   // Linhas verticais
-  for (let x = originX % scale; x <= canvas.width; x += scale) {
+  for (let x = originX % scale; x <= LOGICAL_WIDTH; x += scale) {
     ctx.moveTo(Math.round(x) + 0.5, 0);
-    ctx.lineTo(Math.round(x) + 0.5, canvas.height);
+    ctx.lineTo(Math.round(x) + 0.5, LOGICAL_HEIGHT);
   }
 
   // Linhas horizontais
-  for (let y = originY % scale; y <= canvas.height; y += scale) {
+  for (let y = originY % scale; y <= LOGICAL_HEIGHT; y += scale) {
     ctx.moveTo(0, Math.round(y) + 0.5);
-    ctx.lineTo(canvas.width, Math.round(y) + 0.5);
+    ctx.lineTo(LOGICAL_WIDTH, Math.round(y) + 0.5);
   }
 
   ctx.stroke();
@@ -958,10 +971,10 @@ function drawAxes() {
   ctx.beginPath();
 
   ctx.moveTo(0, originY + 0.5);
-  ctx.lineTo(canvas.width, originY + 0.5);
+  ctx.lineTo(LOGICAL_WIDTH, originY + 0.5);
 
   ctx.moveTo(originX + 0.5, 0);
-  ctx.lineTo(originX + 0.5, canvas.height);
+  ctx.lineTo(originX + 0.5, LOGICAL_HEIGHT);
 
   ctx.stroke();
 
@@ -977,12 +990,12 @@ function drawAxes() {
     const x = toCanvasX(i);
     const y = toCanvasY(i);
 
-    if (x >= 0 && x <= canvas.width) {
+    if (x >= 0 && x <= LOGICAL_WIDTH) {
       ctx.moveTo(x, originY - 3);
       ctx.lineTo(x, originY + 3);
     }
 
-    if (y >= 0 && y <= canvas.height) {
+    if (y >= 0 && y <= LOGICAL_HEIGHT) {
       ctx.moveTo(originX - 3, y);
       ctx.lineTo(originX + 3, y);
     }
@@ -1004,7 +1017,7 @@ function drawNumbers() {
 
     const x = toCanvasX(i);
 
-    if (x >= 0 && x <= canvas.width) {
+    if (x >= 0 && x <= LOGICAL_WIDTH) {
       ctx.fillText(String(i), x, originY + 7);
     }
   }
@@ -1018,7 +1031,7 @@ function drawNumbers() {
 
     const y = toCanvasY(i);
 
-    if (y >= 0 && y <= canvas.height) {
+    if (y >= 0 && y <= LOGICAL_HEIGHT) {
       ctx.fillText(String(i), originX - 7, y);
     }
   }
@@ -1067,7 +1080,7 @@ function drawLogCurve() {
       Math.abs(x - asymptote) < 0.035;
 
     const outsideVertical =
-      cy < -120 || cy > canvas.height + 120;
+      cy < -120 || cy > LOGICAL_HEIGHT + 120;
 
     if (nearAsymptote || outsideVertical) {
       started = false;
@@ -1095,7 +1108,7 @@ function drawLogCurve() {
 function drawAsymptote() {
   const x = toCanvasX(getAsymptotePos());
 
-  if (x < 0 || x > canvas.width) return;
+  if (x < 0 || x > LOGICAL_WIDTH) return;
 
   ctx.strokeStyle = COLORS.asymptote;
   ctx.lineWidth = 1.5;
@@ -1103,7 +1116,7 @@ function drawAsymptote() {
 
   ctx.beginPath();
   ctx.moveTo(x, 0);
-  ctx.lineTo(x, canvas.height);
+  ctx.lineTo(x, LOGICAL_HEIGHT);
   ctx.stroke();
 
   ctx.setLineDash([]);
@@ -1117,8 +1130,8 @@ function drawPoint(x, y, color, radius = 6, label = "") {
   const cy = toCanvasY(y);
 
   if (
-    cx < -20 || cx > canvas.width + 20 ||
-    cy < -20 || cy > canvas.height + 20
+    cx < -20 || cx > LOGICAL_WIDTH + 20 ||
+    cy < -20 || cy > LOGICAL_HEIGHT + 20
   ) {
     return;
   }
@@ -1170,7 +1183,7 @@ function drawCorrectPoints() {
 /* =========================================================
    CLIQUE NO CANVAS
    ========================================================= */
-canvas.addEventListener("mousedown", (event) => {
+canvas.addEventListener("pointerdown", (event) => {
   if (gameState !== "waiting") return;
 
   event.preventDefault();
@@ -1180,10 +1193,10 @@ canvas.addEventListener("mousedown", (event) => {
   // Corrige a posição quando o canvas estiver visualmente reduzido
   // por CSS em telas menores.
   const canvasX =
-    (event.clientX - rect.left) * (canvas.width / rect.width);
+    (event.clientX - rect.left) * (LOGICAL_WIDTH / rect.width);
 
   const canvasY =
-    (event.clientY - rect.top) * (canvas.height / rect.height);
+    (event.clientY - rect.top) * (LOGICAL_HEIGHT / rect.height);
 
   const rawX = toPlaneX(canvasX);
   const rawY = toPlaneY(canvasY);
@@ -1383,6 +1396,7 @@ function applyFieldResult(element, correct) {
 }
 
 function handleSubmit() {
+  if (window.HubBridge) HubBridge.registrarProgresso("grafico-logaritmo", { acertos: 1 });
   if (gameState !== "waiting") {
     generateProblem();
     return;

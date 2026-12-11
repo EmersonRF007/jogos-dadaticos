@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Simulador de Lançamento Oblíquo</title>
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
 <style>
   :root {
     --bg: #0f172a;
@@ -221,7 +222,7 @@
     <div class="canvas-container panel-box">
       <canvas id="sim-canvas" width="700" height="400"></canvas>
       
-      <div class="feedback" id="feedback">
+      <div class="feedback" id="feedback" aria-live="polite">
         <h3 id="feedback-title">Análise do Lançamento</h3>
         <div class="math-grid">
           <div class="math-box" id="calc-v0x">
@@ -255,11 +256,21 @@
   </main>
 </div>
 
+<script src="../../shared/hub-bridge.js"></script>
 <script>
 "use strict";
 
 const canvas = document.getElementById("sim-canvas");
 const ctx = canvas.getContext("2d");
+const LOGICAL_WIDTH = 700;
+const LOGICAL_HEIGHT = 400;
+function setupHiDPICanvas() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.round(LOGICAL_WIDTH * dpr);
+  canvas.height = Math.round(LOGICAL_HEIGHT * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+setupHiDPICanvas();
 
 const ui = {
   mode: document.getElementById("game-mode"),
@@ -297,7 +308,7 @@ const ui = {
 let score = 0;
 let targetDistance = 0;
 const gravity = 9.8;
-const groundY = canvas.height - 30;
+const groundY = LOGICAL_HEIGHT - 30;
 const originX = 30;
 let pixelsPerMeter = 1;
 
@@ -354,7 +365,7 @@ function initRound() {
     ui.target.textContent = `Estimativa`;
   }
   
-  pixelsPerMeter = (canvas.width - 60) / 1000; // Escala inicial padrão (1000m)
+  pixelsPerMeter = (LOGICAL_WIDTH - 60) / 1000; // Escala inicial padrão (1000m)
   
   if (animationId) { cancelAnimationFrame(animationId); animationId = null; }
   projectile = null;
@@ -408,7 +419,7 @@ function fire() {
   // Ajusta escala dinamicamente para caber o voo e o alvo
   const expectedRange = (v0x * (2 * v0y / gravity));
   const maxVisualRange = Math.max(expectedRange, targetDistance, 200);
-  pixelsPerMeter = (canvas.width - 60) / (maxVisualRange * 1.1); // 10% de margem
+  pixelsPerMeter = (LOGICAL_WIDTH - 60) / (maxVisualRange * 1.1); // 10% de margem
 
   if (animationId) cancelAnimationFrame(animationId);
   lastTime = performance.now();
@@ -445,7 +456,7 @@ function animate(now) {
 
 function drawScene(currentVy = 0) {
   ctx.fillStyle = "#020617";
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.fillRect(0, 0, LOGICAL_WIDTH, LOGICAL_HEIGHT);
 
   // Grade Matemática (Marcadores 50m em X e 25m em Y)
   ctx.strokeStyle = "rgba(51, 65, 85, 0.4)";
@@ -455,7 +466,7 @@ function drawScene(currentVy = 0) {
   ctx.textAlign = "center";
   
   // Grade X (50m)
-  const maxMetersX = canvas.width / pixelsPerMeter;
+  const maxMetersX = LOGICAL_WIDTH / pixelsPerMeter;
   for (let m = 50; m < maxMetersX; m += 50) {
     const px = originX + (m * pixelsPerMeter);
     ctx.beginPath(); ctx.moveTo(px, 0); ctx.lineTo(px, groundY); ctx.stroke();
@@ -468,16 +479,16 @@ function drawScene(currentVy = 0) {
   ctx.textBaseline = "middle";
   for (let m = 25; m < maxMetersY; m += 25) {
     const py = groundY - (m * pixelsPerMeter);
-    ctx.beginPath(); ctx.moveTo(originX, py); ctx.lineTo(canvas.width, py); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(originX, py); ctx.lineTo(LOGICAL_WIDTH, py); ctx.stroke();
     ctx.fillText(`${m}m`, originX - 4, py);
   }
 
   // Chão Base
   ctx.fillStyle = "#166534";
-  ctx.fillRect(0, groundY, canvas.width, canvas.height - groundY);
+  ctx.fillRect(0, groundY, LOGICAL_WIDTH, LOGICAL_HEIGHT - groundY);
   ctx.strokeStyle = "#4ade80";
   ctx.lineWidth = 3;
-  ctx.beginPath(); ctx.moveTo(0, groundY); ctx.lineTo(canvas.width, groundY); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(0, groundY); ctx.lineTo(LOGICAL_WIDTH, groundY); ctx.stroke();
 
   // Canhão Base
   ctx.fillStyle = "#64748b";
@@ -543,7 +554,7 @@ function drawTargetFlag() {
   if (!Number.isFinite(targetDistance) || targetDistance <= 0) return;
 
   const x = originX + targetDistance * pixelsPerMeter;
-  if (x < originX || x > canvas.width) return;
+  if (x < originX || x > LOGICAL_WIDTH) return;
 
   const flagColor = ui.mode.value === "1" ? "#ef4444" : "#38bdf8";
 
@@ -621,6 +632,7 @@ function calculatePhysics() {
 }
 
 function showResults() {
+  if (window.HubBridge) HubBridge.registrarProgresso("lancamento-obliquo", { acertos: 1 });
   const data = calculatePhysics();
 
   if (ui.mode.value === "2") {
@@ -706,7 +718,7 @@ function showAnswer() {
     ui.vy.textContent = `${answerV0y.toFixed(1)} m/s`;
 
     // O alvo continua sendo o valor solicitado pelo exercício.
-    pixelsPerMeter = (canvas.width - 60) / (targetDistance * 1.1);
+    pixelsPerMeter = (LOGICAL_WIDTH - 60) / (targetDistance * 1.1);
   } else {
     // Modo 2: a resposta usa os parâmetros fixos do desafio.
     data = calculatePhysics();
@@ -717,7 +729,7 @@ function showAnswer() {
       targetDistance = guess;
     }
 
-    pixelsPerMeter = (canvas.width - 60) / (Math.max(data.range, targetDistance, 200) * 1.1);
+    pixelsPerMeter = (LOGICAL_WIDTH - 60) / (Math.max(data.range, targetDistance, 200) * 1.1);
   }
 
   // Gera somente a trajetória da solução demonstrada.

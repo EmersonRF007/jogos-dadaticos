@@ -1,0 +1,280 @@
+// ============================================================================
+// Catálogo Pedagógico de Jogos — Configurações, Séries (BNCC) e Metadados
+// Separado de script.js para facilitar manutenção e crescimento do portal
+// ============================================================================
+
+// Parâmetros globais facilmente configuráveis conforme o repositório crescer
+const CONFIG_HUB = {
+    itensPorPaginaPadrao: 6,                        // Quantidade inicial de cards por página
+    opcoesItensPorPagina: [4, 6, 8, 12, 24, "Todos"], // Opções disponíveis no seletor de paginação
+    limiteTopicosInicial: 6,                        // Quantidade de tópicos visíveis no modo recolhido
+    incluirRevisaoPadrao: false                     // false = filtra apenas pela turma de 1º contato por padrão
+};
+
+// Ordem pedagógica progressiva das séries/turmas na Educação Básica brasileira
+const ORDEM_TURMAS = [
+    "5º Ano EF",
+    "6º Ano EF",
+    "7º Ano EF",
+    "8º Ano EF",
+    "9º Ano EF",
+    "1º Ano EM",
+    "2º Ano EM",
+    "3º Ano EM / ENEM"
+];
+
+// Catálogo de jogos com mapeamento de 1º contato (turmaPrincipal) e turmas de revisão (BNCC)
+const jogos = [
+    {
+        id: 1,
+        slug: "corrida-fatoracao",
+        titulo: "Corrida da Fatoração",
+        area: "Matemática",
+        turmaPrincipal: "6º Ano EF",
+        turmasRevisao: ["7º Ano EF"],
+        bncc: "EF06MA05 / EF06MA06",
+        tempo: "5–10 min",
+        modo: "Arcade / Pista 3 Faixas",
+        status: "disponivel",
+        descricao: "Pilote pela pista coletando apenas os fatores primos que dividem exatamente o número alvo até reduzi-lo a 1, desviando de divisores incorretos e obstáculos.",
+        objetivos: [
+            "Reconhecer números primos (2, 3, 5, 7, 11, 13) e critérios de divisibilidade em tempo real (introduzido no 6º Ano EF).",
+            "Decompor números naturais compostos em fatores primos sucessivos.",
+            "Desenvolver agilidade no cálculo mental de divisão exata."
+        ],
+        tags: ["Fatoração", "Números Primos", "Divisibilidade", "Aritmética", "Competitivo"],
+        link: "./jogos/corrida-fatoracao/index.html",
+        imagem: "./assets/capa-fatoracao.svg"
+    },
+    {
+        id: 2,
+        slug: "jogo-mmc",
+        titulo: "Jogo do MMC e MDC",
+        area: "Matemática",
+        turmaPrincipal: "7º Ano EF",
+        turmasRevisao: ["6º Ano EF", "8º Ano EF"],
+        bncc: "EF07MA01 / EF06MA06",
+        tempo: "8–12 min",
+        modo: "Passo a Passo Interativo",
+        status: "disponivel",
+        descricao: "Realize a decomposição simultânea de dois números naturais escolhendo divisores primos e determine o Mínimo Múltiplo Comum (MMC) e o Máximo Divisor Comum (MDC).",
+        objetivos: [
+            "Aplicar o algoritmo da fatoração simultânea sistematizado no 7º Ano EF (com base nos múltiplos vistos no 6º Ano).",
+            "Distinguir os fatores primos que dividem ambos os números (MDC) do produto total de fatores (MMC).",
+            "Corrigir erros comuns ao repetir números não divisíveis pelo primo escolhido."
+        ],
+        tags: ["MMC e MDC", "Fatoração", "Múltiplos e Divisores", "Aritmética", "Lógica"],
+        link: "./jogos/jogo-mmc/index.html",
+        imagem: "./assets/capa-mmc.svg"
+    },
+    {
+        id: 3,
+        slug: "grafico-logaritmo",
+        titulo: "Gráfico da Função Logarítmica",
+        area: "Matemática",
+        turmaPrincipal: "1º Ano EM",
+        turmasRevisao: ["3º Ano EM / ENEM"],
+        bncc: "EM13MAT305 / EM13MAT403",
+        tempo: "10–15 min",
+        modo: "Laboratório Gráfico",
+        status: "disponivel",
+        descricao: "Posicione a assíntota vertical e dois pontos notáveis no plano cartesiano para construir o gráfico de funções logarítmicas f(x) = a·log_b(cx + d) + e.",
+        objetivos: [
+            "Identificar o deslocamento horizontal e a posição da assíntota vertical (argumento igual a zero).",
+            "Calcular pontos onde o logaritmando vale 1 e onde iguala a própria base.",
+            "Analisar o crescimento ou decrescimento da curva em função da base b e do coeficiente a."
+        ],
+        tags: ["Logaritmos", "Funções", "Gráficos", "Assíntota", "Plano Cartesiano"],
+        link: "./jogos/grafico-logaritmo/index.html",
+        imagem: "./assets/capa-grafico-log.svg"
+    },
+    {
+        id: 4,
+        slug: "pratica-logaritmos",
+        titulo: "Desafio dos Logaritmos",
+        area: "Matemática",
+        turmaPrincipal: "1º Ano EM",
+        turmasRevisao: ["3º Ano EM / ENEM"],
+        bncc: "EM13MAT305",
+        tempo: "10–15 min",
+        modo: "Prática Progressiva",
+        status: "disponivel",
+        descricao: "Resolva expressões e equações logarítmicas em múltiplos níveis de dificuldade aplicando definição, propriedades operatórias, potências e raízes.",
+        objetivos: [
+            "Aplicar a definição de logaritmo (log_b(a) = x ⇔ b^x = a) em bases inteiras e fracionárias.",
+            "Utilizar propriedades do logaritmo do produto, quociente e potência.",
+            "Simplificar expressões logarítmicas com radicais e mudança de base."
+        ],
+        tags: ["Logaritmos", "Propriedades", "Álgebra", "Exponencial", "Potenciação"],
+        link: "./jogos/pratica-logaritmos/index.html",
+        imagem: "./assets/capa-pratica-log.svg"
+    },
+    {
+        id: 5,
+        slug: "log-existencia",
+        titulo: "Condição de Existência de Logaritmos",
+        area: "Matemática",
+        turmaPrincipal: "1º Ano EM",
+        turmasRevisao: ["3º Ano EM / ENEM"],
+        bncc: "EM13MAT305 / EM13MAT403",
+        tempo: "8–12 min",
+        modo: "Construtor de Domínio",
+        status: "disponivel",
+        descricao: "Analise funções logarítmicas de 1º e 2º grau e construa o conjunto domínio (CE) em ℝ combinando inequações para a base e o logaritmando.",
+        objetivos: [
+            "Determinar as restrições fundamentais: logaritmando > 0, base > 0 e base ≠ 1.",
+            "Resolver inequações do 1º e 2º grau e encontrar a interseção de intervalos reais.",
+            "Eliminar condições redundantes para escrever o domínio na forma mais enxuta."
+        ],
+        tags: ["Logaritmos", "Domínio", "Inequações", "Funções"],
+        link: "./jogos/log-existencia/index.html",
+        imagem: "./assets/capa-log-existencia.svg"
+    },
+    {
+        id: 6,
+        slug: "lancamento-obliquo",
+        titulo: "Laboratório de Lançamento Oblíquo",
+        area: "Física",
+        turmaPrincipal: "1º Ano EM",
+        turmasRevisao: ["9º Ano EF", "3º Ano EM / ENEM"],
+        bncc: "EM13CNT101 / EM13CNT204",
+        tempo: "10–15 min",
+        modo: "Simulador Vetorial",
+        status: "disponivel",
+        descricao: "Ajuste velocidade inicial, ângulo e gravidade, visualize a decomposição dos vetores v_x e v_y em tempo real e calcule os parâmetros para atingir o alvo.",
+        objetivos: [
+            "Compreender a independência dos movimentos horizontal (MRU) e vertical (MRUV) na Mecânica do 1º Ano EM.",
+            "Analisar o comportamento dos vetores velocidade (v_x constante e v_y variável) ao longo da parábola.",
+            "Relacionar alcance horizontal, altura máxima e tempo de voo com o ângulo de disparo."
+        ],
+        tags: ["Cinemática", "Vetores", "MRU e MRUV", "Simulador", "Parábola"],
+        link: "./jogos/lancamento-obliquo/index.html",
+        imagem: "./assets/capa-lancamento-obliquo.svg"
+    },
+    {
+        id: 7,
+        slug: "problemas-lancamento",
+        titulo: "Problemas de Lançamento Oblíquo",
+        area: "Física",
+        turmaPrincipal: "1º Ano EM",
+        turmasRevisao: ["3º Ano EM / ENEM"],
+        bncc: "EM13CNT101 / EM13CNT204",
+        tempo: "10–20 min",
+        modo: "Resolução Contextualizada",
+        status: "disponivel",
+        descricao: "Treine com questões dinâmicas inspiradas no ENEM e vestibulares sobre balística, tempo de subida, altura máxima e alcance, com resolução comentada.",
+        objetivos: [
+            "Interpretar problemas contextualizados de lançamento oblíquo e horizontal vistos no 1º Ano EM e revisados para o ENEM.",
+            "Aplicar as equações cinemáticas usando sen θ, cos θ e aceleração da gravidade g.",
+            "Verificar o passo a passo algébrico completo após cada tentativa."
+        ],
+        tags: ["Cinemática", "Balística", "MRU e MRUV", "ENEM"],
+        link: "./jogos/problemas-lancamento/index.html",
+        imagem: "./assets/capa-problemas-lancamento.svg"
+    },
+    {
+        id: 8,
+        slug: "leis-newton",
+        titulo: "Laboratório das Leis de Newton",
+        area: "Física",
+        turmaPrincipal: "1º Ano EM",
+        turmasRevisao: ["9º Ano EF", "3º Ano EM / ENEM"],
+        bncc: "EM13CNT101 / EM13CNT204",
+        tempo: "10–20 min",
+        modo: "Simulador Vetorial & Desafios",
+        status: "disponivel",
+        descricao: "Simule blocos em superfícies horizontais e planos inclinados com ou sem atrito, analise o diagrama de corpo livre (P, N, F_ap, f_at) e calcule força resultante e aceleração.",
+        objetivos: [
+            "Aplicar a 2ª Lei de Newton (F_R = m · a) em sistemas com múltiplas forças colineares e perpendiculares.",
+            "Analisar o papel da força de atrito estático e dinâmico (f_at = μ · N) na condição de movimento.",
+            "Decompor a força peso no plano inclinado (P_x = P · sen θ e P_y = P · cos θ) e calcular a aceleração resultante."
+        ],
+        tags: ["Leis de Newton", "Dinâmica", "Atrito", "Plano Inclinado", "Força e Aceleração", "Vetores"],
+        link: "./jogos/leis-newton/index.html",
+        imagem: "./assets/capa-leis-newton.svg"
+    },
+    {
+        id: 9,
+        slug: "problemas-newton",
+        titulo: "Problemas de Leis de Newton (ENEM)",
+        area: "Física",
+        turmaPrincipal: "1º Ano EM",
+        turmasRevisao: ["3º Ano EM / ENEM"],
+        bncc: "EM13CNT101 / EM13CNT204",
+        tempo: "10–20 min",
+        modo: "Resolução Contextualizada",
+        status: "disponivel",
+        descricao: "Resolva questões dinâmicas estilo ENEM com diagramas esquemáticos sobre força resultante, frenagem com atrito, plano inclinado, trenó com força oblíqua, blocos em contato e tração.",
+        objetivos: [
+            "Resolver problemas contextualizados da 2ª e 3ª Leis de Newton com diagramas vetoriais.",
+            "Calcular distância de frenagem, força de atrito estático/cinético e alívio da Normal sob força oblíqua.",
+            "Determinar a força de contato entre blocos acoplados e a tração em cabos com resolução comentada."
+        ],
+        tags: ["Leis de Newton", "Dinâmica", "Atrito", "Plano Inclinado", "ENEM", "Força e Aceleração"],
+        link: "./jogos/problemas-newton/index.html",
+        imagem: "./assets/capa-problemas-newton.svg"
+    },
+    {
+        id: 10,
+        slug: "memoria-fracoes",
+        titulo: "Memória das Frações e Porcentagens",
+        area: "Matemática",
+        turmaPrincipal: "5º Ano EF",
+        turmasRevisao: ["6º Ano EF", "7º Ano EF"],
+        bncc: "EF05MA03 / EF05MA06",
+        tempo: "8–12 min",
+        modo: "Jogo da Memória (3 Modos)",
+        status: "disponivel",
+        descricao: "Encontre pares equivalentes no jogo da memória relacionando porcentagens (fração centesimal), representações visuais (pizza e barra), frações simplificadas e números decimais.",
+        objetivos: [
+            "Associar representações visuais de frações (1/2, 1/4, 3/4, 1/5, 1/10) às suas porcentagens correspondentes.",
+            "Praticar a simplificação de frações centesimais (ex.: 25/100 = 1/4) por divisões exatas.",
+            "Relacionar porcentagens e frações à escrita em números decimais (ex.: 50% = 0,5; 25% = 0,25)."
+        ],
+        tags: ["Frações", "Porcentagem", "Números Decimais", "Operações Fundamentais", "Memória"],
+        link: "./jogos/memoria-fracoes/index.html",
+        imagem: "./assets/capa-memoria-fracoes.svg"
+    },
+    {
+        id: 11,
+        slug: "mercadinho-descontos",
+        titulo: "Mercadinho dos Descontos",
+        area: "Matemática",
+        turmaPrincipal: "5º Ano EF",
+        turmasRevisao: ["6º Ano EF"],
+        bncc: "EF05MA06 / EF05MA07 / EF05MA08",
+        tempo: "10–15 min",
+        modo: "Simulador de Caixa & Troco",
+        status: "disponivel",
+        descricao: "Assuma o caixa de um mercadinho somando compras com números decimais (R$), aplicando cupons de desconto de 10%, 20%, 25% e 50% e montando o troco exato com notas e moedas do Real.",
+        objetivos: [
+            "Resolver adição, subtração e multiplicação com números decimais no contexto do Sistema Monetário Brasileiro.",
+            "Calcular descontos percentuais notáveis (10%, 20%, 25% e 50%) usando divisão exata.",
+            "Compor valores de troco utilizando cédulas e moedas do Real."
+        ],
+        tags: ["Operações Fundamentais", "Números Decimais", "Porcentagem", "Sistema Monetário", "Educação Financeira"],
+        link: "./jogos/mercadinho-descontos/index.html",
+        imagem: "./assets/capa-mercadinho.svg"
+    },
+    {
+        id: 12,
+        slug: "bingo-porcentagem",
+        titulo: "Bingo das Frações e Porcentagens",
+        area: "Matemática",
+        turmaPrincipal: "5º Ano EF",
+        turmasRevisao: ["6º Ano EF", "7º Ano EF", "8º Ano EF", "9º Ano EF"],
+        bncc: "EF05MA06 / EF06MA13 / EF07MA02 / EF09MA05",
+        tempo: "10–20 min",
+        modo: "Bingo Interativo & Modo Projetor",
+        status: "disponivel",
+        descricao: "Bingo matemático com HUD pré-jogo para escolher turma (5º ao 9º Ano EF), regra de vitória (Linha/Coluna/Diagonal ou Cartela Cheia), de 1 a 4 cartelas simultâneas com nomes personalizados, seleção entre 8 cartelas e Modo Projetor.",
+        objetivos: [
+            "Calcular mentalmente porcentagens notáveis, frações de quantidades, descontos, acréscimos e aumentos sucessivos.",
+            "Adaptar o nível de dificuldade automaticamente por série (5º Ano EF, 6º Ano EF, 7º Ano EF e 8º/9º Ano EF).",
+            "Permitir uso individual com validação automática ou uso coletivo em sala pelo Modo Professor/Projetor."
+        ],
+        tags: ["Porcentagem", "Frações", "Bingo", "Números Decimais", "Operações Fundamentais"],
+        link: "./jogos/bingo-porcentagem/index.html",
+        imagem: "./assets/capa-bingo-porcentagem.svg"
+    }
+];

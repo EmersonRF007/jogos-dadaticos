@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Laboratório das Leis de Newton: Força, Atrito e Plano Inclinado</title>
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
 <style>
   :root {
     --bg: #0f172a;
@@ -526,7 +527,7 @@
 
       <!-- Painel de Análise e Equações em Tempo Real -->
       <div class="feedback" id="analysis-panel">
-        <h3 id="analysis-title">Equações e Decomposição Vetorial</h3>
+        <h3 id="analysis-title" aria-live="polite">Equações e Decomposição Vetorial</h3>
         <div class="math-grid">
           <div class="math-box">
             <strong>1. Força Peso e Componentes</strong>
@@ -556,6 +557,7 @@
   </main>
 </div>
 
+<script src="../../shared/hub-bridge.js"></script>
 <script>
 "use strict";
 
@@ -596,6 +598,15 @@ const state = {
 // Elementos DOM
 const canvas = document.getElementById("newton-canvas");
 const ctx = canvas.getContext("2d");
+const LOGICAL_WIDTH = 740;
+const LOGICAL_HEIGHT = 400;
+function setupHiDPICanvas() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.round(LOGICAL_WIDTH * dpr);
+  canvas.height = Math.round(LOGICAL_HEIGHT * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+setupHiDPICanvas();
 
 const scenarioSelect = document.getElementById("scenario-select");
 const modeSelect = document.getElementById("mode-select");
@@ -925,17 +936,17 @@ function drawVectorArrow(x1, y1, x2, y2, color, label) {
 
 // Renderização gráfica principal no Canvas
 function drawScene(phys) {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.clearRect(0, 0, LOGICAL_WIDTH, LOGICAL_HEIGHT);
 
   // Grade sutil de fundo
   ctx.save();
   ctx.strokeStyle = "#1e293b";
   ctx.lineWidth = 1;
-  for (let x = 0; x < canvas.width; x += 40) {
-    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke();
+  for (let x = 0; x < LOGICAL_WIDTH; x += 40) {
+    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, LOGICAL_HEIGHT); ctx.stroke();
   }
-  for (let y = 0; y < canvas.height; y += 40) {
-    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
+  for (let y = 0; y < LOGICAL_HEIGHT; y += 40) {
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(LOGICAL_WIDTH, y); ctx.stroke();
   }
   ctx.restore();
 
@@ -1154,6 +1165,7 @@ function handleRunAndVerify() {
       playSuccessSound();
       analysisTitle.innerHTML = `<span style="color:#22c55e;">✓ Excelente! A aceleração atingiu exatamente ${phys.acc.toFixed(2)} m/s²! (+10 pts)</span>`;
       btnNextRound.style.display = "block";
+      if (window.HubBridge) HubBridge.registrarProgresso("leis-newton", { pontuacao: typeof state !== "undefined" && typeof state.score === "number" ? state.score : undefined, acertos: 1 });
     } else {
       playErrorSound();
       analysisTitle.innerHTML = `<span style="color:#f97316;">✗ Aceleração obtida: ${phys.acc.toFixed(2)} m/s² (Meta: ${state.targetAcc.toFixed(2)} m/s²). Ajuste F<sub>ap</sub> e tente novamente!</span>`;

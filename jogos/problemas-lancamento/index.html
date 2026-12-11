@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Problemas de Lançamento Oblíquo</title>
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
 <style>
   :root {
     --bg: #0f172a;
@@ -162,10 +163,11 @@
       <button class="btn-submit" id="btn-submit">Responder</button>
     </div>
 
-    <div class="feedback" id="feedback"></div>
+    <div class="feedback" id="feedback" aria-live="polite"></div>
   </main>
 </div>
 
+<script src="../../shared/hub-bridge.js"></script>
 <script>
 "use strict";
 
@@ -437,6 +439,7 @@ function generateProblem() {
 }
 
 function checkAnswer() {
+  if (window.HubBridge) HubBridge.registrarProgresso("problemas-lancamento", { acertos: 1 });
   if (gameState === "waiting") {
     const userVal = parseFloat(UI.input.value.replace(",", "."));
     
