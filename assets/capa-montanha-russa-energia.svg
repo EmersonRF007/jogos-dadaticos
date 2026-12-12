@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" role="img" aria-label="Capa do jogo Montanha-Russa da Energia Mecânica">
+  <defs>
+    <linearGradient id="bg-en" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#080f1e"/>
+      <stop offset="100%" stop-color="#172038"/>
+    </linearGradient>
+    <linearGradient id="card-en" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Fundo -->
+  <rect width="640" height="340" fill="url(#bg-en)"/>
+
+  <!-- Faixa superior y=0..56 mantida livre para badges do Hub -->
+
+  <!-- Cartão Esquerdo: Pista da Montanha-Russa com Carrinho (x=28..396, y=62..272) -->
+  <rect x="28" y="62" width="368" height="210" rx="14" fill="#070e1c" stroke="#334155" stroke-width="1.8"/>
+
+  <!-- Linhas de altura -->
+  <g stroke="#334155" stroke-width="1" opacity="0.45">
+    <line x1="48" y1="100" x2="378" y2="100" stroke-dasharray="4 4"/>
+    <line x1="48" y1="150" x2="378" y2="150"/>
+    <line x1="48" y1="200" x2="378" y2="200"/>
+    <line x1="48" y1="248" x2="378" y2="248"/>
+  </g>
+
+  <!-- Pilares de sustentação -->
+  <g stroke="#475569" stroke-width="2" opacity="0.6">
+    <line x1="72" y1="102" x2="72" y2="248"/>
+    <line x1="138" y1="212" x2="138" y2="248"/>
+    <line x1="214" y1="242" x2="214" y2="248"/>
+    <line x1="292" y1="172" x2="292" y2="248"/>
+    <line x1="358" y1="106" x2="358" y2="248"/>
+  </g>
+
+  <!-- Trilho curvo da montanha-russa -->
+  <path d="M 56 96 C 110 110, 140 246, 206 246 C 254 246, 268 164, 304 164 C 330 164, 342 132, 372 98"
+        fill="none" stroke="#38bdf8" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Carrinho no fundo do vale (velocidade máxima) -->
+  <g transform="translate(206, 240)">
+    <circle cx="-10" cy="2" r="4.5" fill="#e2e8f0"/>
+    <circle cx="10" cy="2" r="4.5" fill="#e2e8f0"/>
+    <rect x="-18" y="-14" width="36" height="15" rx="5" fill="#f59e0b" stroke="#451a03" stroke-width="2"/>
+    <!-- Vetor velocidade -->
+    <line x1="18" y1="-7" x2="54" y2="-7" stroke="#22c55e" stroke-width="3" stroke-linecap="round"/>
+    <polygon points="58,-7 49,-12 49,-2" fill="#22c55e"/>
+  </g>
+
+  <!-- Etiquetas h0 e v = sqrt(2gh) -->
+  <rect x="64" y="74" width="72" height="22" rx="6" fill="#082f49" stroke="#38bdf8" stroke-width="1.3"/>
+  <text x="100" y="89" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="800" fill="#bae6fd">E_p máx</text>
+
+  <rect x="164" y="190" width="96" height="22" rx="6" fill="#052e16" stroke="#22c55e" stroke-width="1.3"/>
+  <text x="212" y="205" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="800" fill="#86efac">E_c máx (v)</text>
+
+  <!-- Cartão Direito: Barras Dinâmicas de Energia (x=412..612, y=62..272) -->
+  <rect x="412" y="62" width="200" height="210" rx="14" fill="url(#card-en)" stroke="#334155" stroke-width="1.8"/>
+  <text x="512" y="86" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#f8fafc">Barras de Energia (J)</text>
+
+  <!-- Trilhos de fundo das 4 barras -->
+  <rect x="434" y="102" width="26" height="130" rx="5" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <rect x="476" y="102" width="26" height="130" rx="5" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <rect x="518" y="102" width="26" height="130" rx="5" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <rect x="560" y="102" width="26" height="130" rx="5" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+
+  <!-- Barras preenchidas: Ec alta, Ep baixa, Em total, Et atrito -->
+  <rect x="434" y="132" width="26" height="100" rx="5" fill="#22c55e"/>
+  <rect x="476" y="204" width="26" height="28" rx="5" fill="#38bdf8"/>
+  <rect x="518" y="114" width="26" height="118" rx="5" fill="#c084fc"/>
+  <rect x="560" y="208" width="26" height="24" rx="5" fill="#f97316"/>
+
+  <!-- Rótulos das barras -->
+  <text x="447" y="252" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" font-weight="900" fill="#86efac">E_c</text>
+  <text x="489" y="252" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" font-weight="900" fill="#7dd3fc">E_p</text>
+  <text x="531" y="252" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" font-weight="900" fill="#e9d5ff">E_m</text>
+  <text x="573" y="252" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" font-weight="900" fill="#fdba74">E_t</text>
+
+  <!-- Barra inferior (y=282..320) -->
+  <rect x="28" y="282" width="584" height="38" rx="10" fill="#0f172a" fill-opacity="0.92" stroke="#334155" stroke-width="1.5"/>
+  <text x="320" y="306" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13.2" font-weight="700" fill="#e2e8f0">
+    E_c = mv²/2  •  E_p = mgh  •  Conservação &amp; Atrito  •  1º Ano EM (EM13CNT101)
+  </text>
+</svg>

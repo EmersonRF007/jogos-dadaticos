@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Corrida Exponencial — 1º Ano EM</title>
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="app">
+    <nav class="top-bar" aria-label="Navegação e controles rápidos">
+      <a href="../../index.html" class="home-link">← Voltar para Home</a>
+      <div class="top-actions">
+        <button type="button" id="btn-mute" class="btn-pill" aria-pressed="false" aria-label="Alternar som do jogo">
+          🔊 Som: Ligado
+        </button>
+        <button type="button" id="btn-steps" class="btn-pill btn-steps" disabled aria-expanded="false">
+          📖 Resolução Comentada
+        </button>
+        <button type="button" id="btn-restart" class="btn-pill btn-restart">
+          ↻ Nova Série
+        </button>
+      </div>
+    </nav>
+
+    <header class="game-header">
+      <div class="badges-row">
+        <span class="badge badge-grade">1º Ano EM • Matemática</span>
+        <span class="badge badge-bncc">BNCC: EM13MAT304</span>
+        <span class="badge badge-rev">Revisão: 3º Ano EM / ENEM</span>
+      </div>
+      <h1>Corrida Exponencial</h1>
+      <p class="subtitle">
+        Compare curvas <strong>exponenciais f(x) = a · bˣ</strong> contra <strong>retas lineares</strong> em cenários reais de bactérias, disseminação de informação, juros compostos e meia-vida. Resolva equações por redução à mesma base e preveja valores futuros e passados!
+      </p>
+
+      <!-- Seletor de Modos -->
+      <div class="mode-tabs" role="tablist" aria-label="Escolher modo do simulador">
+        <button type="button" class="mode-tab active" data-mode="missoes" role="tab" aria-selected="true">
+          🏁 Modo 1: Missões da Corrida (3 Níveis)
+        </button>
+        <button type="button" class="mode-tab" data-mode="lab" role="tab" aria-selected="false">
+          🔬 Modo 2: Laboratório Livre (Exponencial vs. Linear)
+        </button>
+      </div>
+
+      <!-- Seletor de Níveis (usado no Modo Missões) -->
+      <div id="level-selector" class="level-selector" role="group" aria-label="Selecionar nível de dificuldade">
+        <button type="button" class="level-btn active" data-level="facil" aria-pressed="true">
+          <span class="lvl-title">Fácil</span>
+          <span class="lvl-desc">Crescente (b &gt; 1) vs. decrescente (0 &lt; b &lt; 1) e cálculo direto de bˣ</span>
+        </button>
+        <button type="button" class="level-btn" data-level="medio" aria-pressed="false">
+          <span class="lvl-title">Médio</span>
+          <span class="lvl-desc">Equações exponenciais (mesma base) e meia-vida</span>
+        </button>
+        <button type="button" class="level-btn" data-level="dificil" aria-pressed="false">
+          <span class="lvl-title">Difícil</span>
+          <span class="lvl-desc">Modelagem ENEM: meia-vida, juros compostos e gráfico</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- HUD (exibido no Modo Missões) -->
+    <section id="hud-bar" class="hud" aria-label="Placar e status da partida">
+      <div class="hud-card">
+        <span class="hud-label">Desafio</span>
+        <span class="hud-value" id="hud-round">1 / 6</span>
+      </div>
+      <div class="hud-card">
+        <span class="hud-label">Sequência</span>
+        <span class="hud-value streak" id="hud-streak">0 🔥</span>
+      </div>
+      <div class="hud-card">
+        <span class="hud-label">Pontuação</span>
+        <span class="hud-value score" id="hud-score">0</span>
+      </div>
+      <div class="hud-card">
+        <span class="hud-label">Acertos</span>
+        <span class="hud-value good" id="hud-hits">0</span>
+      </div>
+    </section>
+
+    <main class="stage-panel" aria-label="Simulador gráfico da função exponencial">
+      <!-- Banner do Desafio / Laboratório -->
+      <div class="mission-banner">
+        <div class="mission-meta">
+          <span class="mission-tag" id="mission-tag">MISSÃO 1 • FÁCIL</span>
+          <span class="context-badge" id="context-badge">🧫 Crescimento Bacteriano</span>
+        </div>
+        <h2 class="mission-title" id="mission-title">Carregando cenário...</h2>
+        <p class="mission-story" id="mission-story"></p>
+      </div>
+
+      <!-- Grade Principal -->
+      <div class="arena-grid">
+        <!-- Coluna Esquerda: Canvas HiDPI -->
+        <section class="graph-column" aria-label="Gráfico comparativo exponencial versus linear">
+          <div class="graph-header">
+            <span class="graph-title" id="graph-title">Corrida: Curva Exponencial vs. Reta Linear</span>
+            <button type="button" id="btn-race" class="btn-race" aria-label="Animar corrida entre a curva exponencial e a reta linear">
+              ▶ Animar Corrida
+            </button>
+          </div>
+
+          <div class="canvas-wrapper">
+            <canvas
+              id="exp-canvas"
+              width="580"
+              height="440"
+              role="application"
+              aria-label="Plano cartesiano comparando a função exponencial f(x) = a · b^x com uma reta linear de referência."
+            ></canvas>
+          </div>
+
+          <div class="overlay-toggles" role="group" aria-label="Camadas visuais no gráfico">
+            <label class="toggle-chip">
+              <input type="checkbox" id="chk-linear" checked>
+              <span class="chip-swatch swatch-linear"></span>
+              Reta linear de comparação
+            </label>
+            <label class="toggle-chip">
+              <input type="checkbox" id="chk-asymptote" checked>
+              <span class="chip-swatch swatch-asym"></span>
+              Assíntota y = 0
+            </label>
+            <label class="toggle-chip">
+              <input type="checkbox" id="chk-points" checked>
+              <span class="chip-swatch swatch-pts"></span>
+              Pontos notáveis
+            </label>
+          </div>
+        </section>
+
+        <!-- Coluna Direita: Cartão da Lei + Controles -->
+        <section class="control-column" aria-label="Fórmula e área de resposta">
+          <!-- Cartão de Leis Comparadas -->
+          <div class="formula-card">
+            <div class="formula-top">
+              <span class="formula-label" id="formula-label">Modelo Exponencial</span>
+              <span class="growth-pill" id="growth-pill">📈 Crescente (b &gt; 1)</span>
+            </div>
+            <div class="formula-display" id="formula-exp">f(x) = 5 · 2ˣ</div>
+            <div class="formula-compare" id="formula-lin">Comparação linear: g(x) = 5 + 10x</div>
+          </div>
+
+          <!-- Painel Modo 1: Missões -->
+          <div id="panel-missoes" class="controls-card">
+            <!-- Classificação Crescente/Decrescente (usada no nível Fácil) -->
+            <div id="classify-box" class="classify-box">
+              <span class="field-label">1. Classifique o comportamento da curva:</span>
+              <div class="choice-row" role="group" aria-label="Classificar função como crescente ou decrescente">
+                <button type="button" class="choice-btn" data-trend="crescente" aria-pressed="false">
+                  📈 Crescente (b &gt; 1)
+                </button>
+                <button type="button" class="choice-btn" data-trend="decrescente" aria-pressed="false">
+                  📉 Decrescente (0 &lt; b &lt; 1)
+                </button>
+              </div>
+            </div>
+
+            <!-- Entrada Numérica da Resposta -->
+            <div class="answer-box">
+              <label for="input-answer" class="field-label" id="label-answer">2. Calcule o valor pedido:</label>
+              <div class="answer-input-row">
+                <span class="answer-prefix" id="prefix-answer">f(4) =</span>
+                <input type="text" inputmode="decimal" id="input-answer" placeholder="Digite o valor" autocomplete="off">
+                <span class="answer-unit" id="unit-answer">mil</span>
+              </div>
+            </div>
+
+            <!-- Referência rápida de propriedades -->
+            <div class="props-strip">
+              <span><strong>Base igual:</strong> bᵐ = bⁿ ⇔ m = n</span>
+              <span><strong>Negativo:</strong> b⁻ⁿ = 1 / bⁿ</span>
+              <span><strong>Meia-vida:</strong> M(t) = M₀·(½)^(t/T)</span>
+            </div>
+
+            <div class="action-buttons">
+              <button type="button" id="btn-verify" class="btn-confirm">✓ Confirmar Resposta</button>
+            </div>
+          </div>
+
+          <!-- Painel Modo 2: Laboratório Livre -->
+          <div id="panel-lab" class="controls-card" hidden>
+            <div class="preset-row" role="group" aria-label="Cenários prontos do laboratório">
+              <button type="button" class="preset-btn active" data-preset="bacterias">🧫 Bactérias</button>
+              <button type="button" class="preset-btn" data-preset="viral">📱 Viral</button>
+              <button type="button" class="preset-btn" data-preset="juros">💰 Juros</button>
+              <button type="button" class="preset-btn" data-preset="meiavida">☢️ Meia-Vida</button>
+            </div>
+
+            <div class="coef-group">
+              <div class="coef-row">
+                <div class="coef-head">
+                  <label for="lab-a" class="coef-name">Valor inicial <strong>a</strong> <span class="coef-role">(f(0) = a)</span></label>
+                  <span class="coef-badge coef-a" id="lab-val-a">4</span>
+                </div>
+                <div class="slider-wrap">
+                  <button type="button" class="btn-step" data-lab="a" data-dir="-1" aria-label="Diminuir a">−</button>
+                  <input type="range" id="lab-a" min="1" max="20" step="1" value="4" aria-label="Ajustar valor inicial a">
+                  <button type="button" class="btn-step" data-lab="a" data-dir="1" aria-label="Aumentar a">+</button>
+                </div>
+              </div>
+
+              <div class="coef-row">
+                <div class="coef-head">
+                  <label for="lab-b" class="coef-name">Base <strong>b</strong> <span class="coef-role">(fator multiplicativo, b &gt; 0)</span></label>
+                  <span class="coef-badge coef-b" id="lab-val-b">2</span>
+                </div>
+                <div class="slider-wrap">
+                  <button type="button" class="btn-step" data-lab="b" data-dir="-1" aria-label="Diminuir base b">−</button>
+                  <input type="range" id="lab-b" min="0.25" max="3" step="0.25" value="2" aria-label="Ajustar base b">
+                  <button type="button" class="btn-step" data-lab="b" data-dir="1" aria-label="Aumentar base b">+</button>
+                </div>
+              </div>
+
+              <div class="coef-row">
+                <div class="coef-head">
+                  <label for="lab-m" class="coef-name">Taxa linear <strong>m</strong> <span class="coef-role">(reta g(x) = a + mx)</span></label>
+                  <span class="coef-badge coef-m" id="lab-val-m">8</span>
+                </div>
+                <div class="slider-wrap">
+                  <button type="button" class="btn-step" data-lab="m" data-dir="-1" aria-label="Diminuir taxa linear m">−</button>
+                  <input type="range" id="lab-m" min="-8" max="20" step="1" value="8" aria-label="Ajustar taxa linear m">
+                  <button type="button" class="btn-step" data-lab="m" data-dir="1" aria-label="Aumentar taxa linear m">+</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="lab-readout" id="lab-readout">
+              Em <strong>x = 4</strong>: Exponencial = <strong>64</strong> vs. Linear = <strong>36</strong>.
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Painel Expansível: Resolução Algébrica Comentada -->
+      <section id="steps-panel" class="steps-panel" hidden aria-label="Resolução algébrica comentada">
+        <div class="steps-panel-header">
+          <h3>📖 Resolução Algébrica Comentada</h3>
+          <button type="button" id="btn-close-steps" class="btn-mini" aria-label="Recolher resolução comentada">Recolher ✕</button>
+        </div>
+        <ol id="steps-list" class="steps-list"></ol>
+      </section>
+
+      <!-- Feedback e Próximo Desafio -->
+      <div class="bottom-row">
+        <div class="feedback-box" id="feedback-box" aria-live="polite">
+          Analise a lei exponencial e o gráfico ao lado. Após cada tentativa, o botão <strong>📖 Resolução Comentada</strong> fica liberado!
+        </div>
+        <button type="button" id="btn-next" class="btn-next" hidden>
+          Próximo Desafio →
+        </button>
+      </div>
+
+      <div class="record-strip">
+        <span>Dica: enquanto a função linear <strong>soma</strong> uma constante a cada passo, a exponencial <strong>multiplica</strong> pelo fator <strong>b</strong> — e acaba disparando!</span>
+        <span>Melhor pontuação: <strong id="best-score-display">—</strong></span>
+      </div>
+    </main>
+
+    <!-- Modal de Resumo da Série -->
+    <section id="summary-modal" class="summary-overlay" hidden aria-modal="true" role="dialog" aria-labelledby="summary-title">
+      <div class="summary-card">
+        <div class="summary-icon" id="summary-icon">🏆</div>
+        <h2 id="summary-title">Corrida Concluída!</h2>
+        <p id="summary-subtitle" class="summary-subtitle"></p>
+        <div class="summary-stats">
+          <div class="sum-stat">
+            <span class="sum-label">Acertos</span>
+            <span class="sum-val" id="sum-hits">0 / 6</span>
+          </div>
+          <div class="sum-stat">
+            <span class="sum-label">Pontuação</span>
+            <span class="sum-val" id="sum-score">0</span>
+          </div>
+          <div class="sum-stat">
+            <span class="sum-label">Melhor Sequência</span>
+            <span class="sum-val" id="sum-streak">0</span>
+          </div>
+        </div>
+        <div class="summary-actions">
+          <button type="button" id="btn-play-again" class="btn-confirm">↻ Jogar Novamente</button>
+          <button type="button" id="btn-open-lab" class="btn-secondary">🔬 Abrir Laboratório</button>
+          <a href="../../index.html" class="btn-link-home">← Voltar para Home</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="../../shared/hub-bridge.js"></script>
+  <script src="./game.js"></script>
+</body>
+</html>

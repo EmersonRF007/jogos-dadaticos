@@ -3,7 +3,7 @@
 // IMPORTANTE: Ao atualizar qualquer jogo ou arquivo do Hub, incremente
 // CACHE_NAME (ex.: v1 -> v2) para que os dispositivos baixem a nova versão.
 // ============================================================================
-const CACHE_NAME = "jogos-didaticos-v17";
+const CACHE_NAME = "jogos-didaticos-v21";
 
 const PRECACHE_URLS = [
     "./",
@@ -19,12 +19,15 @@ const PRECACHE_URLS = [
     "./assets/capa-bingo-porcentagem.svg",
     "./assets/capa-casa-termica-calor.svg",
     "./assets/capa-circuito-lanterna.svg",
+    "./assets/capa-colisoes-e-impulso.svg",
+    "./assets/capa-corrida-exponencial.svg",
     "./assets/capa-densidade-e-misturas.svg",
     "./assets/capa-elevador-numeros-inteiros.svg",
     "./assets/capa-estudio-ondas-som.svg",
     "./assets/capa-fabrica-plantas-baixas.svg",
     "./assets/capa-fatoracao.svg",
     "./assets/capa-grafico-log.svg",
+    "./assets/capa-laboratorio-parabola.svg",
     "./assets/capa-lancamento-obliquo.svg",
     "./assets/capa-leis-newton.svg",
     "./assets/capa-log-existencia.svg",
@@ -35,6 +38,7 @@ const PRECACHE_URLS = [
     "./assets/capa-missao-pitagoras-tales.svg",
     "./assets/capa-mmc.svg",
     "./assets/capa-montador-circuitos.svg",
+    "./assets/capa-montanha-russa-energia.svg",
     "./assets/capa-oficina-maquinas-simples.svg",
     "./assets/capa-pista-graficos-mru-mruv.svg",
     "./assets/capa-pratica-log.svg",
@@ -57,6 +61,12 @@ const PRECACHE_URLS = [
     "./jogos/circuito-lanterna/game.js",
     "./jogos/circuito-lanterna/index.html",
     "./jogos/circuito-lanterna/style.css",
+    "./jogos/colisoes-e-impulso/game.js",
+    "./jogos/colisoes-e-impulso/index.html",
+    "./jogos/colisoes-e-impulso/style.css",
+    "./jogos/corrida-exponencial/game.js",
+    "./jogos/corrida-exponencial/index.html",
+    "./jogos/corrida-exponencial/style.css",
     "./jogos/corrida-fatoracao/index.html",
     "./jogos/densidade-e-misturas/game.js",
     "./jogos/densidade-e-misturas/index.html",
@@ -72,6 +82,9 @@ const PRECACHE_URLS = [
     "./jogos/fabrica-plantas-baixas/style.css",
     "./jogos/grafico-logaritmo/index.html",
     "./jogos/jogo-mmc/index.html",
+    "./jogos/laboratorio-parabola/game.js",
+    "./jogos/laboratorio-parabola/index.html",
+    "./jogos/laboratorio-parabola/style.css",
     "./jogos/lancamento-obliquo/index.html",
     "./jogos/leis-newton/index.html",
     "./jogos/log-existencia/index.html",
@@ -89,6 +102,9 @@ const PRECACHE_URLS = [
     "./jogos/montador-circuitos/game.js",
     "./jogos/montador-circuitos/index.html",
     "./jogos/montador-circuitos/style.css",
+    "./jogos/montanha-russa-energia/game.js",
+    "./jogos/montanha-russa-energia/index.html",
+    "./jogos/montanha-russa-energia/style.css",
     "./jogos/oficina-maquinas-simples/game.js",
     "./jogos/oficina-maquinas-simples/index.html",
     "./jogos/oficina-maquinas-simples/style.css",

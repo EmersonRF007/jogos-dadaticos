@@ -654,5 +654,89 @@ const jogos = [
         tags: ["Ondulatória", "Som e Acústica", "Espectro Eletromagnético", "Osciloscópio", "Simulador"],
         link: "./jogos/estudio-ondas-som/index.html",
         imagem: "./assets/capa-estudio-ondas-som.svg"
+    },
+    {
+        id: 31,
+        slug: "laboratorio-parabola",
+        titulo: "Laboratório da Parábola (Função Quadrática)",
+        area: "Matemática",
+        turmaPrincipal: "1º Ano EM",
+        turmasRevisao: ["9º Ano EF", "3º Ano EM / ENEM"],
+        bncc: "EM13MAT302",
+        tempo: "10–15 min",
+        modo: "Plano Cartesiano & Otimização (2 Modos)",
+        status: "disponivel",
+        descricao: "Explore f(x) = ax² + bx + c em um plano cartesiano interativo em Canvas HiDPI (mouse e toque) em dois modos: ajuste os coeficientes a, b e c no Alvo Parabólico para atingir raízes e vértice (x_v, y_v), ou resolva Desafios de Máximo e Mínimo contextualizados (área de cercado, receita/lucro e altura de projétil) com eixo de simetria, vértice, raízes e resolução passo a passo comentada.",
+        objetivos: [
+            "Relacionar os coeficientes a, b e c de f(x) = ax² + bx + c à concavidade, interseção no eixo y, eixo de simetria, raízes reais e vértice no plano cartesiano (BNCC EM13MAT302).",
+            "Calcular o discriminante Δ = b² − 4ac, as raízes pela fórmula de Bhaskara e as coordenadas do vértice x_v = −b/(2a) e y_v = −Δ/(4a).",
+            "Modelar e resolver problemas contextualizados de máximo e mínimo (área máxima, receita/lucro máximo e altura de projétil) e determinar a lei da função a partir do gráfico."
+        ],
+        tags: ["Função Quadrática", "Parábola", "Vértice", "Máximo e Mínimo", "Plano Cartesiano", "ENEM"],
+        link: "./jogos/laboratorio-parabola/index.html",
+        imagem: "./assets/capa-laboratorio-parabola.svg"
+    },
+    {
+        id: 32,
+        slug: "corrida-exponencial",
+        titulo: "Corrida Exponencial",
+        area: "Matemática",
+        turmaPrincipal: "1º Ano EM",
+        turmasRevisao: ["3º Ano EM / ENEM"],
+        bncc: "EM13MAT304",
+        tempo: "10–15 min",
+        modo: "Simulador Gráfico & Missões (2 Modos)",
+        status: "disponivel",
+        descricao: "Simulador gráfico em Canvas HiDPI comparando curvas exponenciais f(x) = a · bˣ contra retas lineares em cenários reais (crescimento bacteriano, disseminação de informação, juros compostos e meia-vida), com animação de corrida, equações exponenciais por redução à mesma base, Laboratório Livre e resolução algébrica comentada.",
+        objetivos: [
+            "Distinguir funções exponenciais crescentes (b > 1) e decrescentes (0 < b < 1) e comparar visualmente seu ritmo de variação com funções lineares (BNCC EM13MAT304).",
+            "Resolver equações exponenciais por redução à mesma base e calcular valores futuros e passados em fenômenos de crescimento e decaimento.",
+            "Modelar e interpretar problemas contextualizados estilo ENEM envolvendo meia-vida radioativa, juros compostos e leitura gráfica."
+        ],
+        tags: ["Função Exponencial", "Equações Exponenciais", "Meia-Vida", "Juros Compostos", "ENEM", "Simulador"],
+        link: "./jogos/corrida-exponencial/index.html",
+        imagem: "./assets/capa-corrida-exponencial.svg"
+    },
+    {
+        id: 33,
+        slug: "montanha-russa-energia",
+        titulo: "Montanha-Russa da Energia Mecânica",
+        area: "Física",
+        turmaPrincipal: "1º Ano EM",
+        turmasRevisao: ["9º Ano EF", "3º Ano EM / ENEM"],
+        bncc: "EM13CNT101 / EM13CNT204",
+        tempo: "10–15 min",
+        modo: "Simulador Físico & Desafios (2 Modos)",
+        status: "disponivel",
+        descricao: "Simulador físico em Canvas HiDPI com um carrinho percorrendo trilhos curvos (vale, colina e rampa) acoplado a barras dinâmicas em tempo real de Energia Cinética (E_c = m·v²/2), Energia Potencial Gravitacional (E_p = m·g·h), Energia Mecânica Total (E_m) e Energia Térmica por atrito, com Laboratório Livre, Desafios Quantitativos em 3 níveis e controles Play/Pause/Câmera Lenta.",
+        objetivos: [
+            "Investigar a conservação da Energia Mecânica (E_m = E_c + E_p) em sistemas conservativos sem atrito observando trocas em tempo real entre E_c e E_p (BNCC EM13CNT101 / EM13CNT204).",
+            "Calcular velocidades (v = √(2gΔh)) e alturas intermediárias com g = 10 m/s² em pistas curvas, comprovando a independência da massa sem atrito.",
+            "Determinar a energia térmica dissipada por atrito e a eficiência mecânica em sistemas dissipativos."
+        ],
+        tags: ["Energia Mecânica", "Energia Cinética", "Energia Potencial", "Conservação de Energia", "Atrito", "Simulador"],
+        link: "./jogos/montanha-russa-energia/index.html",
+        imagem: "./assets/capa-montanha-russa-energia.svg"
+    },
+    {
+        id: 34,
+        slug: "colisoes-e-impulso",
+        titulo: "Laboratório de Colisões e Impulso",
+        area: "Física",
+        turmaPrincipal: "1º Ano EM",
+        turmasRevisao: ["3º Ano EM / ENEM"],
+        bncc: "EM13CNT204",
+        tempo: "10–15 min",
+        modo: "Simulador de Trilho & Desafios (2 Modos)",
+        status: "disponivel",
+        descricao: "Trilho horizontal sem atrito em Canvas HiDPI com dois carrinhos (massas m₁, m₂ e velocidades v₁, v₂ ajustáveis) simulando colisões perfeitamente inelásticas e elásticas em tempo real, com vetores velocidade, tabela ao vivo de Q₁, Q₂, Q_total e E_c,total antes/depois do choque, cálculo de Impulso (I = F·Δt = ΔQ) e 3 níveis de desafios com resolução comentada.",
+        objetivos: [
+            "Aplicar a conservação da Quantidade de Movimento (Q_antes = Q_depois) em colisões perfeitamente inelásticas e elásticas unidimensionais (BNCC EM13CNT204).",
+            "Utilizar o Teorema do Impulso (I = F·Δt = ΔQ) para determinar impulsos trocados e forças médias de impacto em choques frontais.",
+            "Comparar a Energia Cinética total antes e depois da colisão, diferenciando sistemas elásticos (E_c conservada) e inelásticos (dissipação de E_c)."
+        ],
+        tags: ["Colisões", "Impulso", "Quantidade de Movimento", "Conservação de Energia", "Dinâmica", "Simulador"],
+        link: "./jogos/colisoes-e-impulso/index.html",
+        imagem: "./assets/capa-colisoes-e-impulso.svg"
     }
 ];

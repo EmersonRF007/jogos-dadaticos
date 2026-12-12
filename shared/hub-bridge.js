@@ -41,7 +41,11 @@
         "missao-pitagoras-tales": 27,
         "produtos-notaveis-areas": 28,
         "pista-graficos-mru-mruv": 29,
-        "estudio-ondas-som": 30
+        "estudio-ondas-som": 30,
+        "laboratorio-parabola": 31,
+        "corrida-exponencial": 32,
+        "montanha-russa-energia": 33,
+        "colisoes-e-impulso": 34
     };
 
     function safeGet(key, fallback) {

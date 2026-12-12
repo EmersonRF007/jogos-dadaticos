@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laboratório da Parábola (Função Quadrática) — 1º Ano EM</title>
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="app">
+    <nav class="top-bar" aria-label="Navegação e controles rápidos">
+      <a href="../../index.html" class="home-link">← Voltar para Home</a>
+      <div class="top-actions">
+        <button type="button" id="btn-mute" class="btn-pill" aria-pressed="false" aria-label="Alternar som do jogo">
+          🔊 Som: Ligado
+        </button>
+        <button type="button" id="btn-steps" class="btn-pill btn-steps" disabled aria-expanded="false">
+          📖 Resolução Passo a Passo
+        </button>
+        <button type="button" id="btn-restart" class="btn-pill btn-restart">
+          ↻ Nova Série
+        </button>
+      </div>
+    </nav>
+
+    <header class="game-header">
+      <div class="badges-row">
+        <span class="badge badge-grade">1º Ano EM • Matemática</span>
+        <span class="badge badge-bncc">BNCC: EM13MAT302</span>
+        <span class="badge badge-rev">Revisão: 9º Ano EF, 3º Ano EM / ENEM</span>
+      </div>
+      <h1>Laboratório da Parábola (Função Quadrática)</h1>
+      <p class="subtitle">
+        Explore <strong>f(x) = ax² + bx + c</strong> em um plano cartesiano interativo: ajuste os coeficientes para acertar raízes e vértice no <strong>Alvo Parabólico</strong> ou resolva problemas contextualizados de <strong>Máximo e Mínimo</strong>.
+      </p>
+
+      <!-- Seletor de Modos -->
+      <div class="mode-tabs" role="tablist" aria-label="Escolher modo de jogo">
+        <button type="button" class="mode-tab active" data-mode="alvo" role="tab" aria-selected="true">
+          🎯 Modo 1: Alvo Parabólico
+        </button>
+        <button type="button" class="mode-tab" data-mode="otimizacao" role="tab" aria-selected="false">
+          🏔️ Modo 2: Desafios de Máximo e Mínimo
+        </button>
+      </div>
+
+      <!-- Seletor de Níveis -->
+      <div class="level-selector" role="group" aria-label="Selecionar nível de dificuldade">
+        <button type="button" class="level-btn active" data-level="facil" aria-pressed="true">
+          <span class="lvl-title">Fácil</span>
+          <span class="lvl-desc">Concavidade, corte em y e raízes inteiras (a = ±1)</span>
+        </button>
+        <button type="button" class="level-btn" data-level="medio" aria-pressed="false">
+          <span class="lvl-title">Médio</span>
+          <span class="lvl-desc">Cálculo de Δ, raízes e vértice (x_v, y_v)</span>
+        </button>
+        <button type="button" class="level-btn" data-level="dificil" aria-pressed="false">
+          <span class="lvl-title">Difícil</span>
+          <span class="lvl-desc">Otimização contextualizada e lei a partir do gráfico</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="hud" aria-label="Placar e status da partida">
+      <div class="hud-card">
+        <span class="hud-label">Desafio</span>
+        <span class="hud-value" id="hud-round">1 / 6</span>
+      </div>
+      <div class="hud-card">
+        <span class="hud-label">Sequência</span>
+        <span class="hud-value streak" id="hud-streak">0 🔥</span>
+      </div>
+      <div class="hud-card">
+        <span class="hud-label">Pontuação</span>
+        <span class="hud-value score" id="hud-score">0</span>
+      </div>
+      <div class="hud-card">
+        <span class="hud-label">Acertos</span>
+        <span class="hud-value good" id="hud-hits">0</span>
+      </div>
+    </section>
+
+    <main class="stage-panel" aria-label="Laboratório interativo da parábola">
+      <!-- Banner do Desafio -->
+      <div class="mission-banner">
+        <div class="mission-meta">
+          <span class="mission-tag" id="mission-tag">MODO 1 • ALVO PARABÓLICO • FÁCIL</span>
+          <span class="context-badge" id="context-badge">📐 Ajuste de Coeficientes</span>
+        </div>
+        <h2 class="mission-title" id="mission-title">Carregando desafio...</h2>
+        <p class="mission-story" id="mission-story"></p>
+      </div>
+
+      <!-- Grade Principal: Plano Cartesiano à esquerda, Controles/Telemetria à direita -->
+      <div class="arena-grid">
+        <section class="graph-column" aria-label="Plano cartesiano interativo em Canvas">
+          <div class="graph-header">
+            <span class="graph-title" id="graph-title">Plano Cartesiano Interativo</span>
+            <span class="graph-hint" id="graph-hint">Toque ou mova o ponteiro sobre o plano para inspecionar pontos (x, y)</span>
+          </div>
+
+          <div class="canvas-wrapper">
+            <canvas
+              id="parabola-canvas"
+              width="580"
+              height="440"
+              role="application"
+              aria-label="Plano cartesiano exibindo a parábola f(x) = ax² + bx + c, seu eixo de simetria, vértice e raízes."
+            ></canvas>
+          </div>
+
+          <!-- Toggles visuais de elementos no gráfico -->
+          <div class="overlay-toggles" role="group" aria-label="Elementos visuais no gráfico">
+            <label class="toggle-chip">
+              <input type="checkbox" id="chk-axis" checked>
+              <span class="chip-swatch swatch-axis"></span>
+              Eixo de simetria
+            </label>
+            <label class="toggle-chip">
+              <input type="checkbox" id="chk-vertex" checked>
+              <span class="chip-swatch swatch-vertex"></span>
+              Vértice V(x_v, y_v)
+            </label>
+            <label class="toggle-chip">
+              <input type="checkbox" id="chk-roots" checked>
+              <span class="chip-swatch swatch-roots"></span>
+              Raízes (x₁, x₂)
+            </label>
+            <label class="toggle-chip">
+              <input type="checkbox" id="chk-yintercept" checked>
+              <span class="chip-swatch swatch-yint"></span>
+              Corte em y (0, c)
+            </label>
+          </div>
+        </section>
+
+        <section class="control-column" aria-label="Controles da função e entrada de respostas">
+          <!-- Cartão da Lei da Função -->
+          <div class="formula-card">
+            <div class="formula-top">
+              <span class="formula-label" id="formula-label">Sua Função Atual</span>
+              <span class="concavity-pill" id="concavity-pill">∪ Concavidade p/ cima (Mínimo)</span>
+            </div>
+            <div class="formula-display" id="formula-display">f(x) = x² − 2x − 3</div>
+            <div class="telemetry-grid" id="telemetry-grid">
+              <div class="tele-item">
+                <span class="tele-key">Discriminante Δ</span>
+                <span class="tele-val" id="tele-delta">16</span>
+              </div>
+              <div class="tele-item">
+                <span class="tele-key">Vértice V(x_v, y_v)</span>
+                <span class="tele-val" id="tele-vertex">(1, −4)</span>
+              </div>
+              <div class="tele-item">
+                <span class="tele-key">Raízes Reais</span>
+                <span class="tele-val" id="tele-roots">x₁ = −1, x₂ = 3</span>
+              </div>
+              <div class="tele-item">
+                <span class="tele-key">Corte no Eixo y</span>
+                <span class="tele-val" id="tele-yint">(0, −3)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Painel do Modo 1: Sliders de a, b, c -->
+          <div id="panel-alvo" class="controls-card">
+            <div class="target-summary" id="target-summary"></div>
+
+            <div class="coef-group">
+              <div class="coef-row">
+                <div class="coef-head">
+                  <label for="slider-a" class="coef-name">Coeficiente <strong>a</strong> <span class="coef-role">(concavidade e abertura, a ≠ 0)</span></label>
+                  <span class="coef-badge coef-a" id="val-a">1</span>
+                </div>
+                <div class="slider-wrap">
+                  <button type="button" class="btn-step" data-coef="a" data-dir="-1" aria-label="Diminuir coeficiente a">−</button>
+                  <input type="range" id="slider-a" min="-2" max="2" step="1" value="1" aria-label="Ajustar coeficiente a">
+                  <button type="button" class="btn-step" data-coef="a" data-dir="1" aria-label="Aumentar coeficiente a">+</button>
+                </div>
+              </div>
+
+              <div class="coef-row">
+                <div class="coef-head">
+                  <label for="slider-b" class="coef-name">Coeficiente <strong>b</strong> <span class="coef-role">(inclinação em x = 0 e eixo x_v)</span></label>
+                  <span class="coef-badge coef-b" id="val-b">0</span>
+                </div>
+                <div class="slider-wrap">
+                  <button type="button" class="btn-step" data-coef="b" data-dir="-1" aria-label="Diminuir coeficiente b">−</button>
+                  <input type="range" id="slider-b" min="-12" max="12" step="1" value="0" aria-label="Ajustar coeficiente b">
+                  <button type="button" class="btn-step" data-coef="b" data-dir="1" aria-label="Aumentar coeficiente b">+</button>
+                </div>
+              </div>
+
+              <div class="coef-row">
+                <div class="coef-head">
+                  <label for="slider-c" class="coef-name">Coeficiente <strong>c</strong> <span class="coef-role">(interseção no eixo y)</span></label>
+                  <span class="coef-badge coef-c" id="val-c">0</span>
+                </div>
+                <div class="slider-wrap">
+                  <button type="button" class="btn-step" data-coef="c" data-dir="-1" aria-label="Diminuir coeficiente c">−</button>
+                  <input type="range" id="slider-c" min="-10" max="10" step="1" value="0" aria-label="Ajustar coeficiente c">
+                  <button type="button" class="btn-step" data-coef="c" data-dir="1" aria-label="Aumentar coeficiente c">+</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Verificação extra de Δ no nível Médio -->
+            <div id="extra-delta-wrap" class="extra-delta-box" hidden>
+              <label for="input-delta-check" class="extra-label">
+                Calcule também o discriminante <strong>Δ = b² − 4ac</strong> da parábola-alvo:
+              </label>
+              <div class="delta-input-row">
+                <span class="delta-prefix">Δ =</span>
+                <input type="text" inputmode="decimal" id="input-delta-check" placeholder="ex.: 16" autocomplete="off" aria-label="Valor numérico do discriminante Delta">
+              </div>
+            </div>
+
+            <div class="action-buttons">
+              <button type="button" id="btn-reset-coefs" class="btn-secondary">↺ Zerar b e c</button>
+              <button type="button" id="btn-verify-alvo" class="btn-confirm">✓ Verificar Parábola</button>
+            </div>
+          </div>
+
+          <!-- Painel do Modo 2: Problemas de Máximo e Mínimo -->
+          <div id="panel-otimizacao" class="controls-card" hidden>
+            <div class="opt-data-strip" id="opt-data-strip"></div>
+
+            <div class="opt-inputs" id="opt-inputs">
+              <div class="opt-field">
+                <label for="input-opt-1" class="opt-label" id="label-opt-1">Valor de x_v</label>
+                <div class="opt-input-wrap">
+                  <input type="text" inputmode="decimal" id="input-opt-1" placeholder="Digite o valor" autocomplete="off">
+                  <span class="opt-unit" id="unit-opt-1">m</span>
+                </div>
+              </div>
+
+              <div class="opt-field" id="field-opt-2">
+                <label for="input-opt-2" class="opt-label" id="label-opt-2">Valor máximo y_v</label>
+                <div class="opt-input-wrap">
+                  <input type="text" inputmode="decimal" id="input-opt-2" placeholder="Digite o valor" autocomplete="off">
+                  <span class="opt-unit" id="unit-opt-2">m²</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="opt-formulas-hint">
+              <span><strong>Fórmulas-chave:</strong></span>
+              <span>Δ = b² − 4ac</span>
+              <span>x_v = −b / (2a)</span>
+              <span>y_v = −Δ / (4a) = f(x_v)</span>
+            </div>
+
+            <div class="action-buttons">
+              <button type="button" id="btn-verify-opt" class="btn-confirm">✓ Confirmar Resposta</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Painel Expansível: Resolução Passo a Passo -->
+      <section id="steps-panel" class="steps-panel" hidden aria-label="Resolução passo a passo comentada">
+        <div class="steps-panel-header">
+          <h3>📖 Resolução Passo a Passo Comentada</h3>
+          <button type="button" id="btn-close-steps" class="btn-mini" aria-label="Recolher resolução passo a passo">Recolher ✕</button>
+        </div>
+        <ol id="steps-list" class="steps-list"></ol>
+      </section>
+
+      <!-- Feedback e Próximo Desafio -->
+      <div class="bottom-row">
+        <div class="feedback-box" id="feedback-box" aria-live="polite">
+          Ajuste os coeficientes <strong>a</strong>, <strong>b</strong> e <strong>c</strong> até a parábola passar pelos pontos-alvo no plano cartesiano. Após a primeira tentativa, a <strong>📖 Resolução Passo a Passo</strong> é liberada!
+        </div>
+        <button type="button" id="btn-next" class="btn-next" hidden>
+          Próximo Desafio →
+        </button>
+      </div>
+
+      <div class="record-strip">
+        <span>Lembrete: em <strong>f(x) = ax² + bx + c</strong>, <strong>a</strong> define a concavidade, <strong>c</strong> é o corte no eixo y e o vértice fica no eixo de simetria <strong>x_v = −b/(2a)</strong>.</span>
+        <span>Melhor pontuação: <strong id="best-score-display">—</strong></span>
+      </div>
+    </main>
+
+    <!-- Modal de Resumo da Série -->
+    <section id="summary-modal" class="summary-overlay" hidden aria-modal="true" role="dialog" aria-labelledby="summary-title">
+      <div class="summary-card">
+        <div class="summary-icon" id="summary-icon">🏆</div>
+        <h2 id="summary-title">Série Concluída!</h2>
+        <p id="summary-subtitle" class="summary-subtitle"></p>
+        <div class="summary-stats">
+          <div class="sum-stat">
+            <span class="sum-label">Acertos</span>
+            <span class="sum-val" id="sum-hits">0 / 6</span>
+          </div>
+          <div class="sum-stat">
+            <span class="sum-label">Pontuação</span>
+            <span class="sum-val" id="sum-score">0</span>
+          </div>
+          <div class="sum-stat">
+            <span class="sum-label">Melhor Sequência</span>
+            <span class="sum-val" id="sum-streak">0</span>
+          </div>
+        </div>
+        <div class="summary-actions">
+          <button type="button" id="btn-play-again" class="btn-confirm">↻ Jogar Novamente</button>
+          <button type="button" id="btn-switch-mode" class="btn-secondary">⇄ Trocar Modo</button>
+          <a href="../../index.html" class="btn-link-home">← Voltar para Home</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="../../shared/hub-bridge.js"></script>
+  <script src="./game.js"></script>
+</body>
+</html>

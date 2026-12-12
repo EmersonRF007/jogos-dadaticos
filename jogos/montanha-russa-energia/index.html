@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Montanha-Russa da Energia Mecânica — 1º Ano EM</title>
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="app">
+    <nav class="top-bar" aria-label="Navegação e controles rápidos">
+      <a href="../../index.html" class="home-link">← Voltar para Home</a>
+      <div class="top-actions">
+        <button type="button" id="btn-mute" class="btn-pill" aria-pressed="false" aria-label="Alternar som do simulador">
+          🔊 Som: Ligado
+        </button>
+        <button type="button" id="btn-steps" class="btn-pill btn-steps" disabled aria-expanded="false">
+          📖 Resolução Comentada
+        </button>
+        <button type="button" id="btn-restart-series" class="btn-pill">
+          ↻ Nova Série
+        </button>
+      </div>
+    </nav>
+
+    <header class="game-header">
+      <div class="badges-row">
+        <span class="badge badge-grade">1º Ano EM • Física</span>
+        <span class="badge badge-bncc">BNCC: EM13CNT101 / EM13CNT204</span>
+        <span class="badge badge-rev">Revisão: 9º Ano EF, 3º Ano EM / ENEM</span>
+      </div>
+      <h1>Montanha-Russa da Energia Mecânica</h1>
+      <p class="subtitle">
+        Simule um carrinho em trilhos curvos acoplado às barras dinâmicas de <strong>Energia Cinética (E_c)</strong>, <strong>Energia Potencial (E_p)</strong>, <strong>Energia Mecânica (E_m)</strong> e <strong>Energia Térmica</strong> por atrito. Explore no <strong>Laboratório Livre</strong> ou resolva <strong>Desafios Quantitativos</strong>!
+      </p>
+
+      <!-- Seletor de Modos -->
+      <div class="mode-tabs" role="tablist" aria-label="Escolher modo do simulador">
+        <button type="button" class="mode-tab active" data-mode="lab" role="tab" aria-selected="true">
+          🔬 Modo 1: Laboratório Livre
+        </button>
+        <button type="button" class="mode-tab" data-mode="desafio" role="tab" aria-selected="false">
+          🎯 Modo 2: Desafios Quantitativos (3 Níveis)
+        </button>
+      </div>
+
+      <!-- Seletor de Níveis (Modo Desafios) -->
+      <div id="level-selector" class="level-selector" role="group" aria-label="Selecionar nível de dificuldade" hidden>
+        <button type="button" class="level-btn active" data-level="facil" aria-pressed="true">
+          <span class="lvl-title">Fácil</span>
+          <span class="lvl-desc">Sistema conservativo sem atrito, leitura de E_c e E_p</span>
+        </button>
+        <button type="button" class="level-btn" data-level="medio" aria-pressed="false">
+          <span class="lvl-title">Médio</span>
+          <span class="lvl-desc">Cálculo de velocidade v = √(2gh) e altura intermediária</span>
+        </button>
+        <button type="button" class="level-btn" data-level="dificil" aria-pressed="false">
+          <span class="lvl-title">Difícil</span>
+          <span class="lvl-desc">Sistema com atrito: energia dissipada e eficiência</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- HUD (Modo Desafios) -->
+    <section id="hud-bar" class="hud" hidden aria-label="Placar dos desafios">
+      <div class="hud-card">
+        <span class="hud-label">Desafio</span>
+        <span class="hud-value" id="hud-round">1 / 6</span>
+      </div>
+      <div class="hud-card">
+        <span class="hud-label">Sequência</span>
+        <span class="hud-value streak" id="hud-streak">0 🔥</span>
+      </div>
+      <div class="hud-card">
+        <span class="hud-label">Pontuação</span>
+        <span class="hud-value score" id="hud-score">0</span>
+      </div>
+      <div class="hud-card">
+        <span class="hud-label">Acertos</span>
+        <span class="hud-value good" id="hud-hits">0</span>
+      </div>
+    </section>
+
+    <main class="stage-panel" aria-label="Simulador de energia mecânica">
+      <!-- Banner do Modo / Desafio -->
+      <div class="mission-banner">
+        <div class="mission-meta">
+          <span class="mission-tag" id="mission-tag">MODO 1 • LABORATÓRIO LIVRE</span>
+          <span class="context-badge" id="context-badge">🎢 Conservação de Energia</span>
+        </div>
+        <h2 class="mission-title" id="mission-title">Ajuste altura inicial, massa, gravidade e atrito — ou arraste o carrinho no trilho!</h2>
+        <p class="mission-story" id="mission-story">
+          Com atrito igual a zero, a Energia Mecânica Total (E_m = E_c + E_p) permanece rigorosamente constante. Aumente o atrito para ver parte da energia transformar-se em calor (E_térm).
+        </p>
+      </div>
+
+      <!-- Grade Principal -->
+      <div class="arena-grid">
+        <!-- Coluna Esquerda: Canvas HiDPI + Controles de Reprodução + Telemetria -->
+        <section class="sim-column" aria-label="Pista da montanha-russa e barras de energia">
+          <div class="sim-toolbar">
+            <div class="playback-group">
+              <button type="button" id="btn-play" class="btn-ctrl btn-play">⏸ Pausar</button>
+              <button type="button" id="btn-slow" class="btn-ctrl" aria-pressed="false">🐢 Câmera Lenta</button>
+              <button type="button" id="btn-reset-cart" class="btn-ctrl">↺ Reiniciar</button>
+            </div>
+            <span class="sim-status" id="sim-status">Arraste o carrinho no trilho ou use os controles</span>
+          </div>
+
+          <div class="canvas-wrapper">
+            <canvas
+              id="coaster-canvas"
+              width="620"
+              height="420"
+              role="application"
+              aria-label="Simulador de montanha-russa com carrinho em trilho curvo e gráfico de barras dinâmicas de energia cinética, potencial, mecânica e térmica."
+            ></canvas>
+          </div>
+
+          <!-- Telemetria Instantânea em Joules -->
+          <div class="telemetry-strip" aria-label="Leitura instantânea de altura, velocidade e energias">
+            <div class="tele-pill">
+              <span class="tele-lbl">Altura h</span>
+              <span class="tele-val" id="read-h">12,0 m</span>
+            </div>
+            <div class="tele-pill">
+              <span class="tele-lbl">Velocidade v</span>
+              <span class="tele-val" id="read-v">0,0 m/s</span>
+            </div>
+            <div class="tele-pill pill-ec">
+              <span class="tele-lbl">Cinética E_c</span>
+              <span class="tele-val" id="read-ec">0 J</span>
+            </div>
+            <div class="tele-pill pill-ep">
+              <span class="tele-lbl">Potencial E_p</span>
+              <span class="tele-val" id="read-ep">480 J</span>
+            </div>
+            <div class="tele-pill pill-em">
+              <span class="tele-lbl">Mecânica E_m</span>
+              <span class="tele-val" id="read-em">480 J</span>
+            </div>
+            <div class="tele-pill pill-et">
+              <span class="tele-lbl">Térmica E_t</span>
+              <span class="tele-val" id="read-et">0 J</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Coluna Direita: Painel Laboratório OU Painel Desafio -->
+        <section class="control-column" aria-label="Parâmetros do simulador e respostas">
+          <!-- Cartão de Fórmulas -->
+          <div class="formulas-card">
+            <div class="formula-chip"><strong>E_c</strong> = m·v² / 2</div>
+            <div class="formula-chip"><strong>E_p</strong> = m·g·h</div>
+            <div class="formula-chip"><strong>E_m</strong> = E_c + E_p</div>
+            <div class="formula-chip"><strong>Sem atrito:</strong> v = √(2gΔh)</div>
+          </div>
+
+          <!-- Painel Modo 1: Laboratório Livre -->
+          <div id="panel-lab" class="controls-card">
+            <div class="track-selector" role="group" aria-label="Escolher formato do trilho">
+              <button type="button" class="track-btn active" data-track="vale" aria-pressed="true">◡ Vale em U</button>
+              <button type="button" class="track-btn" data-track="colina" aria-pressed="false">🎢 Colina &amp; Vale</button>
+              <button type="button" class="track-btn" data-track="rampa" aria-pressed="false">⟋ Rampa</button>
+            </div>
+
+            <div class="coef-group">
+              <div class="coef-row">
+                <div class="coef-head">
+                  <label for="slider-h0" class="coef-name">Altura inicial <strong>h₀</strong></label>
+                  <span class="coef-badge badge-ep" id="val-h0">12 m</span>
+                </div>
+                <div class="slider-wrap">
+                  <button type="button" class="btn-step" data-param="h0" data-dir="-1" aria-label="Diminuir altura inicial">−</button>
+                  <input type="range" id="slider-h0" min="2" max="20" step="1" value="12" aria-label="Ajustar altura inicial">
+                  <button type="button" class="btn-step" data-param="h0" data-dir="1" aria-label="Aumentar altura inicial">+</button>
+                </div>
+              </div>
+
+              <div class="coef-row">
+                <div class="coef-head">
+                  <label for="slider-m" class="coef-name">Massa do carrinho <strong>m</strong></label>
+                  <span class="coef-badge badge-m" id="val-m">4 kg</span>
+                </div>
+                <div class="slider-wrap">
+                  <button type="button" class="btn-step" data-param="m" data-dir="-1" aria-label="Diminuir massa">−</button>
+                  <input type="range" id="slider-m" min="1" max="10" step="1" value="4" aria-label="Ajustar massa">
+                  <button type="button" class="btn-step" data-param="m" data-dir="1" aria-label="Aumentar massa">+</button>
+                </div>
+              </div>
+
+              <div class="coef-row">
+                <div class="coef-head">
+                  <label for="slider-g" class="coef-name">Gravidade <strong>g</strong></label>
+                  <span class="coef-badge badge-g" id="val-g">10 m/s²</span>
+                </div>
+                <div class="slider-wrap">
+                  <button type="button" class="btn-step" data-param="g" data-dir="-1" aria-label="Diminuir gravidade">−</button>
+                  <input type="range" id="slider-g" min="2" max="20" step="1" value="10" aria-label="Ajustar gravidade">
+                  <button type="button" class="btn-step" data-param="g" data-dir="1" aria-label="Aumentar gravidade">+</button>
+                </div>
+              </div>
+
+              <div class="coef-row">
+                <div class="coef-head">
+                  <label for="slider-mu" class="coef-name">Atrito nos trilhos <strong>μ</strong></label>
+                  <span class="coef-badge badge-et" id="val-mu">0,00 (Conservativo)</span>
+                </div>
+                <div class="slider-wrap">
+                  <button type="button" class="btn-step" data-param="mu" data-dir="-1" aria-label="Diminuir atrito">−</button>
+                  <input type="range" id="slider-mu" min="0" max="0.25" step="0.01" value="0" aria-label="Ajustar coeficiente de atrito">
+                  <button type="button" class="btn-step" data-param="mu" data-dir="1" aria-label="Aumentar atrito">+</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="lab-note">
+              Experimente dobrar a massa <strong>m</strong>: as energias (J) dobram, mas a <strong>velocidade no fundo do vale</strong> continua idêntica (v = √(2gh))!
+            </div>
+          </div>
+
+          <!-- Painel Modo 2: Desafios Quantitativos -->
+          <div id="panel-desafio" class="controls-card" hidden>
+            <div class="challenge-data-strip" id="challenge-data-strip"></div>
+
+            <div class="answer-box">
+              <label for="input-answer" class="field-label" id="label-answer">Calcule o valor pedido (g = 10 m/s²):</label>
+              <div class="answer-input-row">
+                <span class="answer-prefix" id="prefix-answer">v =</span>
+                <input type="text" inputmode="decimal" id="input-answer" placeholder="Digite o valor" autocomplete="off">
+                <span class="answer-unit" id="unit-answer">m/s</span>
+              </div>
+            </div>
+
+            <div class="action-buttons">
+              <button type="button" id="btn-verify" class="btn-confirm">✓ Confirmar Resposta</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Painel Expansível: Resolução Comentada -->
+      <section id="steps-panel" class="steps-panel" hidden aria-label="Resolução passo a passo comentada">
+        <div class="steps-panel-header">
+          <h3>📖 Resolução Comentada</h3>
+          <button type="button" id="btn-close-steps" class="btn-mini" aria-label="Recolher resolução">Recolher ✕</button>
+        </div>
+        <ol id="steps-list" class="steps-list"></ol>
+      </section>
+
+      <!-- Feedback e Próximo Desafio -->
+      <div class="bottom-row">
+        <div class="feedback-box" id="feedback-box" aria-live="polite">
+          Explore a conservação e dissipação de energia ao vivo ou troque para <strong>🎯 Desafios Quantitativos</strong> para testar seus cálculos com g = 10 m/s²!
+        </div>
+        <button type="button" id="btn-next" class="btn-next" hidden>
+          Próximo Desafio →
+        </button>
+      </div>
+
+      <div class="record-strip">
+        <span>Princípio da Conservação: <strong>E_total = E_c + E_p + E_térm</strong> é sempre constante; sem atrito, <strong>E_m = E_c + E_p</strong> não muda.</span>
+        <span>Melhor pontuação: <strong id="best-score-display">—</strong></span>
+      </div>
+    </main>
+
+    <!-- Modal de Resumo -->
+    <section id="summary-modal" class="summary-overlay" hidden aria-modal="true" role="dialog" aria-labelledby="summary-title">
+      <div class="summary-card">
+        <div class="summary-icon" id="summary-icon">🏆</div>
+        <h2 id="summary-title">Série Concluída!</h2>
+        <p id="summary-subtitle" class="summary-subtitle"></p>
+        <div class="summary-stats">
+          <div class="sum-stat">
+            <span class="sum-label">Acertos</span>
+            <span class="sum-val" id="sum-hits">0 / 6</span>
+          </div>
+          <div class="sum-stat">
+            <span class="sum-label">Pontuação</span>
+            <span class="sum-val" id="sum-score">0</span>
+          </div>
+          <div class="sum-stat">
+            <span class="sum-label">Melhor Sequência</span>
+            <span class="sum-val" id="sum-streak">0</span>
+          </div>
+        </div>
+        <div class="summary-actions">
+          <button type="button" id="btn-play-again" class="btn-confirm">↻ Jogar Novamente</button>
+          <button type="button" id="btn-open-lab" class="btn-secondary">🔬 Voltar ao Laboratório</button>
+          <a href="../../index.html" class="btn-link-home">← Voltar para Home</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="../../shared/hub-bridge.js"></script>
+  <script src="./game.js"></script>
+</body>
+</html>
