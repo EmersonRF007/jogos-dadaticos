@@ -125,6 +125,10 @@
   // ==========================================================================
   // Banco de Questões Pedagógicas + Gerador de Escalas °C ↔ °F
   // ==========================================================================
+  function isLightTheme() {
+    return document.documentElement.getAttribute("data-hub-theme") === "light";
+  }
+
   function shuffle(list) {
     const arr = list.slice();
     for (let i = arr.length - 1; i > 0; i--) {
@@ -399,7 +403,7 @@
     return [
       makeConversionQuestion(20, "c2f"),  // 68 °F
       makeConversionQuestion(25, "c2f"),  // 77 °F
-      makeConversionQuestion(86, "f2c_fix"), // substituído abaixo por 30°C -> 86°F
+      makeConversionQuestion(30, "f2c"),  // 86 °F -> 30 °C
       makeConversionQuestion(0, "c2f"),   // 32 °F
       makeConversionQuestion(35, "f2c"),  // 95 °F -> 35 °C
       makeConversionQuestion(10, "f2c"),  // 50 °F -> 10 °C
@@ -429,10 +433,7 @@
         correct: "a_to_b",
         explanation: "Convertendo: 59 °F = (59 − 32) / 1,8 = 15 °C. Como 25 °C > 15 °C, o calor flui da Sala A para a Sala B!"
       }
-    ].map(function (q, idx) {
-      if (idx === 2) return makeConversionQuestion(30, "f2c"); // 86 °F -> 30 °C
-      return q;
-    });
+    ];
   }
 
   function buildThermometerModeQuestions() {
@@ -1078,11 +1079,10 @@
         "<strong>Resposta incorreta.</strong> 💡 " + state.current.explanation;
     }
 
-    updateHud();
-    renderScene();
-
     btnNext.hidden = false;
     btnNext.textContent = state.round >= TOTAL_ROUNDS ? "Ver Resultado Final →" : "Próximo Desafio →";
+    updateHud();
+    renderScene();
     btnNext.focus();
   }
 
@@ -1185,6 +1185,14 @@
     const opening = elGuidePanel.hidden;
     elGuidePanel.hidden = !opening;
     btnGuide.setAttribute("aria-expanded", String(opening));
+  });
+
+  window.addEventListener("keydown", function (evt) {
+    if (!elSummaryModal.hidden) return;
+    if (evt.key === "Enter" && state.answered) {
+      evt.preventDefault();
+      advanceRound();
+    }
   });
 
   window.addEventListener("resize", setupCanvas);
