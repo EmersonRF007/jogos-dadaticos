@@ -1,18 +1,19 @@
 // ============================================================================
 // Missão Notação Científica — 8º Ano EF (BNCC EF08MA01)
+// Fluxo Sequencial Obrigatório em 4 Etapas:
+//   Etapa 1 (Vírgula) -> Etapa 2 (Expoente) -> Etapa 3 (Comparação) -> Etapa 4 (Operação)
 // 100% Offline • Canvas HiDPI • Pointer Events • HubBridge • Web Audio API
 // ============================================================================
 (function () {
   "use strict";
 
   const GAME_SLUG = "missao-notacao-cientifica";
-  const TOTAL_ROUNDS = 8;
+  const TOTAL_MISSIONS = 6;
   const LOGICAL_WIDTH = 960;
   const LOGICAL_HEIGHT = 210;
   const MIN_EXP = -12;
   const MAX_EXP = 12;
 
-  // Referências visuais da régua de escalas (em metros / ordem de grandeza)
   const SCALE_LANDMARKS = [
     { exp: -10, label: "Átomo", icon: "⚛", detail: "≈ 10⁻¹⁰ m (diâmetro atômico)" },
     { exp: -7,  label: "Vírus", icon: "🦠", detail: "≈ 10⁻⁷ m (vírus típico)" },
@@ -26,37 +27,30 @@
     { exp: 11,  label: "Sol", icon: "☀", detail: "≈ 10¹¹ m (Terra–Sol)" }
   ];
 
-  // ==========================================================================
-  // Banco de Missões Contextualizadas + Gerador Procedural Limpo
-  // ==========================================================================
   const LARGE_TEMPLATES = [
-    { title: "Distância média Terra–Lua", unit: "km", digits: "384000", context: "Converta a distância média entre a Terra e a Lua para notação científica.", badge: "🌙 Escala Planetária", scaleExp: 8 },
-    { title: "Velocidade da luz no vácuo", unit: "m/s", digits: "300000000", context: "A luz percorre 300 milhões de metros a cada segundo. Escreva em a × 10ⁿ.", badge: "✨ Escala Astronômica", scaleExp: 8 },
-    { title: "Distância média Terra–Sol", unit: "km", digits: "150000000", context: "Uma Unidade Astronômica (1 UA) equivale a 150 milhões de quilômetros.", badge: "☀️ Escala Solar", scaleExp: 11 },
+    { title: "Distância média Terra–Lua", unit: "km", digits: "384000", context: "Converta a distância Terra–Lua, compare sua ordem de grandeza e resolva a operação final.", badge: "🌙 Escala Planetária", scaleExp: 8 },
+    { title: "Velocidade da luz no vácuo", unit: "m/s", digits: "300000000", context: "A luz percorre 300 milhões de metros por segundo.", badge: "✨ Escala Astronômica", scaleExp: 8 },
+    { title: "Distância média Terra–Sol", unit: "km", digits: "150000000", context: "Uma Unidade Astronômica equivale a 150 milhões de quilômetros.", badge: "☀️ Escala Solar", scaleExp: 11 },
     { title: "População mundial aproximada", unit: "hab.", digits: "8000000000", context: "Represente 8 bilhões de habitantes em notação científica.", badge: "🌍 Escala Global", scaleExp: 9 },
-    { title: "Diâmetro aproximado da Terra", unit: "m", digits: "12700000", context: "Converta o diâmetro terrestre em metros para a × 10ⁿ.", badge: "🌍 Escala Planetária", scaleExp: 7 },
+    { title: "Diâmetro aproximado da Terra", unit: "m", digits: "12700000", context: "Diâmetro terrestre expresso em metros.", badge: "🌍 Escala Planetária", scaleExp: 7 },
     { title: "Diâmetro de Júpiter", unit: "km", digits: "143000", context: "O maior planeta do Sistema Solar tem 143 mil km de diâmetro.", badge: "🪐 Escala Planetária", scaleExp: 8 },
-    { title: "Altitude de satélite geoestacionário", unit: "m", digits: "35800000", context: "Satélites de comunicação orbitam a 35,8 milhões de metros de altitude.", badge: "🛰️ Escala Orbital", scaleExp: 7 },
-    { title: "Segundos em um ano comum", unit: "s", digits: "31500000", context: "Um ano tem aproximadamente 31,5 milhões de segundos.", badge: "⏱️ Escala Temporal", scaleExp: 7 },
-    { title: "Diâmetro do Sol", unit: "km", digits: "1390000", context: "Nossa estrela tem cerca de 1,39 milhão de km de diâmetro.", badge: "☀️ Escala Estelar", scaleExp: 9 },
-    { title: "Distância de Marte ao Sol", unit: "km", digits: "228000000", context: "Marte orbita a cerca de 228 milhões de quilômetros do Sol.", badge: "🪐 Escala Solar", scaleExp: 11 }
+    { title: "Altitude de satélite geoestacionário", unit: "m", digits: "35800000", context: "Satélites de comunicação orbitam a 35,8 milhões de metros.", badge: "🛰️ Escala Orbital", scaleExp: 7 },
+    { title: "Segundos em um ano comum", unit: "s", digits: "31500000", context: "Um ano possui aproximadamente 31,5 milhões de segundos.", badge: "⏱️ Escala Temporal", scaleExp: 7 }
   ];
 
   const SMALL_TEMPLATES = [
     { title: "Diâmetro de um átomo de hidrogênio", unit: "m", decimal: "0,0000000001", context: "O menor átomo da tabela periódica mede 0,1 nanômetro.", badge: "⚛️ Escala Atômica", scaleExp: -10 },
     { title: "Tamanho de um vírus influenza", unit: "m", decimal: "0,00000012", context: "Vírus são centenas de vezes menores que uma célula humana.", badge: "🦠 Escala Viral", scaleExp: -7 },
-    { title: "Comprimento de uma bactéria E. coli", unit: "m", decimal: "0,0000025", context: "Converta o comprimento típico de uma bactéria para notação científica.", badge: "🧫 Escala Bacteriana", scaleExp: -6 },
+    { title: "Comprimento de uma bactéria E. coli", unit: "m", decimal: "0,0000025", context: "Comprimento típico de uma bactéria observada em microscópio.", badge: "🧫 Escala Bacteriana", scaleExp: -6 },
     { title: "Diâmetro de um glóbulo vermelho", unit: "m", decimal: "0,0000075", context: "As hemácias transportam oxigênio no sangue humano.", badge: "🔴 Escala Celular", scaleExp: -5 },
-    { title: "Espessura de um fio de cabelo", unit: "m", decimal: "0,00008", context: "Um fio de cabelo fino tem cerca de 80 micrômetros de espessura.", badge: "🔬 Escala Microscópica", scaleExp: -5 },
-    { title: "Diâmetro de um grão de pólen", unit: "m", decimal: "0,000035", context: "Converta o tamanho de um grão de pólen para a × 10ⁿ.", badge: "🌼 Escala Microscópica", scaleExp: -5 },
-    { title: "Espessura de uma folha de papel", unit: "m", decimal: "0,00012", context: "Uma folha sulfite comum mede 0,12 milímetro de espessura.", badge: "📄 Escala Milimétrica", scaleExp: -4 },
-    { title: "Diâmetro de um grão de areia fina", unit: "m", decimal: "0,00025", context: "Escreva o tamanho desse grão de areia em notação científica.", badge: "⏳ Escala Milimétrica", scaleExp: -4 },
-    { title: "Largura de uma fita de DNA", unit: "m", decimal: "0,000000002", context: "A dupla hélice do DNA tem cerca de 2 nanômetros de largura.", badge: "🧬 Escala Molecular", scaleExp: -9 },
-    { title: "Comprimento de onda da luz azul", unit: "m", decimal: "0,00000045", context: "A luz azul visível tem comprimento de onda de 450 nanômetros.", badge: "🌈 Escala Óptica", scaleExp: -7 }
+    { title: "Espessura de um fio de cabelo", unit: "m", decimal: "0,00008", context: "Um fio de cabelo fino mede cerca de 80 micrômetros.", badge: "🔬 Escala Microscópica", scaleExp: -5 },
+    { title: "Diâmetro de um grão de pólen", unit: "m", decimal: "0,000035", context: "Grãos de pólen exigem microscópio óptico para medição.", badge: "🌼 Escala Microscópica", scaleExp: -5 },
+    { title: "Espessura de uma folha de papel", unit: "m", decimal: "0,00012", context: "Uma folha sulfite comum tem 0,12 milímetro de espessura.", badge: "📄 Escala Milimétrica", scaleExp: -4 },
+    { title: "Largura de uma fita de DNA", unit: "m", decimal: "0,000000002", context: "A dupla hélice do DNA tem cerca de 2 nanômetros de largura.", badge: "🧬 Escala Molecular", scaleExp: -9 }
   ];
 
   // ==========================================================================
-  // Utilitários de Formatação e Matemática
+  // Utilitários Matemáticos Exatos (sem erros de ponto flutuante)
   // ==========================================================================
   function randInt(min, max) {
     return Math.floor(Math.random() * (max - min + 1)) + min;
@@ -66,20 +60,23 @@
     const arr = list.slice();
     for (let i = arr.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
-      const tmp = arr[i];
-      arr[i] = arr[j];
-      arr[j] = tmp;
+      const t = arr[i]; arr[i] = arr[j]; arr[j] = t;
     }
     return arr;
   }
 
   function toSuperscript(n) {
     const map = { "-": "−", "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴", "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹" };
-    return String(n).split("").map((ch) => map[ch] || ch).join("");
+    return String(n).split("").map(function (ch) { return map[ch] || ch; }).join("");
+  }
+
+  function fmtSignedExp(n) {
+    if (n === 0) return "0";
+    return n < 0 ? `−${Math.abs(n)}` : String(n);
   }
 
   function formatBR(num) {
-    const fixed = Number(num.toFixed(6));
+    const fixed = Number(Number(num).toFixed(6));
     return String(fixed).replace(".", ",").replace("-", "−");
   }
 
@@ -98,181 +95,122 @@
     return `${parts[0]},${frac}`;
   }
 
-  // Constrói o modelo de conversão a partir de uma string de dígitos e posição inicial da vírgula
-  function buildConvertMission(opts) {
-    // digits: string só de algarismos (sem vírgula)
-    // originComma: índice entre 1..digits.length onde a vírgula começa (ex.: "384000" -> originComma = 6)
-    const digits = opts.digits;
-    const originComma = opts.originComma;
-    const firstNonZero = digits.search(/[1-9]/);
-    const targetComma = firstNonZero + 1;
-    // Se originComma > targetComma, a vírgula anda para a ESQUERDA -> expoente positivo
-    // Se originComma < targetComma, a vírgula anda para a DIREITA -> expoente negativo
-    const targetExp = originComma - targetComma;
+  // Compara exatamente dois números em notação científica normalizada (1 <= a < 10)
+  function compareSciExact(aVal, aExp, bVal, bExp) {
+    if (aExp > bExp) return ">";
+    if (aExp < bExp) return "<";
+    const ai = Math.round(aVal * 10000);
+    const bi = Math.round(bVal * 10000);
+    if (ai > bi) return ">";
+    if (ai < bi) return "<";
+    return "=";
+  }
 
-    // Calcula mantissa limpa a partir de digits e targetComma
-    const intPart = digits.slice(firstNonZero, targetComma);
-    const fracPartRaw = digits.slice(targetComma).replace(/0+$/, "");
-    const targetMantissa = fracPartRaw.length > 0 ? Number(`${intPart}.${fracPartRaw}`) : Number(intPart);
+  // Constrói Etapa 3 (Comparação) acoplada ao valor A da missão
+  function buildCompareStage(aVal, aExp, level) {
+    const mode = randInt(0, 2);
+    let bVal, bExp, bDisplay, subB;
 
-    const displayOriginal = originComma === digits.length
-      ? formatGroupedInt(digits)
-      : formatDecimalSpacing(`${digits.slice(0, originComma)},${digits.slice(originComma)}`);
+    if (mode === 0) {
+      // Expoente vizinho (±1) com mantissa contrastante
+      const deltaExp = Math.random() < 0.5 ? 1 : -1;
+      bExp = aExp + deltaExp;
+      bVal = deltaExp > 0 ? randInt(12, 45) / 10 : randInt(55, 95) / 10;
+      bDisplay = formatSci(bVal, bExp);
+      subB = `Ordem: 10${toSuperscript(bExp)}`;
+    } else if (mode === 1) {
+      // Mesmo expoente, mantissa diferente
+      bExp = aExp;
+      do {
+        bVal = randInt(12, 95) / 10;
+      } while (Math.abs(bVal - aVal) < 0.4);
+      bDisplay = formatSci(bVal, bExp);
+      subB = `Ordem: 10${toSuperscript(bExp)}`;
+    } else if (level === "dificil") {
+      // Equivalente em notação científica (ou ligeiramente deslocado)
+      bExp = aExp;
+      bVal = aVal;
+      bDisplay = formatSci(bVal, bExp);
+      subB = "Compare expoente e mantissa";
+    } else {
+      // Expoente diferente em 2 unidades
+      const deltaExp = Math.random() < 0.5 ? 2 : -2;
+      bExp = aExp + deltaExp;
+      bVal = randInt(15, 85) / 10;
+      bDisplay = formatSci(bVal, bExp);
+      subB = `Ordem: 10${toSuperscript(bExp)}`;
+    }
 
+    const answer = compareSciExact(aVal, aExp, bVal, bExp);
     return {
-      type: "convert",
-      title: opts.title,
-      unit: opts.unit || "",
-      context: opts.context,
-      badge: opts.badge,
-      scaleExp: opts.scaleExp !== undefined ? opts.scaleExp : targetExp,
-      digits: digits,
-      originComma: originComma,
-      targetComma: targetComma,
-      targetExp: targetExp,
-      targetMantissa: targetMantissa,
-      displayOriginal: displayOriginal
+      aVal: aVal, aExp: aExp,
+      bVal: bVal, bExp: bExp,
+      aDisplay: formatSci(aVal, aExp),
+      bDisplay: bDisplay,
+      subA: `Ordem: 10${toSuperscript(aExp)}`,
+      subB: subB,
+      answer: answer
     };
   }
 
-  function makeProceduralLarge() {
-    const sigCount = randInt(1, 3);
-    let sig = String(randInt(1, 9));
-    for (let i = 1; i < sigCount; i++) {
-      sig += String(randInt(1, 9));
-    }
-    const exp = randInt(3, 9);
-    const trailingZeros = Math.max(1, exp - (sig.length - 1));
-    const digits = sig + "0".repeat(trailingZeros);
-    return buildConvertMission({
-      title: "Registro de Telemetria Espacial",
-      unit: "m",
-      digits: digits,
-      originComma: digits.length,
-      context: "Converta a leitura do sensor espacial para a forma padrão a × 10ⁿ.",
-      badge: "🛰️ Escala Macroscópica",
-      scaleExp: Math.min(MAX_EXP, digits.length - 1)
-    });
-  }
-
-  function makeProceduralSmall() {
-    const sigCount = randInt(1, 2);
-    let sig = String(randInt(1, 9));
-    if (sigCount === 2) sig += String(randInt(1, 9));
-    const zerosAfterComma = randInt(2, 7);
-    const digits = "0" + "0".repeat(zerosAfterComma) + sig;
-    return buildConvertMission({
-      title: "Medição de Microscópio Eletrônico",
-      unit: "m",
-      digits: digits,
-      originComma: 1,
-      context: "Converta a medição microscópica para notação científica com expoente negativo.",
-      badge: "🔬 Escala Microscópica",
-      scaleExp: Math.max(MIN_EXP, -(zerosAfterComma + 1))
-    });
-  }
-
-  function makeCompareMission() {
-    const scenario = randInt(0, 3);
-    let aVal, aExp, bVal, bExp, subA, subB, badge;
-
-    if (scenario === 0) {
-      // Expoentes positivos diferentes com mantissa enganosa (ex.: 2,4 x 10^6 vs 8,9 x 10^5)
-      const baseExp = randInt(4, 9);
-      const aBigger = Math.random() < 0.5;
-      aExp = aBigger ? baseExp + 1 : baseExp;
-      bExp = aBigger ? baseExp : baseExp + 1;
-      aVal = aBigger ? randInt(12, 45) / 10 : randInt(55, 95) / 10;
-      bVal = aBigger ? randInt(55, 95) / 10 : randInt(12, 45) / 10;
-      badge = "🔭 Comparação Astronômica";
-    } else if (scenario === 1) {
-      // Expoentes negativos diferentes (armadilha clássica: 10^-5 > 10^-6!)
-      const baseExp = randInt(-9, -4);
-      const aBigger = Math.random() < 0.5;
-      aExp = aBigger ? baseExp : baseExp - 1;
-      bExp = aBigger ? baseExp - 1 : baseExp;
-      aVal = aBigger ? randInt(15, 42) / 10 : randInt(60, 94) / 10;
-      bVal = aBigger ? randInt(60, 94) / 10 : randInt(15, 42) / 10;
-      badge = "🔬 Comparação Microscópica";
-    } else if (scenario === 2) {
-      // Mesmo expoente, comparar mantissas
-      const exp = Math.random() < 0.5 ? randInt(3, 8) : randInt(-8, -3);
-      aExp = exp;
-      bExp = exp;
-      aVal = randInt(15, 90) / 10;
-      do {
-        bVal = randInt(15, 90) / 10;
-      } while (Math.abs(aVal - bVal) < 0.3);
-      badge = "⚖️ Mesma Ordem de Grandeza";
-    } else {
-      // Valores iguais disfarçados (um em decimal e outro em notação científica)
-      const exp = Math.random() < 0.5 ? randInt(3, 5) : randInt(-4, -2);
-      const mant = randInt(12, 85) / 10;
-      aVal = mant;
-      aExp = exp;
-      bVal = mant;
-      bExp = exp;
-      const expanded = exp > 0
-        ? formatGroupedInt(String(Math.round(mant * Math.pow(10, exp))))
-        : formatDecimalSpacing((mant * Math.pow(10, exp)).toFixed(Math.abs(exp) + 1).replace(".", ",").replace(/0+$/, ""));
-      subA = "Forma científica";
-      subB = "Forma decimal equivalente";
+  // Constrói Etapa 4 (Operação) adaptada ao nível
+  function buildOperateStage(level) {
+    if (level === "facil") {
+      // Multiplicação direta com expoentes positivos e sem precisar normalizar (a*b < 10)
+      const pairs = [[2, 3], [2, 4], [3, 3], [1.5, 4], [2.5, 2], [1.2, 5]];
+      const pair = pairs[randInt(0, pairs.length - 1)];
+      const e1 = randInt(2, 6);
+      const e2 = randInt(2, 5);
+      const rawMant = Number((pair[0] * pair[1]).toFixed(4));
+      const rawExp = e1 + e2;
       return {
-        type: "compare",
-        title: "Qual grandeza é maior?",
-        context: "Compare um número em notação científica com outro escrito na forma decimal.",
-        badge: "⚖️ Equivalência",
-        aDisplay: formatSci(aVal, aExp),
-        bDisplay: expanded,
-        subA: subA,
-        subB: subB,
-        aExp: aExp,
-        bExp: bExp,
-        aVal: aVal,
-        bVal: bVal,
-        answer: "=",
-        scaleExp: aExp,
-        scaleExpB: bExp
+        op: "mul", a: pair[0], b: pair[1], e1: e1, e2: e2,
+        rawMant: rawMant, rawExp: rawExp,
+        targetMantissa: rawMant, targetExp: rawExp,
+        expression: `(${formatSci(pair[0], e1)}) × (${formatSci(pair[1], e2)})`
       };
     }
 
-    const numA = aVal * Math.pow(10, aExp);
-    const numB = bVal * Math.pow(10, bExp);
-    const answer = numA > numB ? ">" : numA < numB ? "<" : "=";
+    if (level === "medio") {
+      // Multiplicação ou divisão com expoentes negativos, resultado já entre 1 e 10
+      const isMul = Math.random() < 0.5;
+      if (isMul) {
+        const pairs = [[2, 3], [2, 4], [3, 2], [1.5, 4], [2.5, 3]];
+        const pair = pairs[randInt(0, pairs.length - 1)];
+        const e1 = randInt(-6, -2);
+        const e2 = randInt(-4, -1);
+        const rawMant = Number((pair[0] * pair[1]).toFixed(4));
+        const rawExp = e1 + e2;
+        return {
+          op: "mul", a: pair[0], b: pair[1], e1: e1, e2: e2,
+          rawMant: rawMant, rawExp: rawExp,
+          targetMantissa: rawMant, targetExp: rawExp,
+          expression: `(${formatSci(pair[0], e1)}) × (${formatSci(pair[1], e2)})`
+        };
+      } else {
+        const pairs = [[8, 2], [9, 3], [6, 2], [7.5, 2.5], [8.4, 2]];
+        const pair = pairs[randInt(0, pairs.length - 1)];
+        const e1 = randInt(-5, -1);
+        const e2 = randInt(-7, -3);
+        const rawMant = Number((pair[0] / pair[1]).toFixed(4));
+        const rawExp = e1 - e2;
+        return {
+          op: "div", a: pair[0], b: pair[1], e1: e1, e2: e2,
+          rawMant: rawMant, rawExp: rawExp,
+          targetMantissa: rawMant, targetExp: rawExp,
+          expression: `(${formatSci(pair[0], e1)}) ÷ (${formatSci(pair[1], e2)})`
+        };
+      }
+    }
 
-    return {
-      type: "compare",
-      title: "Compare as ordens de grandeza",
-      context: "Identifique qual valor é maior sem precisar expandir todos os zeros.",
-      badge: badge,
-      aDisplay: formatSci(aVal, aExp),
-      bDisplay: formatSci(bVal, bExp),
-      subA: `Ordem: 10${toSuperscript(aExp)}`,
-      subB: `Ordem: 10${toSuperscript(bExp)}`,
-      aExp: aExp,
-      bExp: bExp,
-      aVal: aVal,
-      bVal: bVal,
-      answer: answer,
-      scaleExp: aExp,
-      scaleExpB: bExp
-    };
-  }
-
-  function makeOperateMission() {
+    // Difícil: exige normalização (a*b >= 10 ou a/b < 1) com mistura de sinais
     const isMul = Math.random() < 0.55;
     if (isMul) {
-      // Pares limpos de multiplicação, incluindo casos que exigem normalização (a*b >= 10)
-      const pairs = [
-        [2, 3], [2, 4], [3, 3], [1.5, 4], [2.5, 2],
-        [4, 3], [5, 3], [4, 5], [6, 2], [2.5, 6]
-      ];
+      const pairs = [[4, 3], [5, 3], [4, 5], [6, 2], [2.5, 6], [5, 4]];
       const pair = pairs[randInt(0, pairs.length - 1)];
-      const a = pair[0];
-      const b = pair[1];
       const e1 = randInt(-4, 6);
       const e2 = randInt(-3, 5);
-      const rawMant = Number((a * b).toFixed(4));
+      const rawMant = Number((pair[0] * pair[1]).toFixed(4));
       const rawExp = e1 + e2;
       let normMant = rawMant;
       let normExp = rawExp;
@@ -281,30 +219,17 @@
         normExp += 1;
       }
       return {
-        type: "operate",
-        op: "mul",
-        title: "Multiplicação em Notação Científica",
-        context: "Multiplique as mantissas, some os expoentes e normalize se a ≥ 10.",
-        badge: "✖️ Operação Científica",
-        a: a, b: b, e1: e1, e2: e2,
+        op: "mul", a: pair[0], b: pair[1], e1: e1, e2: e2,
         rawMant: rawMant, rawExp: rawExp,
-        targetMantissa: normMant,
-        targetExp: normExp,
-        expression: `(${formatSci(a, e1)}) × (${formatSci(b, e2)})`,
-        scaleExp: Math.max(MIN_EXP, Math.min(MAX_EXP, normExp))
+        targetMantissa: normMant, targetExp: normExp,
+        expression: `(${formatSci(pair[0], e1)}) × (${formatSci(pair[1], e2)})`
       };
     } else {
-      // Pares limpos de divisão exata (inclui casos em que a/b < 1, exigindo normalização)
-      const pairs = [
-        [8, 2], [9, 3], [6, 2], [7.5, 2.5], [8.4, 2],
-        [2, 4], [3, 6], [1.5, 3], [2.4, 4]
-      ];
+      const pairs = [[2, 4], [3, 6], [1.5, 3], [2.4, 4], [1.2, 2]];
       const pair = pairs[randInt(0, pairs.length - 1)];
-      const a = pair[0];
-      const b = pair[1];
-      const e1 = randInt(-2, 8);
+      const e1 = randInt(-2, 7);
       const e2 = randInt(-4, 5);
-      const rawMant = Number((a / b).toFixed(4));
+      const rawMant = Number((pair[0] / pair[1]).toFixed(4));
       const rawExp = e1 - e2;
       let normMant = rawMant;
       let normExp = rawExp;
@@ -313,107 +238,80 @@
         normExp -= 1;
       }
       return {
-        type: "operate",
-        op: "div",
-        title: "Divisão em Notação Científica",
-        context: "Divida as mantissas, subtraia os expoentes e normalize se a < 1.",
-        badge: "➗ Operação Científica",
-        a: a, b: b, e1: e1, e2: e2,
+        op: "div", a: pair[0], b: pair[1], e1: e1, e2: e2,
         rawMant: rawMant, rawExp: rawExp,
-        targetMantissa: normMant,
-        targetExp: normExp,
-        expression: `(${formatSci(a, e1)}) ÷ (${formatSci(b, e2)})`,
-        scaleExp: Math.max(MIN_EXP, Math.min(MAX_EXP, normExp))
+        targetMantissa: normMant, targetExp: normExp,
+        expression: `(${formatSci(pair[0], e1)}) ÷ (${formatSci(pair[1], e2)})`
       };
     }
   }
 
+  function buildFullMission(base, isSmall, level) {
+    const digits = isSmall ? base.decimal.replace(",", "") : base.digits;
+    const originComma = isSmall ? 1 : digits.length;
+    const firstNonZero = digits.search(/[1-9]/);
+    const targetComma = firstNonZero + 1;
+    const targetExp = originComma - targetComma;
+
+    const intPart = digits.slice(firstNonZero, targetComma);
+    const fracPartRaw = digits.slice(targetComma).replace(/0+$/, "");
+    const targetMantissa = fracPartRaw.length > 0 ? Number(`${intPart}.${fracPartRaw}`) : Number(intPart);
+    const targetMantissaStr = fracPartRaw.length > 0 ? `${intPart},${fracPartRaw}` : intPart;
+
+    const displayOriginal = isSmall ? formatDecimalSpacing(base.decimal) : formatGroupedInt(digits);
+
+    return {
+      title: base.title,
+      unit: base.unit || "",
+      context: base.context,
+      badge: base.badge,
+      scaleExp: base.scaleExp !== undefined ? base.scaleExp : targetExp,
+      digits: digits,
+      originComma: originComma,
+      targetComma: targetComma,
+      targetExp: targetExp,
+      targetMantissa: targetMantissa,
+      targetMantissaStr: targetMantissaStr,
+      displayOriginal: displayOriginal,
+      compare: buildCompareStage(targetMantissa, targetExp, level),
+      operate: buildOperateStage(level)
+    };
+  }
+
   function generateSeries(level) {
-    const missions = [];
     if (level === "facil") {
-      const picked = shuffle(LARGE_TEMPLATES).slice(0, 6);
-      picked.forEach((t) => {
-        missions.push(buildConvertMission({
-          title: t.title,
-          unit: t.unit,
-          digits: t.digits,
-          originComma: t.digits.length,
-          context: t.context,
-          badge: t.badge,
-          scaleExp: t.scaleExp
-        }));
+      return shuffle(LARGE_TEMPLATES).slice(0, TOTAL_MISSIONS).map(function (t) {
+        return buildFullMission(t, false, "facil");
       });
-      missions.push(makeProceduralLarge(), makeProceduralLarge());
-      return shuffle(missions);
     }
-
     if (level === "medio") {
-      const picked = shuffle(SMALL_TEMPLATES).slice(0, 6);
-      picked.forEach((t) => {
-        const cleanDigits = t.decimal.replace(",", "");
-        missions.push(buildConvertMission({
-          title: t.title,
-          unit: t.unit,
-          digits: cleanDigits,
-          originComma: 1,
-          context: t.context,
-          badge: t.badge,
-          scaleExp: t.scaleExp
-        }));
+      return shuffle(SMALL_TEMPLATES).slice(0, TOTAL_MISSIONS).map(function (t) {
+        return buildFullMission(t, true, "medio");
       });
-      missions.push(makeProceduralSmall(), makeProceduralSmall());
-      return shuffle(missions);
     }
-
-    // Difícil: 2 conversões mistas (1 grande + 1 pequena), 3 comparações, 3 operações
-    const largeT = shuffle(LARGE_TEMPLATES)[0];
-    const smallT = shuffle(SMALL_TEMPLATES)[0];
-    missions.push(
-      buildConvertMission({
-        title: largeT.title,
-        unit: largeT.unit,
-        digits: largeT.digits,
-        originComma: largeT.digits.length,
-        context: largeT.context,
-        badge: largeT.badge,
-        scaleExp: largeT.scaleExp
-      }),
-      buildConvertMission({
-        title: smallT.title,
-        unit: smallT.unit,
-        digits: smallT.decimal.replace(",", ""),
-        originComma: 1,
-        context: smallT.context,
-        badge: smallT.badge,
-        scaleExp: smallT.scaleExp
-      }),
-      makeCompareMission(),
-      makeCompareMission(),
-      makeCompareMission(),
-      makeOperateMission(),
-      makeOperateMission(),
-      makeOperateMission()
-    );
-    return shuffle(missions);
+    // Difícil: 3 grandes + 3 pequenos embaralhados
+    const ls = shuffle(LARGE_TEMPLATES).slice(0, 3).map(function (t) { return buildFullMission(t, false, "dificil"); });
+    const ss = shuffle(SMALL_TEMPLATES).slice(0, 3).map(function (t) { return buildFullMission(t, true, "dificil"); });
+    return shuffle(ls.concat(ss));
   }
 
   // ==========================================================================
-  // Áudio Sintetizado 100% Offline (Web Audio API) com Botão Mudo
+  // Áudio Sintetizado 100% Offline (Web Audio API)
   // ==========================================================================
   const AudioFX = (function () {
-    let ctx = null;
+    let ctxAudio = null;
     let muted = false;
 
     function ensureCtx() {
       if (muted) return null;
-      if (!ctx) {
+      if (!ctxAudio) {
         const AC = window.AudioContext || window.webkitAudioContext;
-        if (AC) ctx = new AC();
+        if (AC) ctxAudio = new AC();
       }
-      if (ctx && ctx.state === "suspended") {
-        ctx.resume().catch(function () {});
+      if (ctxAudio && ctxAudio.state === "suspended") {
+        ctxAudio.resume().catch(function () {});
       }
-      return ctx;
+      return ctxAudio;
     }
 
     function playTone(freq, dur, type, gainVal, delay) {
@@ -433,9 +331,13 @@
     }
 
     return {
-      setMuted: function (val) { muted = Boolean(val); },
+      setMuted: function (v) { muted = Boolean(v); },
       isMuted: function () { return muted; },
-      tick: function (pitch) { playTone(pitch || 520, 0.055, "triangle", 0.05, 0); },
+      tick: function (pitch) { playTone(pitch || 520, 0.05, "triangle", 0.05, 0); },
+      stepOk: function () {
+        playTone(587.33, 0.1, "sine", 0.08, 0);
+        playTone(783.99, 0.14, "sine", 0.09, 0.08);
+      },
       good: function () {
         playTone(523.25, 0.12, "sine", 0.09, 0);
         playTone(659.25, 0.12, "sine", 0.09, 0.09);
@@ -454,24 +356,19 @@
   })();
 
   // ==========================================================================
-  // Estado Global do Jogo
+  // Estado Global e DOM
   // ==========================================================================
   const state = {
     level: "facil",
     missions: [],
     index: 0,
+    currentStep: 1, // 1 = Vírgula, 2 = Expoente, 3 = Comparação, 4 = Operação, 5 = Concluída
     score: 0,
-    hits: 0,
-    streak: 0,
-    bestStreak: 0,
-    solvedCurrent: false,
-    usedHint: false,
-    // Estado do conversor
+    missionsDone: 0,
+    stepsDoneTotal: 0,
     commaPos: 1,
     userExp: 0,
-    // Estado de operação
     opExp: 0,
-    // Estado do painel de escalas (animação suave)
     scaleMarkerExp: 0,
     scaleTargetExp: 0,
     scaleSecondaryExp: null,
@@ -479,41 +376,54 @@
     exploreExp: null
   };
 
-  // ==========================================================================
-  // Elementos do DOM
-  // ==========================================================================
   const el = {
     btnMute: document.getElementById("btn-mute"),
     btnHint: document.getElementById("btn-hint"),
     btnRestart: document.getElementById("btn-restart"),
     levelBtns: document.querySelectorAll(".level-btn"),
     hudRound: document.getElementById("hud-round"),
-    hudStreak: document.getElementById("hud-streak"),
+    hudStep: document.getElementById("hud-step"),
     hudScore: document.getElementById("hud-score"),
     hudHits: document.getElementById("hud-hits"),
     missionTag: document.getElementById("mission-tag"),
     scaleBadge: document.getElementById("scale-badge"),
     missionPrompt: document.getElementById("mission-prompt"),
     missionContext: document.getElementById("mission-context"),
+    pipes: [
+      document.getElementById("pipe-1"),
+      document.getElementById("pipe-2"),
+      document.getElementById("pipe-3"),
+      document.getElementById("pipe-4")
+    ],
+    stages: [
+      document.getElementById("stage-1"),
+      document.getElementById("stage-2"),
+      document.getElementById("stage-3"),
+      document.getElementById("stage-4")
+    ],
+    badges: [
+      document.getElementById("badge-step-1"),
+      document.getElementById("badge-step-2"),
+      document.getElementById("badge-step-3"),
+      document.getElementById("badge-step-4")
+    ],
     scaleReadout: document.getElementById("scale-readout"),
     scaleCanvas: document.getElementById("scale-canvas"),
-    wsConvert: document.getElementById("workspace-convert"),
-    wsCompare: document.getElementById("workspace-compare"),
-    wsOperate: document.getElementById("workspace-operate"),
     commaStage: document.getElementById("comma-stage"),
     arcsLayer: document.getElementById("arcs-layer"),
     digitsStrip: document.getElementById("digits-strip"),
     btnShiftLeft: document.getElementById("btn-shift-left"),
     btnShiftRight: document.getElementById("btn-shift-right"),
     shiftIndicator: document.getElementById("shift-indicator"),
+    mantissaStatus: document.getElementById("mantissa-status"),
+    btnResetComma: document.getElementById("btn-reset-comma"),
+    btnConfirmStep1: document.getElementById("btn-confirm-step1"),
+    step2Tip: document.getElementById("step2-tip"),
     previewMantissa: document.getElementById("preview-mantissa"),
     previewExp: document.getElementById("preview-exp"),
     previewUnit: document.getElementById("preview-unit"),
     expDisplay: document.getElementById("exp-display"),
-    mantissaStatus: document.getElementById("mantissa-status"),
-    btnResetComma: document.getElementById("btn-reset-comma"),
-    btnConfirmConvert: document.getElementById("btn-confirm-convert"),
-    expBtns: document.querySelectorAll("#workspace-convert .btn-exp"),
+    btnConfirmStep2: document.getElementById("btn-confirm-step2"),
     compareCardA: document.getElementById("compare-card-a"),
     compareCardB: document.getElementById("compare-card-b"),
     compareValA: document.getElementById("compare-val-a"),
@@ -524,9 +434,8 @@
     opExprBox: document.getElementById("op-expression-box"),
     opMantissaInput: document.getElementById("op-mantissa-input"),
     opExpDisplay: document.getElementById("op-exp-display"),
-    btnOpExpDec: document.getElementById("btn-op-exp-dec"),
-    btnOpExpInc: document.getElementById("btn-op-exp-inc"),
-    btnConfirmOperate: document.getElementById("btn-confirm-operate"),
+    btnConfirmStep4: document.getElementById("btn-confirm-step4"),
+    expBtns: document.querySelectorAll(".btn-exp"),
     feedbackBox: document.getElementById("feedback-box"),
     btnNext: document.getElementById("btn-next"),
     bestScoreDisplay: document.getElementById("best-score-display"),
@@ -536,7 +445,7 @@
     summarySubtitle: document.getElementById("summary-subtitle"),
     sumScore: document.getElementById("sum-score"),
     sumHits: document.getElementById("sum-hits"),
-    sumStreak: document.getElementById("sum-streak"),
+    sumSteps: document.getElementById("sum-steps"),
     btnPlayAgain: document.getElementById("btn-play-again"),
     btnNextLevel: document.getElementById("btn-next-level")
   };
@@ -572,12 +481,43 @@
     let bestDist = Infinity;
     SCALE_LANDMARKS.forEach(function (lm) {
       const d = Math.abs(lm.exp - exp);
-      if (d < bestDist) {
-        bestDist = d;
-        best = lm;
-      }
+      if (d < bestDist) { bestDist = d; best = lm; }
     });
     return best;
+  }
+
+  function drawPin(x, axisY, color, badge, caption, footerY) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(x, axisY, 13, 0, Math.PI * 2);
+    ctx.fillStyle = color + "33";
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.arc(x, axisY, 7, 0, Math.PI * 2);
+    ctx.fillStyle = color;
+    ctx.fill();
+    ctx.strokeStyle = "#060b16";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.fillStyle = "#0f172a";
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1.5;
+    const pillW = 74;
+    const pillH = 22;
+    const px = Math.max(8, Math.min(LOGICAL_WIDTH - pillW - 8, x - pillW / 2));
+    const py = footerY - 14;
+    ctx.beginPath();
+    ctx.roundRect(px, py, pillW, pillH, 7);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.font = "800 11.5px ui-monospace, monospace";
+    ctx.textAlign = "center";
+    ctx.fillStyle = color;
+    ctx.fillText(`${badge} ${caption}`, px + pillW / 2, py + 15);
+    ctx.restore();
   }
 
   function drawScalePanel() {
@@ -585,7 +525,6 @@
     const h = LOGICAL_HEIGHT;
     ctx.clearRect(0, 0, w, h);
 
-    // Fundo espacial sutil com gradiente micro -> macro
     const bgGrad = ctx.createLinearGradient(0, 0, w, 0);
     bgGrad.addColorStop(0, "#120926");
     bgGrad.addColorStop(0.5, "#091326");
@@ -593,14 +532,12 @@
     ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, w, h);
 
-    // Faixas sutis de zona (Microscópico / Cotidiano / Astronômico)
     const xZero = expToX(0);
     ctx.fillStyle = "rgba(251, 146, 60, 0.07)";
     ctx.fillRect(52, 22, xZero - 52, 118);
     ctx.fillStyle = "rgba(34, 211, 238, 0.07)";
     ctx.fillRect(xZero, 22, w - 52 - xZero, 118);
 
-    // Rótulos de zona
     ctx.font = "700 11px system-ui, sans-serif";
     ctx.textAlign = "left";
     ctx.fillStyle = "rgba(251, 146, 60, 0.9)";
@@ -609,7 +546,6 @@
     ctx.fillStyle = "rgba(34, 211, 238, 0.9)";
     ctx.fillText("MUNDO MACRO E ASTRONÔMICO (expoente positivo) ▶", w - 58, 38);
 
-    // Linha principal da régua logarítmica
     const axisY = 128;
     const axisGrad = ctx.createLinearGradient(52, axisY, w - 52, axisY);
     axisGrad.addColorStop(0, "#fb923c");
@@ -623,7 +559,6 @@
     ctx.lineTo(w - 52, axisY);
     ctx.stroke();
 
-    // Marcações de 10^-12 até 10^12
     for (let e = MIN_EXP; e <= MAX_EXP; e++) {
       const x = expToX(e);
       const isMajor = e % 3 === 0;
@@ -642,7 +577,6 @@
       }
     }
 
-    // Marcos físicos (átomo, vírus, bactéria, célula, Terra, Sol...)
     SCALE_LANDMARKS.forEach(function (lm) {
       const x = expToX(lm.exp);
       ctx.font = "15px system-ui, sans-serif";
@@ -653,71 +587,25 @@
       ctx.fillText(lm.label, x, axisY - 14);
     });
 
-    // Marcador Secundário B (usado no modo Comparação)
     if (state.scaleSecondaryExp !== null) {
       const xb = expToX(state.scaleSecondaryExp);
       drawPin(xb, axisY, "#c084fc", "B", `10${toSuperscript(state.scaleSecondaryExp)}`, 182);
     }
 
-    // Marcador Principal (A ou Missão Atual ou Exploração)
     const activeExp = state.exploreExp !== null ? state.exploreExp : state.scaleMarkerExp;
     const xa = expToX(activeExp);
     const pinColor = activeExp < 0 ? "#fb923c" : activeExp > 0 ? "#22d3ee" : "#4ade80";
     const pinLabel = state.scaleSecondaryExp !== null ? "A" : "★";
-    const roundedExp = Math.round(activeExp);
-    drawPin(xa, axisY, pinColor, pinLabel, `≈ 10${toSuperscript(roundedExp)}`, 182);
+    drawPin(xa, axisY, pinColor, pinLabel, `≈ 10${toSuperscript(Math.round(activeExp))}`, 182);
   }
 
-  function drawPin(x, axisY, color, badge, caption, footerY) {
-    // Halo luminoso
-    ctx.save();
-    ctx.beginPath();
-    ctx.arc(x, axisY, 13, 0, Math.PI * 2);
-    ctx.fillStyle = color + "33";
-    ctx.fill();
-
-    // Ponto central
-    ctx.beginPath();
-    ctx.arc(x, axisY, 7, 0, Math.PI * 2);
-    ctx.fillStyle = color;
-    ctx.fill();
-    ctx.strokeStyle = "#060b16";
-    ctx.lineWidth = 2;
-    ctx.stroke();
-
-    // Etiqueta inferior
-    ctx.fillStyle = "#0f172a";
-    ctx.strokeStyle = color;
-    ctx.lineWidth = 1.5;
-    const pillW = 72;
-    const pillH = 22;
-    const px = Math.max(8, Math.min(LOGICAL_WIDTH - pillW - 8, x - pillW / 2));
-    const py = footerY - 14;
-    ctx.beginPath();
-    ctx.roundRect(px, py, pillW, pillH, 7);
-    ctx.fill();
-    ctx.stroke();
-
-    ctx.font = "800 11.5px ui-monospace, monospace";
-    ctx.textAlign = "center";
-    ctx.fillStyle = color;
-    ctx.fillText(`${badge} ${caption}`, px + pillW / 2, py + 15);
-    ctx.restore();
-  }
-
-  // Loop suave de animação do marcador na régua
   function animateScale() {
     const diff = state.scaleTargetExp - state.scaleMarkerExp;
-    if (Math.abs(diff) > 0.02) {
-      state.scaleMarkerExp += diff * 0.16;
-    } else {
-      state.scaleMarkerExp = state.scaleTargetExp;
-    }
+    state.scaleMarkerExp = Math.abs(diff) > 0.02 ? state.scaleMarkerExp + diff * 0.16 : state.scaleTargetExp;
     drawScalePanel();
     window.requestAnimationFrame(animateScale);
   }
 
-  // Interação Pointer Events na régua de escalas
   function handleScalePointer(evt) {
     const rect = el.scaleCanvas.getBoundingClientRect();
     const logicalX = ((evt.clientX - rect.left) / rect.width) * LOGICAL_WIDTH;
@@ -733,12 +621,9 @@
     handleScalePointer(evt);
     AudioFX.tick(460 + (state.exploreExp || 0) * 18);
   });
-
   el.scaleCanvas.addEventListener("pointermove", function (evt) {
-    if (!state.isDraggingScale) return;
-    handleScalePointer(evt);
+    if (state.isDraggingScale) handleScalePointer(evt);
   });
-
   function endScaleDrag() {
     if (!state.isDraggingScale) return;
     state.isDraggingScale = false;
@@ -749,12 +634,11 @@
       }
     }, 1600);
   }
-
   el.scaleCanvas.addEventListener("pointerup", endScaleDrag);
   el.scaleCanvas.addEventListener("pointercancel", endScaleDrag);
 
   // ==========================================================================
-  // Renderização do Conversor com Animação da Vírgula
+  // Etapa 1: Renderização e Animação da Vírgula
   // ==========================================================================
   function getCurrentMantissaFromComma(mission, commaPos) {
     const rawInt = mission.digits.slice(0, commaPos);
@@ -766,99 +650,10 @@
     return { numeric: numeric, formatted: formatted };
   }
 
-  function renderCommaStrip(mission) {
-    const digits = mission.digits;
-    const origin = mission.originComma;
-    const current = state.commaPos;
-    const delta = origin - current; // >0 = moveu para esquerda, <0 = moveu para direita
-    const dirClass = delta > 0 ? "dir-left" : delta < 0 ? "dir-right" : "";
-    const firstNonZero = digits.search(/[1-9]/);
-
-    el.digitsStrip.innerHTML = "";
-
-    // Slots possíveis: 1 até digits.length
-    for (let i = 0; i < digits.length; i++) {
-      const tile = document.createElement("span");
-      tile.className = "digit-tile";
-      tile.textContent = digits[i];
-
-      if (i < firstNonZero) tile.classList.add("is-leading-zero");
-      if (i >= firstNonZero && digits[i] !== "0") tile.classList.add("is-significant");
-
-      // Destaca os algarismos pulados pela vírgula
-      if (delta > 0 && i >= current && i < origin) {
-        tile.classList.add("is-jumped-left");
-      } else if (delta < 0 && i >= origin && i < current) {
-        tile.classList.add("is-jumped-right");
-      }
-      el.digitsStrip.appendChild(tile);
-
-      // Slot da vírgula após o dígito i (posição slotPos = i + 1)
-      const slotPos = i + 1;
-      const slotBtn = document.createElement("button");
-      slotBtn.type = "button";
-      slotBtn.className = "comma-slot";
-      slotBtn.setAttribute("aria-label", `Posicionar vírgula após o ${slotPos}º algarismo`);
-      if (slotPos === origin) slotBtn.classList.add("is-origin");
-      if (slotPos === current) {
-        slotBtn.classList.add("is-active");
-        if (dirClass) slotBtn.classList.add(dirClass);
-        const mark = document.createElement("span");
-        mark.className = "comma-mark";
-        mark.textContent = ",";
-        slotBtn.appendChild(mark);
-      }
-
-      slotBtn.addEventListener("click", function () {
-        if (state.solvedCurrent) return;
-        setCommaPosition(slotPos);
-      });
-      el.digitsStrip.appendChild(slotBtn);
-    }
-
-    // Desenha os arcos de salto da vírgula em SVG sobreposto
-    renderJumpArcs(origin, current, delta);
-
-    // Atualiza indicador de casas deslocadas
-    const absDelta = Math.abs(delta);
-    el.shiftIndicator.className = "shift-indicator";
-    if (delta === 0) {
-      el.shiftIndicator.textContent = "Vírgula na posição original (0 casas)";
-    } else if (delta > 0) {
-      el.shiftIndicator.classList.add("dir-left");
-      el.shiftIndicator.textContent = `← Andou ${absDelta} ${absDelta === 1 ? "casa" : "casas"} para a ESQUERDA (expoente +${absDelta})`;
-    } else {
-      el.shiftIndicator.classList.add("dir-right");
-      el.shiftIndicator.textContent = `Andou ${absDelta} ${absDelta === 1 ? "casa" : "casas"} para a DIREITA (expoente −${absDelta}) →`;
-    }
-
-    // Atualiza prévia e validação da condição 1 ≤ a < 10
-    const mInfo = getCurrentMantissaFromComma(mission, current);
-    el.previewMantissa.textContent = mInfo.formatted;
-    el.previewExp.textContent = state.userExp < 0 ? `−${Math.abs(state.userExp)}` : String(state.userExp);
-    el.previewUnit.textContent = mission.unit ? ` ${mission.unit}` : "";
-    el.expDisplay.textContent = state.userExp < 0 ? `−${Math.abs(state.userExp)}` : String(state.userExp);
-
-    if (mInfo.numeric >= 1 && mInfo.numeric < 10) {
-      el.mantissaStatus.className = "mantissa-status ok";
-      el.mantissaStatus.textContent = `✓ Mantissa válida: 1 ≤ ${mInfo.formatted} < 10`;
-    } else if (mInfo.numeric >= 10) {
-      el.mantissaStatus.className = "mantissa-status warn";
-      el.mantissaStatus.textContent = `⚠ Mantissa ${mInfo.formatted} é ≥ 10 — mova a vírgula para a ESQUERDA`;
-    } else {
-      el.mantissaStatus.className = "mantissa-status warn";
-      el.mantissaStatus.textContent = `⚠ Mantissa ${mInfo.formatted} é < 1 — mova a vírgula para a DIREITA`;
-    }
-
-    el.btnShiftLeft.disabled = state.solvedCurrent || current <= 1;
-    el.btnShiftRight.disabled = state.solvedCurrent || current >= digits.length;
-  }
-
   function renderJumpArcs(origin, current, delta) {
     el.arcsLayer.innerHTML = "";
     if (delta === 0) return;
 
-    // Mede posições reais dos slots no DOM após renderização
     window.requestAnimationFrame(function () {
       const slots = el.digitsStrip.querySelectorAll(".comma-slot");
       if (!slots.length) return;
@@ -866,8 +661,7 @@
       const scrollLeft = el.commaStage.scrollLeft;
       const svgNS = "http://www.w3.org/2000/svg";
       const svg = document.createElementNS(svgNS, "svg");
-      const totalW = Math.max(el.commaStage.scrollWidth, stageRect.width);
-      svg.setAttribute("width", String(totalW));
+      svg.setAttribute("width", String(Math.max(el.commaStage.scrollWidth, stageRect.width)));
       svg.setAttribute("height", "32");
       svg.style.display = "block";
 
@@ -896,24 +690,140 @@
     });
   }
 
+  function renderStep1(mission) {
+    const digits = mission.digits;
+    const origin = mission.originComma;
+    const current = state.commaPos;
+    const delta = origin - current;
+    const dirClass = delta > 0 ? "dir-left" : delta < 0 ? "dir-right" : "";
+    const firstNonZero = digits.search(/[1-9]/);
+
+    el.digitsStrip.innerHTML = "";
+    for (let i = 0; i < digits.length; i++) {
+      const tile = document.createElement("span");
+      tile.className = "digit-tile";
+      tile.textContent = digits[i];
+      if (i < firstNonZero) tile.classList.add("is-leading-zero");
+      if (i >= firstNonZero && digits[i] !== "0") tile.classList.add("is-significant");
+      if (delta > 0 && i >= current && i < origin) tile.classList.add("is-jumped-left");
+      if (delta < 0 && i >= origin && i < current) tile.classList.add("is-jumped-right");
+      el.digitsStrip.appendChild(tile);
+
+      const slotPos = i + 1;
+      const slotBtn = document.createElement("button");
+      slotBtn.type = "button";
+      slotBtn.className = "comma-slot";
+      slotBtn.setAttribute("aria-label", `Posicionar vírgula após o ${slotPos}º algarismo`);
+      if (slotPos === origin) slotBtn.classList.add("is-origin");
+      if (slotPos === current) {
+        slotBtn.classList.add("is-active");
+        if (dirClass) slotBtn.classList.add(dirClass);
+        const mark = document.createElement("span");
+        mark.className = "comma-mark";
+        mark.textContent = ",";
+        slotBtn.appendChild(mark);
+      }
+      slotBtn.addEventListener("click", function () {
+        if (state.currentStep !== 1) return;
+        setCommaPosition(slotPos);
+      });
+      el.digitsStrip.appendChild(slotBtn);
+    }
+
+    renderJumpArcs(origin, current, delta);
+
+    const absDelta = Math.abs(delta);
+    el.shiftIndicator.className = "shift-indicator";
+    if (delta === 0) {
+      el.shiftIndicator.textContent = "Vírgula na posição original (0 casas)";
+    } else if (delta > 0) {
+      el.shiftIndicator.classList.add("dir-left");
+      el.shiftIndicator.textContent = `← Andou ${absDelta} ${absDelta === 1 ? "casa" : "casas"} para a ESQUERDA (+${absDelta})`;
+    } else {
+      el.shiftIndicator.classList.add("dir-right");
+      el.shiftIndicator.textContent = `Andou ${absDelta} ${absDelta === 1 ? "casa" : "casas"} para a DIREITA (−${absDelta}) →`;
+    }
+
+    const mInfo = getCurrentMantissaFromComma(mission, current);
+    if (mInfo.numeric >= 1 && mInfo.numeric < 10) {
+      el.mantissaStatus.className = "mantissa-status ok";
+      el.mantissaStatus.textContent = `✓ Mantissa válida: 1 ≤ ${mInfo.formatted} < 10`;
+    } else if (mInfo.numeric >= 10) {
+      el.mantissaStatus.className = "mantissa-status warn";
+      el.mantissaStatus.textContent = `⚠ ${mInfo.formatted} é ≥ 10 — mova a vírgula para a ESQUERDA`;
+    } else {
+      el.mantissaStatus.className = "mantissa-status warn";
+      el.mantissaStatus.textContent = `⚠ ${mInfo.formatted} é < 1 — mova a vírgula para a DIREITA`;
+    }
+
+    el.btnShiftLeft.disabled = state.currentStep !== 1 || current <= 1;
+    el.btnShiftRight.disabled = state.currentStep !== 1 || current >= digits.length;
+  }
+
   function setCommaPosition(newPos) {
     const mission = state.missions[state.index];
-    if (!mission || mission.type !== "convert") return;
+    if (!mission || state.currentStep !== 1) return;
     const clamped = Math.max(1, Math.min(mission.digits.length, newPos));
     if (clamped === state.commaPos) return;
     state.commaPos = clamped;
     AudioFX.tick(clamped < mission.originComma ? 620 : 420);
-    renderCommaStrip(mission);
+    renderStep1(mission);
   }
 
   // ==========================================================================
-  // Carregamento de Missão & Fluxo de Jogo
+  // Controle Visual das 4 Etapas (Pré-requisitos em Cadeia)
   // ==========================================================================
-  function updateHUD() {
-    el.hudRound.textContent = `${Math.min(state.index + 1, TOTAL_ROUNDS)} / ${TOTAL_ROUNDS}`;
-    el.hudStreak.textContent = `${state.streak} 🔥`;
+  function syncStepUI() {
+    const mission = state.missions[state.index];
+    if (!mission) return;
+
+    el.hudRound.textContent = `${state.index + 1} / ${TOTAL_MISSIONS}`;
+    el.hudStep.textContent = state.currentStep > 4 ? "4 / 4 ✓" : `${state.currentStep} / 4`;
     el.hudScore.textContent = String(state.score);
-    el.hudHits.textContent = String(state.hits);
+    el.hudHits.textContent = String(state.missionsDone);
+
+    for (let s = 1; s <= 4; s++) {
+      const pipe = el.pipes[s - 1];
+      const card = el.stages[s - 1];
+      const badge = el.badges[s - 1];
+
+      pipe.classList.remove("active", "done", "locked");
+      card.classList.remove("is-active", "is-done", "is-locked");
+
+      if (s < state.currentStep) {
+        pipe.classList.add("done");
+        card.classList.add("is-done");
+        if (s === 1) badge.textContent = `✓ Mantissa a = ${mission.targetMantissaStr}`;
+        if (s === 2) badge.textContent = `✓ ${formatSci(mission.targetMantissa, mission.targetExp)}`;
+        if (s === 3) badge.textContent = `✓ ${mission.compare.aDisplay} ${mission.compare.answer} ${mission.compare.bDisplay}`;
+        if (s === 4) badge.textContent = `✓ ${formatSci(mission.operate.targetMantissa, mission.operate.targetExp)}`;
+      } else if (s === state.currentStep) {
+        pipe.classList.add("active");
+        card.classList.add("is-active");
+        badge.textContent = "▶ Etapa ativa";
+      } else {
+        pipe.classList.add("locked");
+        card.classList.add("is-locked");
+        badge.textContent = `🔒 Conclua a Etapa ${s - 1}`;
+      }
+    }
+
+    // Atualiza painel de escalas conforme etapa
+    if (state.currentStep === 3) {
+      state.scaleTargetExp = Math.max(MIN_EXP, Math.min(MAX_EXP, mission.compare.aExp));
+      state.scaleSecondaryExp = Math.max(MIN_EXP, Math.min(MAX_EXP, mission.compare.bExp));
+    } else if (state.currentStep === 4) {
+      state.scaleTargetExp = Math.max(MIN_EXP, Math.min(MAX_EXP, mission.operate.targetExp));
+      state.scaleSecondaryExp = null;
+    } else {
+      state.scaleTargetExp = Math.max(MIN_EXP, Math.min(MAX_EXP, mission.scaleExp));
+      state.scaleSecondaryExp = null;
+    }
+  }
+
+  function setFeedback(html, kind) {
+    el.feedbackBox.className = "feedback-box" + (kind ? ` ${kind}` : "");
+    el.feedbackBox.innerHTML = html;
   }
 
   function loadBestScore() {
@@ -927,248 +837,209 @@
     el.bestScoreDisplay.textContent = "—";
   }
 
-  function setFeedback(html, kind) {
-    el.feedbackBox.className = "feedback-box" + (kind ? ` ${kind}` : "");
-    el.feedbackBox.innerHTML = html;
-  }
-
   function loadMission() {
     const mission = state.missions[state.index];
     if (!mission) return;
 
-    state.solvedCurrent = false;
-    state.usedHint = false;
+    state.currentStep = 1;
+    state.commaPos = mission.originComma;
+    state.userExp = 0;
+    state.opExp = 0;
     el.btnNext.hidden = true;
-    el.wsConvert.hidden = true;
-    el.wsCompare.hidden = true;
-    el.wsOperate.hidden = true;
 
     const lvlLabel = state.level === "facil" ? "FÁCIL" : state.level === "medio" ? "MÉDIO" : "DIFÍCIL";
-    const typeLabel = mission.type === "convert" ? "CONVERSÃO" : mission.type === "compare" ? "COMPARAÇÃO" : "OPERAÇÃO";
-    el.missionTag.textContent = `MISSÃO ${state.index + 1} • ${lvlLabel} • ${typeLabel}`;
+    el.missionTag.textContent = `MISSÃO ${state.index + 1} DE ${TOTAL_MISSIONS} • ${lvlLabel}`;
     el.scaleBadge.textContent = mission.badge;
+    el.missionPrompt.innerHTML = `${mission.title}: <strong>${mission.displayOriginal}${mission.unit ? " " + mission.unit : ""}</strong>`;
     el.missionContext.textContent = mission.context;
 
-    // Atualiza painel de escalas
-    state.scaleTargetExp = Math.max(MIN_EXP, Math.min(MAX_EXP, mission.scaleExp));
-    state.scaleSecondaryExp = mission.type === "compare" ? Math.max(MIN_EXP, Math.min(MAX_EXP, mission.scaleExpB)) : null;
+    // Prepara Etapa 1
+    renderStep1(mission);
 
-    if (mission.type === "convert") {
-      el.missionPrompt.innerHTML = `${mission.title}: <strong>${mission.displayOriginal}${mission.unit ? " " + mission.unit : ""}</strong>`;
-      el.wsConvert.hidden = false;
-      state.commaPos = mission.originComma;
-      state.userExp = 0;
-      el.btnConfirmConvert.disabled = false;
-      el.btnResetComma.disabled = false;
-      renderCommaStrip(mission);
-      setFeedback("Mova a vírgula até deixar <strong>1 ≤ a &lt; 10</strong>, ajuste o <strong>expoente n</strong> e clique em <strong>Confirmar Notação</strong>.", "");
-    } else if (mission.type === "compare") {
-      el.missionPrompt.textContent = mission.title;
-      el.wsCompare.hidden = false;
-      el.compareValA.textContent = mission.aDisplay;
-      el.compareValB.textContent = mission.bDisplay;
-      el.compareSubA.textContent = mission.subA;
-      el.compareSubB.textContent = mission.subB;
-      el.compareCardA.classList.remove("winner");
-      el.compareCardB.classList.remove("winner");
-      el.compareBtns.forEach(function (btn) {
-        btn.disabled = false;
-        btn.classList.remove("selected-good", "selected-bad");
-      });
-      setFeedback("Dica: em notação científica, compare primeiro o <strong>expoente da potência de 10</strong> (lembre que −5 é maior que −6!).", "");
-    } else if (mission.type === "operate") {
-      el.missionPrompt.textContent = mission.title;
-      el.wsOperate.hidden = false;
-      el.opExprBox.textContent = `${mission.expression} = ?`;
-      el.opMantissaInput.value = "";
-      el.opMantissaInput.disabled = false;
-      state.opExp = 0;
-      el.opExpDisplay.textContent = "0";
-      el.btnConfirmOperate.disabled = false;
-      setFeedback("Resolva a operação entre as mantissas e entre as potências de 10, escrevendo o resultado final com <strong>1 ≤ a &lt; 10</strong>.", "");
-    }
+    // Prepara Etapa 2
+    el.previewMantissa.textContent = mission.targetMantissaStr;
+    el.previewExp.textContent = "0";
+    el.previewUnit.textContent = mission.unit ? ` ${mission.unit}` : "";
+    el.expDisplay.textContent = "0";
+    const stepsCount = Math.abs(mission.targetExp);
+    const dirTxt = mission.targetExp >= 0 ? "esquerda (expoente positivo)" : "direita (expoente negativo)";
+    el.step2Tip.innerHTML = `Na Etapa 1, a vírgula andou <strong>${stepsCount} ${stepsCount === 1 ? "casa" : "casas"} para a ${dirTxt}</strong>. Ajuste o expoente <em>n</em> abaixo:`;
 
-    updateHUD();
+    // Prepara Etapa 3
+    el.compareValA.textContent = mission.compare.aDisplay;
+    el.compareValB.textContent = mission.compare.bDisplay;
+    el.compareSubA.textContent = mission.compare.subA;
+    el.compareSubB.textContent = mission.compare.subB;
+    el.compareCardA.classList.remove("winner");
+    el.compareCardB.classList.remove("winner");
+    el.compareBtns.forEach(function (b) {
+      b.disabled = false;
+      b.classList.remove("selected-good", "selected-bad");
+    });
+
+    // Prepara Etapa 4
+    el.opExprBox.textContent = `${mission.operate.expression} = ?`;
+    el.opMantissaInput.value = "";
+    el.opMantissaInput.disabled = false;
+    el.opExpDisplay.textContent = "0";
+    el.btnConfirmStep4.disabled = false;
+
+    setFeedback("<strong>Etapa 1 de 4:</strong> mova a vírgula até deixar <strong>1 ≤ a &lt; 10</strong> e clique em <strong>✓ Confirmar Vírgula</strong> para desbloquear a Etapa 2.", "");
+    syncStepUI();
   }
 
-  function awardSuccess(explanationHtml) {
-    state.solvedCurrent = true;
-    state.hits += 1;
-    state.streak += 1;
-    if (state.streak > state.bestStreak) state.bestStreak = state.streak;
-
-    const basePts = state.level === "facil" ? 100 : state.level === "medio" ? 130 : 160;
-    const streakBonus = Math.min(state.streak - 1, 5) * 20;
-    const hintPenalty = state.usedHint ? 25 : 0;
-    const gained = Math.max(50, basePts + streakBonus - hintPenalty);
-    state.score += gained;
-
-    AudioFX.good();
-    setFeedback(`<strong>✓ Excelente! (+${gained} pts)</strong> ${explanationHtml}`, "good");
-    el.btnNext.textContent = state.index + 1 >= TOTAL_ROUNDS ? "Ver Resumo da Série →" : "Próxima Missão →";
-    el.btnNext.hidden = false;
-    updateHUD();
-
-    if (window.HubBridge) {
-      window.HubBridge.registrarProgresso(GAME_SLUG, { pontuacao: state.score, acertos: 1 });
-      loadBestScore();
-    }
-  }
-
-  function handleMistake(explanationHtml) {
-    state.streak = 0;
-    AudioFX.bad();
-    setFeedback(`<strong>✗ Quase lá!</strong> ${explanationHtml}`, "bad");
-    updateHUD();
-  }
-
-  // Validação do Modo Conversão
-  function verifyConvert() {
+  // ==========================================================================
+  // Validação de Cada Etapa (Pré-requisitos Estritos)
+  // ==========================================================================
+  function confirmStep1() {
     const mission = state.missions[state.index];
-    if (!mission || mission.type !== "convert" || state.solvedCurrent) return;
+    if (!mission || state.currentStep !== 1) return;
 
     const mInfo = getCurrentMantissaFromComma(mission, state.commaPos);
-    const mantissaOk = state.commaPos === mission.targetComma;
-    const expOk = state.userExp === mission.targetExp;
-
-    if (mantissaOk && expOk) {
-      el.btnConfirmConvert.disabled = true;
-      el.btnResetComma.disabled = true;
-      el.btnShiftLeft.disabled = true;
-      el.btnShiftRight.disabled = true;
-      const steps = Math.abs(mission.targetExp);
-      const dirText = mission.targetExp >= 0
-        ? `a vírgula andou <strong>${steps} ${steps === 1 ? "casa" : "casas"} para a esquerda</strong>, gerando expoente positivo <strong>+${steps}</strong>`
-        : `a vírgula andou <strong>${steps} ${steps === 1 ? "casa" : "casas"} para a direita</strong>, gerando expoente negativo <strong>−${steps}</strong>`;
-      awardSuccess(`<strong>${mission.displayOriginal} = ${formatSci(mission.targetMantissa, mission.targetExp)}</strong> — ${dirText}.`);
-      return;
-    }
-
-    if (!mantissaOk) {
+    if (state.commaPos === mission.targetComma) {
+      state.score += 30;
+      state.stepsDoneTotal += 1;
+      state.currentStep = 2;
+      AudioFX.stepOk();
+      setFeedback(`<strong>✓ Etapa 1 concluída! (+30 pts)</strong> Mantissa correta: <strong>a = ${mission.targetMantissaStr}</strong>. Agora avance na <strong>Etapa 2</strong> definindo o expoente <em>n</em>!`, "good");
+      syncStepUI();
+      el.stages[1].scrollIntoView({ behavior: "smooth", block: "nearest" });
+    } else {
+      AudioFX.bad();
       const dirHint = mInfo.numeric >= 10
         ? "mova a vírgula para a <strong>esquerda</strong> até restar apenas 1 algarismo não nulo antes dela"
         : "mova a vírgula para a <strong>direita</strong> até ultrapassar o primeiro algarismo diferente de zero";
-      handleMistake(`A mantissa <strong>${mInfo.formatted}</strong> ainda não cumpre <strong>1 ≤ a &lt; 10</strong>. Primeiro, ${dirHint}.`);
-    } else {
-      const steps = Math.abs(mission.targetExp);
-      const expectedSign = mission.targetExp >= 0 ? `positivo (+${steps})` : `negativo (−${steps})`;
-      const dirWord = mission.targetExp >= 0 ? "esquerda" : "direita";
-      handleMistake(`A mantissa <strong>${mInfo.formatted}</strong> está perfeita! Agora confira o expoente: a vírgula andou <strong>${steps} casas para a ${dirWord}</strong>, logo o expoente deve ser <strong>${expectedSign}</strong>.`);
+      setFeedback(`<strong>✗ Etapa 1 ainda incompleta:</strong> o valor <strong>${mInfo.formatted}</strong> não cumpre <strong>1 ≤ a &lt; 10</strong>. Primeiro, ${dirHint}.`, "bad");
     }
   }
 
-  // Validação do Modo Comparação
-  function verifyCompare(chosenRel, btnEl) {
+  function confirmStep2() {
     const mission = state.missions[state.index];
-    if (!mission || mission.type !== "compare" || state.solvedCurrent) return;
+    if (!mission || state.currentStep !== 2) return;
 
-    if (chosenRel === mission.answer) {
-      el.compareBtns.forEach(function (b) { b.disabled = true; });
+    if (state.userExp === mission.targetExp) {
+      state.score += 40;
+      state.stepsDoneTotal += 1;
+      state.currentStep = 3;
+      AudioFX.stepOk();
+      const steps = Math.abs(mission.targetExp);
+      const dir = mission.targetExp >= 0 ? `esquerda → +${steps}` : `direita → −${steps}`;
+      setFeedback(`<strong>✓ Etapa 2 concluída! (+40 pts)</strong> Notação confirmada: <strong>${formatSci(mission.targetMantissa, mission.targetExp)}</strong> (vírgula para a ${dir}). Etapa 3 desbloqueada: compare os valores A e B!`, "good");
+      syncStepUI();
+      el.stages[2].scrollIntoView({ behavior: "smooth", block: "nearest" });
+    } else {
+      AudioFX.bad();
+      const steps = Math.abs(mission.targetExp);
+      const dirWord = mission.targetExp >= 0 ? "esquerda" : "direita";
+      const signWord = mission.targetExp >= 0 ? `positivo (+${steps})` : `negativo (−${steps})`;
+      setFeedback(`<strong>✗ Revise o expoente:</strong> a vírgula deslocou <strong>${steps} ${steps === 1 ? "casa" : "casas"} para a ${dirWord}</strong>, portanto o expoente deve ser <strong>${signWord}</strong>.`, "bad");
+    }
+  }
+
+  function confirmStep3(chosenRel, btnEl) {
+    const mission = state.missions[state.index];
+    if (!mission || state.currentStep !== 3) return;
+
+    const cmp = mission.compare;
+    if (chosenRel === cmp.answer) {
+      state.score += 40;
+      state.stepsDoneTotal += 1;
+      state.currentStep = 4;
       btnEl.classList.add("selected-good");
-      if (mission.answer === ">") el.compareCardA.classList.add("winner");
-      if (mission.answer === "<") el.compareCardB.classList.add("winner");
+      if (cmp.answer === ">") el.compareCardA.classList.add("winner");
+      if (cmp.answer === "<") el.compareCardB.classList.add("winner");
+      AudioFX.stepOk();
 
-      let reason = "";
-      if (mission.answer === "=") {
-        reason = `Os dois valores representam exatamente <strong>${formatSci(mission.aVal, mission.aExp)}</strong>.`;
-      } else if (mission.aExp !== mission.bExp) {
-        const bigExp = Math.max(mission.aExp, mission.bExp);
-        const smallExp = Math.min(mission.aExp, mission.bExp);
-        reason = `Como <strong>10${toSuperscript(bigExp)} &gt; 10${toSuperscript(smallExp)}</strong>, a maior ordem de grandeza vence imediatamente.`;
-      } else {
-        reason = `Os expoentes são iguais (<strong>10${toSuperscript(mission.aExp)}</strong>), então comparamos as mantissas: <strong>${formatBR(mission.aVal)}</strong> vs <strong>${formatBR(mission.bVal)}</strong>.`;
-      }
-      awardSuccess(reason);
+      const reason = cmp.aExp !== cmp.bExp
+        ? `pois <strong>10${toSuperscript(Math.max(cmp.aExp, cmp.bExp))} &gt; 10${toSuperscript(Math.min(cmp.aExp, cmp.bExp))}</strong>`
+        : `com expoentes iguais (10${toSuperscript(cmp.aExp)}), comparamos as mantissas`;
+      setFeedback(`<strong>✓ Etapa 3 concluída! (+40 pts)</strong> Correto: <strong>${cmp.aDisplay} ${cmp.answer} ${cmp.bDisplay}</strong> (${reason}). Última etapa desbloqueada: resolva a <strong>Etapa 4</strong>!`, "good");
+      syncStepUI();
+      el.stages[3].scrollIntoView({ behavior: "smooth", block: "nearest" });
     } else {
       btnEl.classList.add("selected-bad");
-      const tip = mission.aExp !== mission.bExp
-        ? "Compare primeiro os expoentes de base 10: lembre que nos números negativos, quanto mais próximo de zero o expoente, maior o número (ex.: 10⁻⁵ &gt; 10⁻⁶)."
-        : "Os dois números têm a mesma potência de 10 (ou são equivalentes). Compare as mantissas com atenção!";
-      handleMistake(tip);
+      AudioFX.bad();
+      const tip = cmp.aExp !== cmp.bExp
+        ? "Compare primeiro os expoentes de base 10 (lembre que nos negativos, −5 é maior que −6!)."
+        : "Os dois valores têm a mesma potência de 10; compare as mantissas!";
+      setFeedback(`<strong>✗ Comparação incorreta!</strong> ${tip}`, "bad");
     }
   }
 
-  // Validação do Modo Operação
-  function verifyOperate() {
+  function confirmStep4() {
     const mission = state.missions[state.index];
-    if (!mission || mission.type !== "operate" || state.solvedCurrent) return;
+    if (!mission || state.currentStep !== 4) return;
 
+    const op = mission.operate;
     const rawText = el.opMantissaInput.value.trim().replace(",", ".");
     const parsedMant = Number(rawText);
+
     if (!rawText || !Number.isFinite(parsedMant) || parsedMant <= 0) {
-      handleMistake("Digite um número válido para a mantissa <em>a</em> (ex.: 6 ou 1,2).");
+      AudioFX.bad();
+      setFeedback("<strong>✗ Digite um valor numérico válido</strong> para a mantissa <em>a</em> (ex.: 6 ou 1,2).", "bad");
       return;
     }
 
-    const mantClose = Math.abs(parsedMant - mission.targetMantissa) < 0.001;
-    const expOk = state.opExp === mission.targetExp;
+    const mantOk = Math.abs(parsedMant - op.targetMantissa) < 0.001;
+    const expOk = state.opExp === op.targetExp;
 
-    if (mantClose && expOk) {
-      el.btnConfirmOperate.disabled = true;
+    if (mantOk && expOk) {
+      state.score += 60;
+      state.stepsDoneTotal += 1;
+      state.missionsDone += 1;
+      state.currentStep = 5;
       el.opMantissaInput.disabled = true;
-      const opWord = mission.op === "mul" ? "multiplicamos as mantissas e somamos os expoentes" : "dividimos as mantissas e subtraímos os expoentes";
-      const normNote = mission.rawMant !== mission.targetMantissa
-        ? ` Como <strong>${formatBR(mission.rawMant)} × 10${toSuperscript(mission.rawExp)}</strong> não está entre 1 e 10, normalizamos para <strong>${formatSci(mission.targetMantissa, mission.targetExp)}</strong>.`
+      el.btnConfirmStep4.disabled = true;
+      AudioFX.good();
+
+      const normNote = op.rawMant !== op.targetMantissa
+        ? ` (normalizado de ${formatBR(op.rawMant)} × 10${toSuperscript(op.rawExp)})`
         : "";
-      awardSuccess(`Resultado: <strong>${formatSci(mission.targetMantissa, mission.targetExp)}</strong> (${opWord}).${normNote}`);
+      setFeedback(`<strong>🏆 Missão ${state.index + 1} Completa! (+60 pts)</strong> Resultado final: <strong>${formatSci(op.targetMantissa, op.targetExp)}</strong>${normNote}.`, "good");
+      el.btnNext.textContent = state.index + 1 >= TOTAL_MISSIONS ? "Ver Resumo da Série →" : "Próxima Missão →";
+      el.btnNext.hidden = false;
+
+      if (window.HubBridge) {
+        window.HubBridge.registrarProgresso(GAME_SLUG, { pontuacao: state.score, acertos: 1 });
+        loadBestScore();
+      }
+      syncStepUI();
       return;
     }
 
+    AudioFX.bad();
     if (parsedMant >= 10 || parsedMant < 1) {
-      handleMistake(`Atenção: <strong>${formatBR(parsedMant)}</strong> não está normalizado (precisa ser <strong>1 ≤ a &lt; 10</strong>). Ajuste a vírgula e compense no expoente!`);
-    } else if (!mantClose) {
-      const opSym = mission.op === "mul" ? "×" : "÷";
-      handleMistake(`Revise a operação das mantissas: <strong>${formatBR(mission.a)} ${opSym} ${formatBR(mission.b)} = ${formatBR(mission.rawMant)}</strong>${mission.rawMant !== mission.targetMantissa ? " (depois normalize para 1 ≤ a < 10)" : ""}.`);
+      setFeedback(`<strong>✗ Falta normalizar!</strong> A mantissa <strong>${formatBR(parsedMant)}</strong> precisa estar em <strong>1 ≤ a &lt; 10</strong>. Ajuste a vírgula e compense no expoente!`, "bad");
+    } else if (!mantOk) {
+      const sym = op.op === "mul" ? "×" : "÷";
+      setFeedback(`<strong>✗ Revise a mantissa:</strong> calcule <strong>${formatBR(op.a)} ${sym} ${formatBR(op.b)} = ${formatBR(op.rawMant)}</strong>${op.rawMant !== op.targetMantissa ? " e normalize para 1 ≤ a < 10" : ""}.`, "bad");
     } else {
-      const expRule = mission.op === "mul"
-        ? `na multiplicação, somamos os expoentes (${mission.e1} + (${mission.e2}) = ${mission.rawExp})`
-        : `na divisão, subtraímos os expoentes (${mission.e1} − (${mission.e2}) = ${mission.rawExp})`;
-      handleMistake(`A mantissa está certa! Revise o expoente: ${expRule}${mission.rawExp !== mission.targetExp ? " e lembre do ajuste da normalização" : ""}.`);
+      const rule = op.op === "mul"
+        ? `na multiplicação somamos os expoentes (${op.e1} + (${op.e2}) = ${op.rawExp})`
+        : `na divisão subtraímos os expoentes (${op.e1} − (${op.e2}) = ${op.rawExp})`;
+      setFeedback(`<strong>✗ A mantissa está certa, revise o expoente!</strong> Dica: ${rule}${op.rawExp !== op.targetExp ? " e lembre do ajuste da normalização" : ""}.`, "bad");
     }
   }
 
   function showHint() {
     const mission = state.missions[state.index];
-    if (!mission || state.solvedCurrent) return;
-    state.usedHint = true;
+    if (!mission || state.currentStep > 4) return;
 
-    if (mission.type === "convert") {
+    if (state.currentStep === 1) {
+      setFeedback("💡 <strong>Dica (Etapa 1):</strong> Deixe apenas <strong>um algarismo diferente de zero</strong> à esquerda da vírgula (ex.: 3,84 ou 2,5).", "hint");
+    } else if (state.currentStep === 2) {
       const steps = Math.abs(mission.targetExp);
-      const dir = mission.targetExp >= 0 ? "ESQUERDA" : "DIREITA";
-      const sign = mission.targetExp >= 0 ? `positivo (+${steps})` : `negativo (−${steps})`;
-      setFeedback(`💡 <strong>Dica:</strong> Posicione a vírgula logo após o primeiro algarismo diferente de zero. Ela precisará andar <strong>${steps} ${steps === 1 ? "casa" : "casas"} para a ${dir}</strong>, então o expoente será <strong>${sign}</strong>.`, "hint");
-    } else if (mission.type === "compare") {
-      setFeedback("💡 <strong>Dica:</strong> Na notação científica normalizada, o maior expoente sempre indica o maior número. Se os expoentes forem iguais, vence a maior mantissa.", "hint");
+      const dir = mission.targetExp >= 0 ? "ESQUERDA → expoente positivo" : "DIREITA → expoente negativo";
+      setFeedback(`💡 <strong>Dica (Etapa 2):</strong> A vírgula andou <strong>${steps} casas para a ${dir}</strong>.`, "hint");
+    } else if (state.currentStep === 3) {
+      setFeedback("💡 <strong>Dica (Etapa 3):</strong> Em notação científica normalizada, compare primeiro os expoentes de base 10. Se empatarem, vence a maior mantissa.", "hint");
     } else {
-      const rule = mission.op === "mul"
-        ? `Multiplique ${formatBR(mission.a)} × ${formatBR(mission.b)} = <strong>${formatBR(mission.rawMant)}</strong> e some os expoentes: ${mission.e1} + (${mission.e2}) = <strong>${mission.rawExp}</strong>. Se a ≥ 10, divida a por 10 e some +1 ao expoente.`
-        : `Divida ${formatBR(mission.a)} ÷ ${formatBR(mission.b)} = <strong>${formatBR(mission.rawMant)}</strong> e subtraia os expoentes: ${mission.e1} − (${mission.e2}) = <strong>${mission.rawExp}</strong>. Se a < 1, multiplique a por 10 e subtraia 1 do expoente.`;
-      setFeedback(`💡 <strong>Dica:</strong> ${rule}`, "hint");
+      const op = mission.operate;
+      const txt = op.op === "mul"
+        ? `Multiplique ${formatBR(op.a)} × ${formatBR(op.b)} = <strong>${formatBR(op.rawMant)}</strong> e some os expoentes (${op.e1} + (${op.e2}) = <strong>${op.rawExp}</strong>).`
+        : `Divida ${formatBR(op.a)} ÷ ${formatBR(op.b)} = <strong>${formatBR(op.rawMant)}</strong> e subtraia os expoentes (${op.e1} − (${op.e2}) = <strong>${op.rawExp}</strong>).`;
+      setFeedback(`💡 <strong>Dica (Etapa 4):</strong> ${txt}`, "hint");
     }
-  }
-
-  function showSummary() {
-    AudioFX.fanfare();
-    el.sumScore.textContent = String(state.score);
-    el.sumHits.textContent = `${state.hits} / ${TOTAL_ROUNDS}`;
-    el.sumStreak.textContent = String(state.bestStreak);
-
-    if (state.hits === TOTAL_ROUNDS) {
-      el.summaryIcon.textContent = "🏆";
-      el.summaryTitle.textContent = "Missão Cumprida com Perfeição!";
-      el.summarySubtitle.textContent = "Você dominou todas as escalas e potências de 10 desta série.";
-    } else if (state.hits >= 6) {
-      el.summaryIcon.textContent = "🚀";
-      el.summaryTitle.textContent = "Ótimo Desempenho!";
-      el.summarySubtitle.textContent = "Você já domina bem o deslocamento da vírgula e os expoentes.";
-    } else {
-      el.summaryIcon.textContent = "🔭";
-      el.summaryTitle.textContent = "Série Finalizada!";
-      el.summarySubtitle.textContent = "Continue praticando para ganhar agilidade com ordens de grandeza.";
-    }
-
-    el.btnNextLevel.hidden = state.level === "dificil";
-    el.summaryModal.hidden = false;
   }
 
   function startSeries(level) {
@@ -1176,15 +1047,14 @@
     state.missions = generateSeries(level);
     state.index = 0;
     state.score = 0;
-    state.hits = 0;
-    state.streak = 0;
-    state.bestStreak = 0;
+    state.missionsDone = 0;
+    state.stepsDoneTotal = 0;
     el.summaryModal.hidden = true;
 
-    el.levelBtns.forEach(function (btn) {
-      const isActive = btn.dataset.level === level;
-      btn.classList.toggle("active", isActive);
-      btn.setAttribute("aria-pressed", String(isActive));
+    el.levelBtns.forEach(function (b) {
+      const act = b.dataset.level === level;
+      b.classList.toggle("active", act);
+      b.setAttribute("aria-pressed", String(act));
     });
 
     loadMission();
@@ -1203,134 +1073,116 @@
   el.btnHint.addEventListener("click", showHint);
   el.btnRestart.addEventListener("click", function () { startSeries(state.level); });
 
-  el.levelBtns.forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      startSeries(btn.dataset.level);
-    });
+  el.levelBtns.forEach(function (b) {
+    b.addEventListener("click", function () { startSeries(b.dataset.level); });
   });
 
-  el.btnShiftLeft.addEventListener("click", function () {
-    setCommaPosition(state.commaPos - 1);
-  });
-
-  el.btnShiftRight.addEventListener("click", function () {
-    setCommaPosition(state.commaPos + 1);
-  });
-
+  el.btnShiftLeft.addEventListener("click", function () { setCommaPosition(state.commaPos - 1); });
+  el.btnShiftRight.addEventListener("click", function () { setCommaPosition(state.commaPos + 1); });
   el.btnResetComma.addEventListener("click", function () {
-    const mission = state.missions[state.index];
-    if (!mission || mission.type !== "convert" || state.solvedCurrent) return;
-    state.commaPos = mission.originComma;
-    state.userExp = 0;
-    renderCommaStrip(mission);
+    const m = state.missions[state.index];
+    if (!m || state.currentStep !== 1) return;
+    state.commaPos = m.originComma;
+    renderStep1(m);
   });
+
+  el.btnConfirmStep1.addEventListener("click", confirmStep1);
+  el.btnConfirmStep2.addEventListener("click", confirmStep2);
+  el.btnConfirmStep4.addEventListener("click", confirmStep4);
 
   el.expBtns.forEach(function (btn) {
     btn.addEventListener("click", function () {
-      if (state.solvedCurrent) return;
+      const target = btn.dataset.target;
       const delta = Number(btn.dataset.delta);
-      state.userExp = Math.max(-15, Math.min(15, state.userExp + delta));
-      AudioFX.tick(500 + state.userExp * 12);
-      const mission = state.missions[state.index];
-      if (mission && mission.type === "convert") renderCommaStrip(mission);
+      if (target === "step2" && state.currentStep === 2) {
+        state.userExp = Math.max(-15, Math.min(15, state.userExp + delta));
+        const txt = fmtSignedExp(state.userExp);
+        el.expDisplay.textContent = txt;
+        el.previewExp.textContent = txt;
+        AudioFX.tick(500 + state.userExp * 12);
+      } else if (target === "step4" && state.currentStep === 4) {
+        state.opExp = Math.max(-15, Math.min(15, state.opExp + delta));
+        el.opExpDisplay.textContent = fmtSignedExp(state.opExp);
+        AudioFX.tick(500 + state.opExp * 12);
+      }
     });
   });
-
-  el.btnConfirmConvert.addEventListener("click", verifyConvert);
 
   el.compareBtns.forEach(function (btn) {
     btn.addEventListener("click", function () {
-      verifyCompare(btn.dataset.rel, btn);
+      confirmStep3(btn.dataset.rel, btn);
     });
   });
-
-  el.btnOpExpDec.addEventListener("click", function () {
-    if (state.solvedCurrent) return;
-    state.opExp = Math.max(-15, state.opExp - 1);
-    el.opExpDisplay.textContent = state.opExp < 0 ? `−${Math.abs(state.opExp)}` : String(state.opExp);
-    AudioFX.tick(460);
-  });
-
-  el.btnOpExpInc.addEventListener("click", function () {
-    if (state.solvedCurrent) return;
-    state.opExp = Math.min(15, state.opExp + 1);
-    el.opExpDisplay.textContent = state.opExp < 0 ? `−${Math.abs(state.opExp)}` : String(state.opExp);
-    AudioFX.tick(580);
-  });
-
-  el.btnConfirmOperate.addEventListener("click", verifyOperate);
 
   el.opMantissaInput.addEventListener("keydown", function (evt) {
     if (evt.key === "Enter") {
       evt.preventDefault();
-      verifyOperate();
+      confirmStep4();
     }
   });
 
   el.btnNext.addEventListener("click", function () {
-    if (state.index + 1 >= TOTAL_ROUNDS) {
-      showSummary();
+    if (state.index + 1 >= TOTAL_MISSIONS) {
+      AudioFX.fanfare();
+      el.sumScore.textContent = String(state.score);
+      el.sumHits.textContent = `${state.missionsDone} / ${TOTAL_MISSIONS}`;
+      el.sumSteps.textContent = `${state.stepsDoneTotal} / ${TOTAL_MISSIONS * 4}`;
+      el.summaryIcon.textContent = "🏆";
+      el.summaryTitle.textContent = "Série Concluída!";
+      el.summarySubtitle.textContent = "Você completou todas as 4 etapas (vírgula, expoente, comparação e operação) em cada missão.";
+      el.btnNextLevel.hidden = state.level === "dificil";
+      el.summaryModal.hidden = false;
     } else {
       state.index += 1;
       loadMission();
     }
   });
 
-  el.btnPlayAgain.addEventListener("click", function () {
-    startSeries(state.level);
-  });
-
+  el.btnPlayAgain.addEventListener("click", function () { startSeries(state.level); });
   el.btnNextLevel.addEventListener("click", function () {
-    const next = state.level === "facil" ? "medio" : "dificil";
-    startSeries(next);
+    startSeries(state.level === "facil" ? "medio" : "dificil");
   });
 
-  // Atalhos de teclado acessíveis no modo conversão
+  // Atalhos de teclado na etapa ativa
   document.addEventListener("keydown", function (evt) {
     if (!el.summaryModal.hidden) return;
-    const activeTag = document.activeElement ? document.activeElement.tagName : "";
-    if (activeTag === "INPUT") return;
+    if (document.activeElement && document.activeElement.tagName === "INPUT") return;
 
-    const mission = state.missions[state.index];
-    if (!mission) return;
-
-    if (evt.key === "Enter" && state.solvedCurrent && !el.btnNext.hidden) {
+    if (evt.key === "Enter" && state.currentStep === 5 && !el.btnNext.hidden) {
       evt.preventDefault();
       el.btnNext.click();
       return;
     }
-
-    if (mission.type === "convert" && !state.solvedCurrent) {
-      if (evt.key === "ArrowLeft") {
-        evt.preventDefault();
-        setCommaPosition(state.commaPos - 1);
-      } else if (evt.key === "ArrowRight") {
-        evt.preventDefault();
-        setCommaPosition(state.commaPos + 1);
-      } else if (evt.key === "ArrowUp") {
+    if (state.currentStep === 1) {
+      if (evt.key === "ArrowLeft") { evt.preventDefault(); setCommaPosition(state.commaPos - 1); }
+      else if (evt.key === "ArrowRight") { evt.preventDefault(); setCommaPosition(state.commaPos + 1); }
+      else if (evt.key === "Enter") { evt.preventDefault(); confirmStep1(); }
+    } else if (state.currentStep === 2) {
+      if (evt.key === "ArrowUp") {
         evt.preventDefault();
         state.userExp = Math.min(15, state.userExp + 1);
-        renderCommaStrip(mission);
+        el.expDisplay.textContent = fmtSignedExp(state.userExp);
+        el.previewExp.textContent = fmtSignedExp(state.userExp);
       } else if (evt.key === "ArrowDown") {
         evt.preventDefault();
         state.userExp = Math.max(-15, state.userExp - 1);
-        renderCommaStrip(mission);
+        el.expDisplay.textContent = fmtSignedExp(state.userExp);
+        el.previewExp.textContent = fmtSignedExp(state.userExp);
       } else if (evt.key === "Enter") {
         evt.preventDefault();
-        verifyConvert();
+        confirmStep2();
       }
     }
   });
 
   window.addEventListener("resize", function () {
     setupCanvasHiDPI();
-    const mission = state.missions[state.index];
-    if (mission && mission.type === "convert") {
-      renderJumpArcs(mission.originComma, state.commaPos, mission.originComma - state.commaPos);
+    const m = state.missions[state.index];
+    if (m && state.currentStep === 1) {
+      renderJumpArcs(m.originComma, state.commaPos, m.originComma - state.commaPos);
     }
   });
 
-  // Inicialização
   setupCanvasHiDPI();
   loadBestScore();
   startSeries("facil");

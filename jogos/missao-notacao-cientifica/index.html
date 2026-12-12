@@ -16,7 +16,7 @@
           🔊 Som: Ligado
         </button>
         <button type="button" id="btn-hint" class="btn-pill btn-hint">
-          💡 Dica (Regra da Vírgula)
+          💡 Dica da Etapa Atual
         </button>
         <button type="button" id="btn-restart" class="btn-pill btn-restart">
           ↻ Nova Série
@@ -32,7 +32,7 @@
       </div>
       <h1>Missão Notação Científica</h1>
       <p class="subtitle">
-        Explore do tamanho de átomos às distâncias astronômicas: mova a vírgula para obter <strong>1 ≤ a &lt; 10</strong>, ajuste o expoente em <strong>a × 10ⁿ</strong> e compare ordens de grandeza.
+        Complete as <strong>4 etapas em sequência</strong> de cada missão: posicione a vírgula (<strong>1 ≤ a &lt; 10</strong>), defina o expoente <strong>n</strong>, compare ordens de grandeza e resolva a operação científica.
       </p>
 
       <div class="level-selector" role="group" aria-label="Selecionar nível de dificuldade">
@@ -46,7 +46,7 @@
         </button>
         <button type="button" class="level-btn" data-level="dificil" aria-pressed="false">
           <span class="lvl-title">Difícil</span>
-          <span class="lvl-desc">Misto, comparação (&gt; / &lt;) e operações (× e ÷)</span>
+          <span class="lvl-desc">Misto, comparações desafiadoras e normalização</span>
         </button>
       </div>
     </header>
@@ -54,18 +54,18 @@
     <section class="hud" aria-label="Placar e status da partida">
       <div class="hud-card">
         <span class="hud-label">Missão</span>
-        <span class="hud-value" id="hud-round">1 / 8</span>
+        <span class="hud-value" id="hud-round">1 / 6</span>
       </div>
       <div class="hud-card">
-        <span class="hud-label">Sequência</span>
-        <span class="hud-value streak" id="hud-streak">0 🔥</span>
+        <span class="hud-label">Etapa Atual</span>
+        <span class="hud-value step-hud" id="hud-step">1 / 4</span>
       </div>
       <div class="hud-card">
         <span class="hud-label">Pontuação</span>
         <span class="hud-value score" id="hud-score">0</span>
       </div>
       <div class="hud-card">
-        <span class="hud-label">Acertos</span>
+        <span class="hud-label">Missões Completas</span>
         <span class="hud-value good" id="hud-hits">0</span>
       </div>
     </section>
@@ -74,12 +74,32 @@
       <!-- Banner da Missão Atual -->
       <div class="mission-banner">
         <div class="mission-meta">
-          <span class="mission-tag" id="mission-tag">MISSÃO 1 • FÁCIL • CONVERSÃO</span>
+          <span class="mission-tag" id="mission-tag">MISSÃO 1 • FÁCIL</span>
           <span class="scale-badge" id="scale-badge">🔭 Escala Astronômica</span>
         </div>
         <h2 class="mission-prompt" id="mission-prompt">Carregando missão...</h2>
         <p class="mission-context" id="mission-context"></p>
       </div>
+
+      <!-- Barra de Progresso das 4 Etapas (Pré-requisitos em cadeia) -->
+      <ol class="pipeline-bar" aria-label="Progresso das 4 etapas obrigatórias da missão">
+        <li class="pipe-step active" id="pipe-1">
+          <span class="pipe-num">1</span>
+          <span class="pipe-name">Vírgula</span>
+        </li>
+        <li class="pipe-step locked" id="pipe-2">
+          <span class="pipe-num">2</span>
+          <span class="pipe-name">Expoente</span>
+        </li>
+        <li class="pipe-step locked" id="pipe-3">
+          <span class="pipe-num">3</span>
+          <span class="pipe-name">Comparação</span>
+        </li>
+        <li class="pipe-step locked" id="pipe-4">
+          <span class="pipe-num">4</span>
+          <span class="pipe-name">Operação</span>
+        </li>
+      </ol>
 
       <!-- Painel Interativo de Escalas (Canvas HiDPI) -->
       <section class="scale-panel" aria-label="Painel visual de escalas e ordens de grandeza">
@@ -93,19 +113,20 @@
             width="960"
             height="210"
             role="application"
-            aria-label="Régua logarítmica interativa de escalas de 10 elevado a menos 12 até 10 elevado a 12 metros, do tamanho de átomos até distâncias astronômicas."
+            aria-label="Régua logarítmica interativa de escalas de 10 elevado a menos 12 até 10 elevado a 12 metros."
           ></canvas>
         </div>
       </section>
 
-      <!-- MODO 1: Conversão com Animação Visual da Vírgula -->
-      <section id="workspace-convert" class="workspace-card" aria-label="Conversor interativo com deslocamento da vírgula">
-        <div class="workspace-step">
-          <div class="step-header">
-            <span class="step-pill">Passo 1</span>
-            <h3>Mova a vírgula até deixar o número entre 1 e 10 (1 ≤ a &lt; 10)</h3>
-          </div>
+      <!-- ETAPA 1: Posicionar a Vírgula (Pré-requisito para Etapa 2) -->
+      <section id="stage-1" class="stage-card is-active" aria-label="Etapa 1: posicionar a vírgula">
+        <div class="step-header">
+          <span class="step-pill">Etapa 1</span>
+          <h3>Mova a vírgula até obter <strong>1 ≤ a &lt; 10</strong></h3>
+          <span class="step-state-badge" id="badge-step-1">Em andamento</span>
+        </div>
 
+        <div class="stage-body" id="body-step-1">
           <div class="comma-stage" id="comma-stage">
             <div class="arcs-layer" id="arcs-layer" aria-hidden="true"></div>
             <div class="digits-strip" id="digits-strip" role="group" aria-label="Algarismos do número e posição da vírgula"></div>
@@ -113,22 +134,36 @@
 
           <div class="shift-controls">
             <button type="button" id="btn-shift-left" class="btn-shift btn-left" aria-label="Mover vírgula uma casa para a esquerda">
-              ◀ Vírgula para Esquerda (+1)
+              ◀ Esquerda (+1)
             </button>
             <div class="shift-indicator" id="shift-indicator" aria-live="polite">
               Vírgula parada (0 casas)
             </div>
             <button type="button" id="btn-shift-right" class="btn-shift btn-right" aria-label="Mover vírgula uma casa para a direita">
-              Vírgula para Direita (−1) ▶
+              Direita (−1) ▶
             </button>
           </div>
+
+          <div class="mantissa-row">
+            <div class="mantissa-status" id="mantissa-status" aria-live="polite"></div>
+            <div class="action-bar">
+              <button type="button" id="btn-reset-comma" class="btn-secondary">↺ Voltar Vírgula</button>
+              <button type="button" id="btn-confirm-step1" class="btn-confirm">✓ Confirmar Vírgula</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ETAPA 2: Definir o Expoente (Desbloqueia após Etapa 1) -->
+      <section id="stage-2" class="stage-card is-locked" aria-label="Etapa 2: definir o expoente">
+        <div class="step-header">
+          <span class="step-pill">Etapa 2</span>
+          <h3>Defina o expoente <em>n</em> para completar <strong>a × 10ⁿ</strong></h3>
+          <span class="step-state-badge" id="badge-step-2">🔒 Conclua a Etapa 1</span>
         </div>
 
-        <div class="workspace-step step-exponent">
-          <div class="step-header">
-            <span class="step-pill">Passo 2</span>
-            <h3>Defina o expoente <em>n</em> e confirme a notação científica</h3>
-          </div>
+        <div class="stage-body" id="body-step-2">
+          <p class="stage-tip" id="step2-tip"></p>
 
           <div class="notation-builder">
             <div class="notation-preview" aria-live="polite">
@@ -139,99 +174,100 @@
             </div>
 
             <div class="exp-controls" role="group" aria-label="Ajustar expoente de base 10">
-              <button type="button" class="btn-exp" data-delta="-5" aria-label="Diminuir expoente em 5">−5</button>
-              <button type="button" class="btn-exp btn-exp-main" data-delta="-1" aria-label="Diminuir expoente em 1">−1</button>
+              <button type="button" class="btn-exp" data-target="step2" data-delta="-5" aria-label="Diminuir expoente em 5">−5</button>
+              <button type="button" class="btn-exp btn-exp-main" data-target="step2" data-delta="-1" aria-label="Diminuir expoente em 1">−1</button>
               <div class="exp-value-box">
                 <span class="exp-label">Expoente n</span>
                 <strong id="exp-display">0</strong>
               </div>
-              <button type="button" class="btn-exp btn-exp-main" data-delta="1" aria-label="Aumentar expoente em 1">+1</button>
-              <button type="button" class="btn-exp" data-delta="5" aria-label="Aumentar expoente em 5">+5</button>
+              <button type="button" class="btn-exp btn-exp-main" data-target="step2" data-delta="1" aria-label="Aumentar expoente em 1">+1</button>
+              <button type="button" class="btn-exp" data-target="step2" data-delta="5" aria-label="Aumentar expoente em 5">+5</button>
             </div>
 
-            <div class="mantissa-status" id="mantissa-status" aria-live="polite"></div>
-
-            <div class="action-bar">
-              <button type="button" id="btn-reset-comma" class="btn-secondary">↺ Voltar Vírgula</button>
-              <button type="button" id="btn-confirm-convert" class="btn-confirm">✓ Confirmar Notação</button>
-            </div>
+            <button type="button" id="btn-confirm-step2" class="btn-confirm">✓ Confirmar Notação Científica</button>
           </div>
         </div>
       </section>
 
-      <!-- MODO 2: Comparação de Ordens de Grandeza (Nível Difícil) -->
-      <section id="workspace-compare" class="workspace-card" hidden aria-label="Comparação de ordens de grandeza">
+      <!-- ETAPA 3: Comparação de Ordens de Grandeza (Desbloqueia após Etapa 2) -->
+      <section id="stage-3" class="stage-card is-locked" aria-label="Etapa 3: comparação de ordens de grandeza">
         <div class="step-header">
-          <span class="step-pill">Comparação</span>
-          <h3>Compare os dois valores observando primeiro o expoente (ordem de grandeza) e depois a mantissa</h3>
+          <span class="step-pill">Etapa 3</span>
+          <h3>Compare a grandeza obtida (Valor A) com o Valor B</h3>
+          <span class="step-state-badge" id="badge-step-3">🔒 Conclua a Etapa 2</span>
         </div>
 
-        <div class="compare-grid">
-          <div class="compare-card" id="compare-card-a">
-            <span class="compare-label">Valor A</span>
-            <div class="compare-value" id="compare-val-a">3,5 × 10⁶</div>
-            <div class="compare-sub" id="compare-sub-a"></div>
-          </div>
+        <div class="stage-body" id="body-step-3">
+          <div class="compare-grid">
+            <div class="compare-card" id="compare-card-a">
+              <span class="compare-label">Valor A (sua notação)</span>
+              <div class="compare-value" id="compare-val-a">—</div>
+              <div class="compare-sub" id="compare-sub-a"></div>
+            </div>
 
-          <div class="compare-buttons" role="group" aria-label="Escolher relação de comparação entre A e B">
-            <button type="button" class="btn-compare" data-rel=">" aria-label="A é maior que B">
-              <span class="cmp-sym">&gt;</span>
-              <span class="cmp-txt">A é maior</span>
-            </button>
-            <button type="button" class="btn-compare" data-rel="=" aria-label="A é igual a B">
-              <span class="cmp-sym">=</span>
-              <span class="cmp-txt">Iguais</span>
-            </button>
-            <button type="button" class="btn-compare" data-rel="<" aria-label="A é menor que B">
-              <span class="cmp-sym">&lt;</span>
-              <span class="cmp-txt">B é maior</span>
-            </button>
-          </div>
+            <div class="compare-buttons" role="group" aria-label="Escolher relação entre A e B">
+              <button type="button" class="btn-compare" data-rel=">" aria-label="A é maior que B">
+                <span class="cmp-sym">&gt;</span>
+                <span class="cmp-txt">A é maior</span>
+              </button>
+              <button type="button" class="btn-compare" data-rel="=" aria-label="A é igual a B">
+                <span class="cmp-sym">=</span>
+                <span class="cmp-txt">Iguais</span>
+              </button>
+              <button type="button" class="btn-compare" data-rel="<" aria-label="B é maior que A">
+                <span class="cmp-sym">&lt;</span>
+                <span class="cmp-txt">B é maior</span>
+              </button>
+            </div>
 
-          <div class="compare-card" id="compare-card-b">
-            <span class="compare-label">Valor B</span>
-            <div class="compare-value" id="compare-val-b">8,2 × 10⁵</div>
-            <div class="compare-sub" id="compare-sub-b"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- MODO 3: Operações Simples em Notação Científica (Nível Difícil) -->
-      <section id="workspace-operate" class="workspace-card" hidden aria-label="Operação com notação científica">
-        <div class="step-header">
-          <span class="step-pill">Operação (× / ÷)</span>
-          <h3>Calcule o resultado e escreva na forma normalizada <strong>a × 10ⁿ</strong> (com 1 ≤ a &lt; 10)</h3>
-        </div>
-
-        <div class="op-expression-box" id="op-expression-box">
-          (2 × 10⁵) × (3 × 10⁴) = ?
-        </div>
-
-        <div class="op-input-panel">
-          <div class="op-field">
-            <label for="op-mantissa-input">Mantissa <em>a</em> (use vírgula ou ponto, ex.: 1,2)</label>
-            <input type="text" id="op-mantissa-input" inputmode="decimal" autocomplete="off" placeholder="Ex.: 6 ou 1,2">
-          </div>
-
-          <span class="op-times-static" aria-hidden="true">× 10</span>
-
-          <div class="op-field op-field-exp">
-            <span class="op-field-label">Expoente <em>n</em></span>
-            <div class="op-exp-stepper">
-              <button type="button" class="btn-exp btn-exp-main" id="btn-op-exp-dec" aria-label="Diminuir expoente do resultado">−1</button>
-              <strong id="op-exp-display">0</strong>
-              <button type="button" class="btn-exp btn-exp-main" id="btn-op-exp-inc" aria-label="Aumentar expoente do resultado">+1</button>
+            <div class="compare-card" id="compare-card-b">
+              <span class="compare-label">Valor B (referência)</span>
+              <div class="compare-value" id="compare-val-b">—</div>
+              <div class="compare-sub" id="compare-sub-b"></div>
             </div>
           </div>
-
-          <button type="button" id="btn-confirm-operate" class="btn-confirm">✓ Verificar Cálculo</button>
         </div>
       </section>
 
-      <!-- Feedback e Botão Próxima -->
+      <!-- ETAPA 4: Operação em Notação Científica (Desbloqueia após Etapa 3) -->
+      <section id="stage-4" class="stage-card is-locked" aria-label="Etapa 4: operação em notação científica">
+        <div class="step-header">
+          <span class="step-pill">Etapa 4</span>
+          <h3>Calcule a operação e escreva o resultado normalizado (<strong>1 ≤ a &lt; 10</strong>)</h3>
+          <span class="step-state-badge" id="badge-step-4">🔒 Conclua a Etapa 3</span>
+        </div>
+
+        <div class="stage-body" id="body-step-4">
+          <div class="op-expression-box" id="op-expression-box">—</div>
+
+          <div class="op-input-panel">
+            <div class="op-field">
+              <label for="op-mantissa-input">Mantissa <em>a</em> (ex.: 6 ou 1,2)</label>
+              <input type="text" id="op-mantissa-input" inputmode="decimal" autocomplete="off" placeholder="Ex.: 6 ou 1,2">
+            </div>
+
+            <span class="op-times-static" aria-hidden="true">× 10</span>
+
+            <div class="op-field op-field-exp">
+              <span class="op-field-label">Expoente <em>n</em></span>
+              <div class="op-exp-stepper">
+                <button type="button" class="btn-exp" data-target="step4" data-delta="-5" aria-label="Diminuir expoente em 5">−5</button>
+                <button type="button" class="btn-exp btn-exp-main" data-target="step4" data-delta="-1" aria-label="Diminuir expoente em 1">−1</button>
+                <strong id="op-exp-display">0</strong>
+                <button type="button" class="btn-exp btn-exp-main" data-target="step4" data-delta="1" aria-label="Aumentar expoente em 1">+1</button>
+                <button type="button" class="btn-exp" data-target="step4" data-delta="5" aria-label="Aumentar expoente em 5">+5</button>
+              </div>
+            </div>
+
+            <button type="button" id="btn-confirm-step4" class="btn-confirm">✓ Concluir Operação</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Feedback e Botão Próxima Missão -->
       <div class="bottom-row">
         <div class="feedback-box" id="feedback-box" aria-live="polite">
-          Use os botões <strong>◀ Esquerda</strong> e <strong>Direita ▶</strong> (ou toque entre os algarismos) para posicionar a vírgula e observe o sinal do expoente!
+          Comece pela <strong>Etapa 1</strong>: mova a vírgula até deixar o número entre 1 e 10 para liberar a Etapa 2!
         </div>
         <button type="button" id="btn-next" class="btn-next" hidden>
           Próxima Missão →
@@ -257,12 +293,12 @@
             <strong id="sum-score">0</strong>
           </div>
           <div class="stat-box">
-            <span>Acertos</span>
-            <strong id="sum-hits">0 / 8</strong>
+            <span>Missões</span>
+            <strong id="sum-hits">0 / 6</strong>
           </div>
           <div class="stat-box">
-            <span>Melhor Sequência</span>
-            <strong id="sum-streak">0</strong>
+            <span>Etapas</span>
+            <strong id="sum-steps">24 / 24</strong>
           </div>
         </div>
 
