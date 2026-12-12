@@ -29,7 +29,11 @@
         "circuito-lanterna": 15,
         "mira-laser-angulos": 16,
         "resgate-reta-numerica": 17,
-        "densidade-e-misturas": 18
+        "densidade-e-misturas": 18,
+        "elevador-numeros-inteiros": 19,
+        "balanca-equacoes-1grau": 20,
+        "oficina-maquinas-simples": 21,
+        "casa-termica-calor": 22
     };
 
     function safeGet(key, fallback) {

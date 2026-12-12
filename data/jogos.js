@@ -402,5 +402,89 @@ const jogos = [
         tags: ["Densidade", "Misturas", "Separação de Misturas", "Simulador", "Laboratório"],
         link: "./jogos/densidade-e-misturas/index.html",
         imagem: "./assets/capa-densidade-e-misturas.svg"
+    },
+    {
+        id: 19,
+        slug: "elevador-numeros-inteiros",
+        titulo: "Elevador dos Números Inteiros",
+        area: "Matemática",
+        turmaPrincipal: "7º Ano EF",
+        turmasRevisao: ["8º Ano EF"],
+        bncc: "EF07MA03 / EF07MA04",
+        tempo: "8–12 min",
+        modo: "Prédio & Termômetro Interativos (3 Níveis)",
+        status: "disponivel",
+        descricao: "Resolva operações com números inteiros em um prédio interativo (−12 a +12) ou no modo Termômetro (°C), escolhendo o andar/temperatura de destino e observando o deslocamento positivo (subir) e negativo (descer) com explicação da regra de sinais.",
+        objetivos: [
+            "Associar números inteiros positivos, zero e negativos a andares de um prédio, variações de temperatura (°C) e saldos bancários (BNCC EF07MA03).",
+            "Resolver adições e subtrações com números inteiros, incluindo parênteses, sinais consecutivos e expressões de 3 termos (BNCC EF07MA04).",
+            "Compreender o sentido positivo (subir/aumentar) e negativo (descer/diminuir) por meio de deslocamentos animados e feedback imediato."
+        ],
+        tags: ["Números Inteiros", "Regra de Sinais", "Operações Fundamentais", "Termômetro", "Simulador"],
+        link: "./jogos/elevador-numeros-inteiros/index.html",
+        imagem: "./assets/capa-elevador-numeros-inteiros.svg"
+    },
+    {
+        id: 20,
+        slug: "balanca-equacoes-1grau",
+        titulo: "Balança das Equações do 1º Grau",
+        area: "Matemática",
+        turmaPrincipal: "7º Ano EF",
+        turmasRevisao: ["8º Ano EF", "9º Ano EF"],
+        bncc: "EF07MA18",
+        tempo: "10–15 min",
+        modo: "Balança Interativa (3 Níveis)",
+        status: "disponivel",
+        descricao: "Manipule uma balança de dois pratos em equilíbrio aplicando operações equivalentes em ambos os membros (somar/subtrair constantes, remover blocos x ou dividir os dois pratos) para isolar x e encontrar a raiz inteira exata.",
+        objetivos: [
+            "Compreender o princípio da equivalência em equações do 1º grau por meio da analogia visual da balança de dois pratos (BNCC EF07MA18).",
+            "Aplicar operações inversas nos dois membros para simplificar equações passo a passo, incluindo soluções inteiras negativas.",
+            "Resolver equações com incógnita nos dois pratos (ax + b = cx + d) acompanhando a escrita algébrica em tempo real."
+        ],
+        tags: ["Equações do 1º Grau", "Álgebra", "Operações Inversas", "Balança", "Simulador"],
+        link: "./jogos/balanca-equacoes-1grau/index.html",
+        imagem: "./assets/capa-balanca-equacoes-1grau.svg"
+    },
+    {
+        id: 21,
+        slug: "oficina-maquinas-simples",
+        titulo: "Oficina de Máquinas Simples",
+        area: "Física",
+        turmaPrincipal: "7º Ano EF",
+        turmasRevisao: ["8º Ano EF", "1º Ano EM"],
+        bncc: "EF07CI01",
+        tempo: "10–15 min",
+        modo: "Simulador Interativo (Alavancas & Roldanas)",
+        status: "disponivel",
+        descricao: "Simulador interativo com dois modos: equilibre alavancas (interfixa, inter-resistente e interpotente) movendo o fulcro ou ajustando a força potente (F_p · d_p = F_r · d_r) e combine roldanas fixas e móveis (F = P / 2ⁿ ou P / n) para erguer cargas pesadas observando vetores e vantagem mecânica.",
+        objetivos: [
+            "Identificar e diferenciar alavancas interfixas, inter-resistentes e interpotentes no cotidiano aplicando F_p · d_p = F_r · d_r (BNCC EF07CI01).",
+            "Combinar roldanas fixas e móveis em talhas exponenciais (F = P / 2ⁿ) e fatoriais (F = P / n) para reduzir o esforço necessário.",
+            "Interpretar vetores de força potente e resistente e calcular a vantagem mecânica (VM = F_r / F_p) em tempo real."
+        ],
+        tags: ["Máquinas Simples", "Alavancas", "Roldanas", "Vantagem Mecânica", "Simulador"],
+        link: "./jogos/oficina-maquinas-simples/index.html",
+        imagem: "./assets/capa-oficina-maquinas-simples.svg"
+    },
+    {
+        id: 22,
+        slug: "casa-termica-calor",
+        titulo: "Casa Térmica (Calor e Temperatura)",
+        area: "Física",
+        turmaPrincipal: "7º Ano EF",
+        turmasRevisao: ["8º Ano EF", "2º Ano EM"],
+        bncc: "EF07CI02 / EF07CI03",
+        tempo: "10–15 min",
+        modo: "Simulador Visual (2 Modos)",
+        status: "disponivel",
+        descricao: "Explore cenas cotidianas animadas de condução, convecção e irradiação térmica (panela, ar-condicionado, aquecedor, Sol no telhado e garrafa térmica), escolha isolantes/condutores, preveja o fluxo de calor no equilíbrio térmico e converta escalas °C ↔ °F.",
+        objetivos: [
+            "Diferenciar temperatura, calor e equilíbrio térmico prevendo o sentido espontâneo do fluxo de calor entre corpos (BNCC EF07CI02).",
+            "Identificar condução, convecção e irradiação em situações cotidianas e selecionar materiais isolantes ou condutores adequados (BNCC EF07CI03).",
+            "Converter valores limpos entre as escalas Celsius (°C) e Fahrenheit (°F) utilizando o termômetro duplo interativo."
+        ],
+        tags: ["Calor e Temperatura", "Propagação de Calor", "Equilíbrio Térmico", "Escalas Termométricas", "Isolantes e Condutores"],
+        link: "./jogos/casa-termica-calor/index.html",
+        imagem: "./assets/capa-casa-termica-calor.svg"
     }
 ];

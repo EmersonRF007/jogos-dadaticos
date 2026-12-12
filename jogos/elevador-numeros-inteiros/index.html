@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elevador dos Números Inteiros — 7º Ano EF</title>
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="app">
+    <nav class="top-bar" aria-label="Navegação e controles rápidos">
+      <a href="../../index.html" class="home-link">← Voltar para Home</a>
+      <div class="top-actions">
+        <button type="button" id="btn-mute" class="btn-pill" aria-pressed="false" aria-label="Alternar som do jogo">
+          🔊 Som: Ligado
+        </button>
+        <button type="button" id="btn-rules" class="btn-pill btn-rules" aria-expanded="false" aria-controls="rules-panel">
+          📘 Regra de Sinais
+        </button>
+        <button type="button" id="btn-restart" class="btn-pill btn-restart">
+          ↻ Nova Partida
+        </button>
+      </div>
+    </nav>
+
+    <header class="game-header">
+      <div class="badges-row">
+        <span class="badge badge-grade">7º Ano EF • Matemática</span>
+        <span class="badge badge-bncc">BNCC: EF07MA03 / EF07MA04</span>
+        <span class="badge badge-rev">Revisão: 8º Ano EF</span>
+      </div>
+      <h1>Elevador dos Números Inteiros</h1>
+      <p class="subtitle">
+        Resolva operações com números inteiros escolhendo o andar ou a temperatura de destino e acompanhe o deslocamento positivo (subir) e negativo (descer).
+      </p>
+
+      <div class="controls-header-grid">
+        <div class="mode-selector" role="group" aria-label="Selecionar modo visual">
+          <button type="button" class="mode-btn active" data-mode="predio" aria-pressed="true">
+            🏢 Modo Prédio (Andares)
+          </button>
+          <button type="button" class="mode-btn" data-mode="termometro" aria-pressed="false">
+            🌡️ Modo Termômetro (°C)
+          </button>
+        </div>
+
+        <div class="level-selector" role="group" aria-label="Selecionar nível de dificuldade">
+          <button type="button" class="level-btn active" data-level="facil" aria-pressed="true">
+            <span class="lvl-title">Fácil</span>
+            <span class="lvl-desc">Adição e subtração simples (−6 a +6)</span>
+          </button>
+          <button type="button" class="level-btn" data-level="medio" aria-pressed="false">
+            <span class="lvl-title">Médio</span>
+            <span class="lvl-desc">Parênteses e sinais consecutivos (−12 a +12)</span>
+          </button>
+          <button type="button" class="level-btn" data-level="dificil" aria-pressed="false">
+            <span class="lvl-title">Difícil</span>
+            <span class="lvl-desc">3 termos, variação térmica e saldo (−12 a +12)</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <aside id="rules-panel" class="rules-panel" hidden>
+      <div class="rules-grid">
+        <div class="rule-item rule-up">
+          <strong>Sentido Positivo (+) ↑</strong>
+          <span>Somar positivo <code>+(+a)</code> ou subtrair negativo <code>−(−a)</code> faz o elevador <strong>subir</strong> (ou a temperatura <strong>aumentar</strong>).</span>
+        </div>
+        <div class="rule-item rule-down">
+          <strong>Sentido Negativo (−) ↓</strong>
+          <span>Somar negativo <code>+(−a)</code> ou subtrair positivo <code>−(+a)</code> faz o elevador <strong>descer</strong> (ou a temperatura <strong>cair</strong>).</span>
+        </div>
+        <div class="rule-item rule-zero">
+          <strong>Referência Zero (0)</strong>
+          <span>O <strong>0</strong> é o térreo (ou <strong>0 °C</strong>). Acima ficam os inteiros positivos (<code>+1, +2…</code>) e abaixo os negativos (<code>−1, −2…</code>).</span>
+        </div>
+      </div>
+    </aside>
+
+    <section class="hud" aria-label="Placar e status da partida">
+      <div class="hud-card">
+        <span class="hud-label">Desafio</span>
+        <span class="hud-value" id="hud-round">1 / 8</span>
+      </div>
+      <div class="hud-card">
+        <span class="hud-label">Vidas</span>
+        <span class="hud-value lives" id="hud-lives" aria-label="3 vidas restantes">❤️❤️❤️</span>
+      </div>
+      <div class="hud-card">
+        <span class="hud-label">Pontuação</span>
+        <span class="hud-value score" id="hud-score">0</span>
+      </div>
+      <div class="hud-card">
+        <span class="hud-label">Acertos</span>
+        <span class="hud-value good" id="hud-hits">0</span>
+      </div>
+    </section>
+
+    <main class="stage-panel" aria-label="Arena interativa do Elevador dos Números Inteiros">
+      <div class="arena-layout">
+        <div class="canvas-column">
+          <div class="canvas-wrapper">
+            <canvas
+              id="elevator-canvas"
+              width="480"
+              height="520"
+              role="application"
+              aria-label="Prédio ou termômetro interativo de números inteiros. Clique ou toque no andar ou temperatura de destino."
+            ></canvas>
+          </div>
+        </div>
+
+        <div class="control-column">
+          <div class="mission-card">
+            <div class="mission-head">
+              <span class="mission-tag" id="mission-tag">DESAFIO 1 • FÁCIL</span>
+              <span class="context-pill" id="context-pill">🏢 Elevador</span>
+            </div>
+            <p class="mission-context" id="mission-context">
+              O elevador parte do andar indicado. Resolva a operação e escolha o andar de destino:
+            </p>
+            <div class="expression-box" id="expression-box" aria-label="Operação matemática">
+              −4 + 7 = ?
+            </div>
+          </div>
+
+          <div class="selection-panel">
+            <div class="readout-row">
+              <div class="readout-item">
+                <span class="readout-label" id="label-start">Partida</span>
+                <strong class="readout-val start-val" id="val-start">−4</strong>
+              </div>
+              <div class="readout-arrow" aria-hidden="true">→</div>
+              <div class="readout-item">
+                <span class="readout-label" id="label-choice">Destino Escolhido</span>
+                <strong class="readout-val choice-val" id="val-choice">0</strong>
+              </div>
+            </div>
+
+            <div class="tactile-controls" role="group" aria-label="Ajustar andar ou temperatura de destino">
+              <button type="button" class="btn-step btn-down" id="btn-step-down" aria-label="Descer 1 unidade">
+                ↓ Descer (−1)
+              </button>
+              <button type="button" class="btn-step btn-zero" id="btn-step-zero" aria-label="Ir para o zero">
+                0
+              </button>
+              <button type="button" class="btn-step btn-up" id="btn-step-up" aria-label="Subir 1 unidade">
+                ↑ Subir (+1)
+              </button>
+            </div>
+
+            <div class="action-group">
+              <button type="button" id="btn-confirm" class="btn-confirm">
+                🚀 Acionar Elevador
+              </button>
+              <button type="button" id="btn-next" class="btn-next" hidden>
+                Próximo Desafio →
+              </button>
+            </div>
+          </div>
+
+          <div class="feedback-box" id="feedback-box" aria-live="polite">
+            Clique ou toque no andar de destino no prédio ao lado (ou use os botões <strong>↑ / ↓</strong>) e pressione <strong>Acionar Elevador</strong>.
+          </div>
+
+          <div class="record-strip">
+            <span>Teclado: <strong>↑ / ↓</strong> ajusta destino • <strong>Enter</strong> confirma</span>
+            <span>Recorde: <strong id="best-score-display">—</strong></span>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <section id="summary-modal" class="summary-overlay" hidden aria-modal="true" role="dialog" aria-labelledby="summary-title">
+      <div class="summary-card">
+        <div class="summary-icon" id="summary-icon">🏆</div>
+        <h2 id="summary-title">Turno Concluído!</h2>
+        <p id="summary-subtitle" class="summary-subtitle"></p>
+
+        <div class="summary-stats">
+          <div class="stat-box">
+            <span>Pontuação</span>
+            <strong id="sum-score">0</strong>
+          </div>
+          <div class="stat-box">
+            <span>Acertos</span>
+            <strong id="sum-hits">0 / 8</strong>
+          </div>
+          <div class="stat-box">
+            <span>Vidas Restantes</span>
+            <strong id="sum-lives">3</strong>
+          </div>
+        </div>
+
+        <div class="summary-actions">
+          <button type="button" id="btn-play-again" class="btn-confirm">Jogar Novamente</button>
+          <button type="button" id="btn-next-level" class="btn-next">Avançar Nível →</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="../../shared/hub-bridge.js"></script>
+  <script src="./game.js"></script>
+</body>
+</html>

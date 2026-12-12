@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oficina de Máquinas Simples — 7º Ano EF</title>
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="app">
+    <nav class="top-bar" aria-label="Navegação e controles rápidos">
+      <a href="../../index.html" class="home-link">← Voltar para Home</a>
+      <div class="top-actions">
+        <button type="button" id="btn-mute" class="btn-pill" aria-pressed="false" aria-label="Alternar som do jogo">
+          🔊 Som: Ligado
+        </button>
+        <button type="button" id="btn-formulas" class="btn-pill btn-formulas" aria-expanded="false" aria-controls="formulas-panel">
+          📐 Fórmulas
+        </button>
+        <button type="button" id="btn-restart" class="btn-pill btn-restart">
+          ↻ Nova Partida
+        </button>
+      </div>
+    </nav>
+
+    <header class="game-header">
+      <div class="badges-row">
+        <span class="badge badge-grade">7º Ano EF • Física</span>
+        <span class="badge badge-bncc">BNCC: EF07CI01</span>
+        <span class="badge badge-rev">Revisão: 8º Ano EF e 1º Ano EM</span>
+      </div>
+      <h1>Oficina de Máquinas Simples</h1>
+      <p class="subtitle">
+        Ajuste fulcros, forças potentes e sistemas de roldanas para equilibrar ou erguer cargas pesadas, observando os vetores de força e a vantagem mecânica em tempo real.
+      </p>
+
+      <div class="controls-header-grid">
+        <div class="mode-selector" role="group" aria-label="Selecionar bancada da oficina">
+          <button type="button" class="mode-btn active" data-mode="alavancas" aria-pressed="true">
+            ⚖️ Bancada de Alavancas
+          </button>
+          <button type="button" class="mode-btn" data-mode="roldanas" aria-pressed="false">
+            ⚙️ Bancada de Roldanas
+          </button>
+        </div>
+
+        <div class="level-selector" role="group" aria-label="Selecionar nível de dificuldade">
+          <button type="button" class="level-btn active" data-level="facil" aria-pressed="true">
+            <span class="lvl-title">Fácil</span>
+            <span class="lvl-desc">Alavanca interfixa com medidas exatas</span>
+          </button>
+          <button type="button" class="level-btn" data-level="medio" aria-pressed="false">
+            <span class="lvl-title">Médio</span>
+            <span class="lvl-desc">3 tipos de alavanca + cálculo de força</span>
+          </button>
+          <button type="button" class="level-btn" data-level="dificil" aria-pressed="false">
+            <span class="lvl-title">Difícil</span>
+            <span class="lvl-desc">Roldanas móveis + desafios combinados</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <aside id="formulas-panel" class="formulas-panel" hidden>
+      <div class="formulas-grid">
+        <div class="formula-card">
+          <strong>Alavancas (Equilíbrio)</strong>
+          <code>F_p · d_p = F_r · d_r</code>
+          <span>Interfixa (A no meio) • Inter-resistente (R no meio) • Interpotente (P no meio).</span>
+        </div>
+        <div class="formula-card">
+          <strong>Roldanas (Polias)</strong>
+          <code>F = P / 2ⁿ  ou  F = P / n</code>
+          <span>Roldana fixa muda só a direção. Roldanas móveis reduzem a força necessária!</span>
+        </div>
+        <div class="formula-card">
+          <strong>Vantagem Mecânica (VM)</strong>
+          <code>VM = F_r / F_p</code>
+          <span>Quando VM &gt; 1, a máquina multiplica a força aplicada pelo operador.</span>
+        </div>
+      </div>
+    </aside>
+
+    <section class="hud" aria-label="Placar e telemetria">
+      <div class="hud-card">
+        <span class="hud-label">Missão</span>
+        <span class="hud-value" id="hud-round">1 / 8</span>
+      </div>
+      <div class="hud-card">
+        <span class="hud-label">Vantagem Mecânica</span>
+        <span class="hud-value vm" id="hud-vm">1,0×</span>
+      </div>
+      <div class="hud-card">
+        <span class="hud-label">Pontuação</span>
+        <span class="hud-value score" id="hud-score">0</span>
+      </div>
+      <div class="hud-card">
+        <span class="hud-label">Concluídas</span>
+        <span class="hud-value good" id="hud-hits">0</span>
+      </div>
+    </section>
+
+    <main class="stage-panel" aria-label="Simulador interativo de máquinas simples">
+      <div class="mission-banner">
+        <div class="mission-top">
+          <span class="mission-tag" id="mission-tag">MISSÃO 1 • FÁCIL</span>
+          <span class="machine-pill" id="machine-pill">⚖️ Alavanca Interfixa</span>
+        </div>
+        <p class="mission-prompt" id="mission-prompt">
+          Ajuste a força potente F_p para equilibrar a alavanca.
+        </p>
+      </div>
+
+      <div class="canvas-wrapper">
+        <canvas
+          id="machine-canvas"
+          width="760"
+          height="360"
+          role="application"
+          aria-label="Simulador visual de alavancas e roldanas com vetores de força potente e resistente."
+        ></canvas>
+      </div>
+
+      <div class="telemetry-bar">
+        <div class="tel-pill tel-fr">
+          <span class="tel-label">Força Resistente (F_r / P)</span>
+          <strong id="tel-fr">120 N</strong>
+        </div>
+        <div class="tel-pill tel-fp">
+          <span class="tel-label">Força Potente (F_p)</span>
+          <strong id="tel-fp">60 N</strong>
+        </div>
+        <div class="tel-pill tel-extra">
+          <span class="tel-label" id="tel-extra-label">Braços (d_p / d_r)</span>
+          <strong id="tel-extra">4 m / 2 m</strong>
+        </div>
+        <div class="tel-pill tel-vm">
+          <span class="tel-label">Vantagem Mecânica</span>
+          <strong id="tel-vm">2,0×</strong>
+        </div>
+      </div>
+
+      <!-- Controles do Modo Alavancas -->
+      <section id="controls-lever" class="controls-panel" aria-label="Controles da alavanca">
+        <div class="control-row" id="row-lever-type" hidden>
+          <span class="ctrl-label">1. Identifique o tipo de alavanca:</span>
+          <div class="choice-group" role="group" aria-label="Tipo de alavanca">
+            <button type="button" class="type-btn" data-ltype="interfixa" aria-pressed="false">Interfixa (A no meio)</button>
+            <button type="button" class="type-btn" data-ltype="interresistente" aria-pressed="false">Inter-resistente (R no meio)</button>
+            <button type="button" class="type-btn" data-ltype="interpotente" aria-pressed="false">Interpotente (P no meio)</button>
+          </div>
+        </div>
+
+        <div class="control-row" id="row-fulcrum-ctrl">
+          <label for="slider-fulcrum" class="ctrl-label">
+            Posição do Fulcro (A): <strong id="val-fulcrum">4 m</strong>
+          </label>
+          <div class="slider-wrap">
+            <button type="button" class="btn-step" id="btn-fulcrum-dec" aria-label="Mover fulcro para a esquerda">−1 m</button>
+            <input type="range" id="slider-fulcrum" min="1" max="7" step="1" value="4">
+            <button type="button" class="btn-step" id="btn-fulcrum-inc" aria-label="Mover fulcro para a direita">+1 m</button>
+          </div>
+        </div>
+
+        <div class="control-row" id="row-force-ctrl">
+          <label for="slider-force" class="ctrl-label">
+            Força Potente (F_p): <strong id="val-force">60 N</strong>
+          </label>
+          <div class="slider-wrap">
+            <button type="button" class="btn-step" id="btn-force-dec" aria-label="Diminuir força potente">−10 N</button>
+            <input type="range" id="slider-force" min="10" max="240" step="10" value="60">
+            <button type="button" class="btn-step" id="btn-force-inc" aria-label="Aumentar força potente">+10 N</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Controles do Modo Roldanas -->
+      <section id="controls-pulley" class="controls-panel" hidden aria-label="Controles do sistema de roldanas">
+        <div class="pulley-grid">
+          <div class="control-row">
+            <span class="ctrl-label">Tipo de Associação:</span>
+            <div class="choice-group" role="group" aria-label="Tipo de associação de roldanas">
+              <button type="button" class="pulley-mode-btn active" data-pmode="exponencial" aria-pressed="true">
+                Talha Exponencial (F = P / 2ⁿ)
+              </button>
+              <button type="button" class="pulley-mode-btn" data-pmode="fatorial" aria-pressed="false">
+                Talha Fatorial / Cadernal (F = P / n)
+              </button>
+            </div>
+          </div>
+
+          <div class="control-row">
+            <span class="ctrl-label">Roldanas Móveis / Polias: <strong id="val-movable">1</strong></span>
+            <div class="slider-wrap">
+              <button type="button" class="btn-step" id="btn-pulley-dec" aria-label="Remover roldana móvel">−1 Roldana</button>
+              <span class="pulley-count-badge" id="pulley-formula-badge">1 fixa + 1 móvel → P / 2</span>
+              <button type="button" class="btn-step" id="btn-pulley-inc" aria-label="Adicionar roldana móvel">+1 Roldana</button>
+            </div>
+          </div>
+
+          <div class="control-row">
+            <label for="slider-pulley-force" class="ctrl-label">
+              Força Aplicada no Cabo (F_p): <strong id="val-pulley-force">60 N</strong>
+              <span class="limit-tag" id="val-pulley-limit">(Limite do operador: 80 N)</span>
+            </label>
+            <div class="slider-wrap">
+              <button type="button" class="btn-step" id="btn-pforce-dec" aria-label="Diminuir força no cabo">−10 N</button>
+              <input type="range" id="slider-pulley-force" min="10" max="240" step="10" value="60">
+              <button type="button" class="btn-step" id="btn-pforce-inc" aria-label="Aumentar força no cabo">+10 N</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="action-row">
+        <div class="feedback-box" id="feedback-box" aria-live="polite">
+          Arraste o fulcro diretamente sobre a barra (ou use os controles acima) e clique em <strong>Testar Máquina</strong>.
+        </div>
+        <div class="action-buttons">
+          <button type="button" id="btn-test" class="btn-confirm">
+            🔧 Testar Máquina
+          </button>
+          <button type="button" id="btn-next" class="btn-next" hidden>
+            Próxima Missão →
+          </button>
+        </div>
+      </div>
+
+      <div class="record-strip">
+        <span>Dica: no modo Alavancas você pode arrastar o fulcro (triângulo amarelo) diretamente no gráfico.</span>
+        <span>Melhor pontuação: <strong id="best-score-display">—</strong></span>
+      </div>
+    </main>
+
+    <section id="summary-modal" class="summary-overlay" hidden aria-modal="true" role="dialog" aria-labelledby="summary-title">
+      <div class="summary-card">
+        <div class="summary-icon" id="summary-icon">🏆</div>
+        <h2 id="summary-title">Oficina Concluída!</h2>
+        <p id="summary-subtitle" class="summary-subtitle"></p>
+
+        <div class="summary-stats">
+          <div class="stat-box">
+            <span>Pontuação</span>
+            <strong id="sum-score">0</strong>
+          </div>
+          <div class="stat-box">
+            <span>Missões</span>
+            <strong id="sum-hits">0 / 8</strong>
+          </div>
+          <div class="stat-box">
+            <span>Nível</span>
+            <strong id="sum-level">Fácil</strong>
+          </div>
+        </div>
+
+        <div class="summary-actions">
+          <button type="button" id="btn-play-again" class="btn-confirm">Jogar Novamente</button>
+          <button type="button" id="btn-next-level" class="btn-next">Avançar Nível →</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="../../shared/hub-bridge.js"></script>
+  <script src="./game.js"></script>
+</body>
+</html>

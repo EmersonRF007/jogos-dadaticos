@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" role="img" aria-label="Capa do jogo Elevador dos Números Inteiros">
+  <defs>
+    <linearGradient id="bg-elev" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090d16"/>
+      <stop offset="100%" stop-color="#0f2540"/>
+    </linearGradient>
+    <linearGradient id="shaft-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#064e3b" stop-opacity="0.35"/>
+      <stop offset="50%" stop-color="#1e293b" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#1e3a8a" stop-opacity="0.45"/>
+    </linearGradient>
+    <linearGradient id="cab-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <linearGradient id="mercury-grad" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="52%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#ef4444"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Fundo -->
+  <rect width="640" height="340" fill="url(#bg-elev)"/>
+
+  <!-- Faixa superior y=0..56 livre para badges do Hub -->
+  <!-- Prédio interativo (x=36..244, y=64..270) -->
+  <rect x="36" y="64" width="206" height="206" rx="14" fill="url(#shaft-bg)" stroke="#334155" stroke-width="2"/>
+
+  <!-- Trilho central do elevador -->
+  <line x1="118" y1="74" x2="118" y2="260" stroke="#475569" stroke-width="3" stroke-dasharray="5 4"/>
+
+  <!-- Linhas de andares (+6, +3, 0, -3, -6) -->
+  <g stroke="#334155" stroke-width="1.2">
+    <line x1="48" y1="90" x2="230" y2="90"/>
+    <line x1="48" y1="128" x2="230" y2="128"/>
+    <line x1="48" y1="204" x2="230" y2="204"/>
+    <line x1="48" y1="242" x2="230" y2="242"/>
+  </g>
+  <!-- Linha do Térreo (0) -->
+  <line x1="44" y1="166" x2="234" y2="166" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6 4"/>
+
+  <!-- Rótulos dos andares -->
+  <g font-family="ui-monospace, monospace" font-size="12.5" font-weight="800" text-anchor="end">
+    <text x="82" y="94" fill="#4ade80">+6</text>
+    <text x="82" y="132" fill="#4ade80">+3</text>
+    <text x="82" y="170" fill="#fbbf24">0</text>
+    <text x="82" y="208" fill="#60a5fa">−3</text>
+    <text x="82" y="246" fill="#60a5fa">−6</text>
+  </g>
+
+  <!-- Seta de deslocamento positivo (-4 -> +3) -->
+  <line x1="186" y1="216" x2="186" y2="134" stroke="#22c55e" stroke-width="4" stroke-linecap="round"/>
+  <polygon points="186,120 177,137 195,137" fill="#22c55e"/>
+  <rect x="195" y="156" width="40" height="22" rx="6" fill="#052e16" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="215" y="171" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="800" fill="#86efac">+7</text>
+
+  <!-- Cabine do Elevador no andar +3 -->
+  <rect x="96" y="112" width="44" height="32" rx="7" fill="url(#cab-grad)" stroke="#fef3c7" stroke-width="2"/>
+  <rect x="104" y="118" width="12" height="14" rx="2" fill="#0f172a" opacity="0.65"/>
+  <rect x="120" y="118" width="12" height="14" rx="2" fill="#0f172a" opacity="0.65"/>
+
+  <!-- Cartão de Operação Central (x=264..490, y=72..172) -->
+  <rect x="264" y="72" width="226" height="94" rx="14" fill="#0f172a" fill-opacity="0.92" stroke="#38bdf8" stroke-width="2"/>
+  <text x="377" y="96" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" font-weight="800" fill="#7dd3fc">OPERAÇÃO COM INTEIROS</text>
+  <text x="377" y="132" text-anchor="middle" font-family="ui-monospace, monospace" font-size="26" font-weight="900" fill="#f8fafc">−4 + 7 = +3</text>
+  <text x="377" y="154" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#4ade80">↑ Subir 7 andares a partir do −4</text>
+
+  <!-- Cartão Regra de Sinais (x=264..490, y=182..268) -->
+  <rect x="264" y="182" width="226" height="86" rx="14" fill="#0f172a" fill-opacity="0.88" stroke="#f59e0b" stroke-width="1.6"/>
+  <text x="377" y="204" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#fcd34d">PARÊNTESES &amp; SINAIS</text>
+  <text x="377" y="232" text-anchor="middle" font-family="ui-monospace, monospace" font-size="18" font-weight="800" fill="#f8fafc">−2 − (−5) = +3</text>
+  <text x="377" y="254" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#94a3b8">−(−) = +  •  +(−) = −</text>
+
+  <!-- Termômetro lateral direito (x=512..608, y=64..270) -->
+  <rect x="512" y="64" width="96" height="206" rx="14" fill="#0f172a" fill-opacity="0.9" stroke="#334155" stroke-width="2"/>
+  <text x="560" y="84" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#cbd5e1">°C</text>
+
+  <!-- Tubo do termômetro -->
+  <rect x="536" y="94" width="16" height="132" rx="8" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="539" y="136" width="10" height="90" rx="5" fill="url(#mercury-grad)"/>
+  <circle cx="544" cy="236" r="14" fill="#38bdf8" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- Escala do termômetro -->
+  <g font-family="ui-monospace, monospace" font-size="11" font-weight="700" text-anchor="start">
+    <text x="562" y="108" fill="#fca5a5">+12°</text>
+    <text x="562" y="142" fill="#4ade80">+3°</text>
+    <text x="562" y="176" fill="#fbbf24">0°</text>
+    <text x="562" y="212" fill="#60a5fa">−12°</text>
+  </g>
+
+  <!-- Barra inferior (y=282..320) -->
+  <rect x="28" y="282" width="584" height="38" rx="10" fill="#0f172a" fill-opacity="0.92" stroke="#334155" stroke-width="1.5"/>
+  <text x="320" y="306" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13.5" font-weight="700" fill="#e2e8f0">
+    Números Inteiros (ℤ)  •  Elevador &amp; Termômetro  •  Regra de Sinais (EF07MA03/04)
+  </text>
+</svg>

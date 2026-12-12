@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Balança das Equações do 1º Grau — 7º Ano EF</title>
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="app">
+    <nav class="top-bar" aria-label="Navegação e controles rápidos">
+      <a href="../../index.html" class="home-link">← Voltar para Home</a>
+      <div class="top-actions">
+        <button type="button" id="btn-mute" class="btn-pill" aria-pressed="false" aria-label="Alternar som do jogo">
+          🔊 Som: Ligado
+        </button>
+        <button type="button" id="btn-hint" class="btn-pill btn-hint">
+          💡 Dica (Operação Inversa)
+        </button>
+        <button type="button" id="btn-restart" class="btn-pill btn-restart">
+          ↻ Nova Partida
+        </button>
+      </div>
+    </nav>
+
+    <header class="game-header">
+      <div class="badges-row">
+        <span class="badge badge-grade">7º Ano EF • Matemática</span>
+        <span class="badge badge-bncc">BNCC: EF07MA18</span>
+        <span class="badge badge-rev">Revisão: 8º e 9º Ano EF</span>
+      </div>
+      <h1>Balança das Equações do 1º Grau</h1>
+      <p class="subtitle">
+        Mantenha a balança em equilíbrio aplicando a mesma operação nos dois pratos até isolar <strong>x</strong> e descobrir a raiz inteira exata.
+      </p>
+
+      <div class="level-selector" role="group" aria-label="Selecionar nível de dificuldade">
+        <button type="button" class="level-btn active" data-level="facil" aria-pressed="true">
+          <span class="lvl-title">Fácil</span>
+          <span class="lvl-desc">x + b = c e a·x = c (1 passo)</span>
+        </button>
+        <button type="button" class="level-btn" data-level="medio" aria-pressed="false">
+          <span class="lvl-title">Médio</span>
+          <span class="lvl-desc">a·x + b = c (raízes positivas e negativas)</span>
+        </button>
+        <button type="button" class="level-btn" data-level="dificil" aria-pressed="false">
+          <span class="lvl-title">Difícil</span>
+          <span class="lvl-desc">a·x + b = c·x + d (incógnita nos dois pratos)</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="hud" aria-label="Placar e status da partida">
+      <div class="hud-card">
+        <span class="hud-label">Equação</span>
+        <span class="hud-value" id="hud-round">1 / 8</span>
+      </div>
+      <div class="hud-card">
+        <span class="hud-label">Passos</span>
+        <span class="hud-value" id="hud-steps">0</span>
+      </div>
+      <div class="hud-card">
+        <span class="hud-label">Pontuação</span>
+        <span class="hud-value score" id="hud-score">0</span>
+      </div>
+      <div class="hud-card">
+        <span class="hud-label">Resolvidas</span>
+        <span class="hud-value good" id="hud-hits">0</span>
+      </div>
+    </section>
+
+    <main class="stage-panel" aria-label="Arena interativa da balança de equações">
+      <div class="equation-banner">
+        <div class="eq-meta">
+          <span class="mission-tag" id="mission-tag">EQUAÇÃO 1 • FÁCIL</span>
+          <span class="balance-badge" id="balance-badge">⚖️ Equilibrada</span>
+        </div>
+        <div class="equation-display" id="equation-display" aria-live="polite">
+          x + 4 = 11
+        </div>
+      </div>
+
+      <div class="arena-grid">
+        <div class="canvas-column">
+          <div class="canvas-wrapper">
+            <canvas
+              id="balance-canvas"
+              width="620"
+              height="350"
+              role="application"
+              aria-label="Balança interativa de dois pratos representando os dois membros da equação."
+            ></canvas>
+          </div>
+
+          <div class="legend-strip">
+            <span class="leg-item"><span class="dot dot-x"></span> Bloco <strong>x</strong> (incógnita)</span>
+            <span class="leg-item"><span class="dot dot-pos"></span> Peso <strong>+1 / +5</strong></span>
+            <span class="leg-item"><span class="dot dot-neg"></span> Peso negativo <strong>−1 / −5</strong></span>
+          </div>
+        </div>
+
+        <aside class="history-column" aria-label="Histórico de simplificação algébrica">
+          <div class="history-header">
+            <h2>Passo a Passo Algébrico</h2>
+            <button type="button" id="btn-undo" class="btn-mini" disabled aria-label="Desfazer último passo">
+              ↶ Desfazer
+            </button>
+          </div>
+          <ol id="steps-list" class="steps-list"></ol>
+        </aside>
+      </div>
+
+      <section class="operations-panel" aria-label="Operações equivalentes nos dois pratos">
+        <div class="op-group">
+          <span class="op-label">Constantes nos 2 lados</span>
+          <div class="op-buttons">
+            <button type="button" class="op-btn op-const-neg" data-op="addConst" data-val="-5">−5</button>
+            <button type="button" class="op-btn op-const-neg" data-op="addConst" data-val="-1">−1</button>
+            <button type="button" class="op-btn op-const-pos" data-op="addConst" data-val="1">+1</button>
+            <button type="button" class="op-btn op-const-pos" data-op="addConst" data-val="5">+5</button>
+          </div>
+        </div>
+
+        <div class="op-group">
+          <span class="op-label">Incógnita x nos 2 lados</span>
+          <div class="op-buttons">
+            <button type="button" class="op-btn op-x" data-op="addX" data-val="-2">−2x</button>
+            <button type="button" class="op-btn op-x" data-op="addX" data-val="-1">−x</button>
+            <button type="button" class="op-btn op-x" data-op="addX" data-val="1">+x</button>
+            <button type="button" class="op-btn op-x" data-op="addX" data-val="2">+2x</button>
+          </div>
+        </div>
+
+        <div class="op-group">
+          <span class="op-label">Dividir os 2 pratos</span>
+          <div class="op-buttons" id="div-buttons">
+            <button type="button" class="op-btn op-div" data-op="div" data-val="2">÷ 2</button>
+            <button type="button" class="op-btn op-div" data-op="div" data-val="3">÷ 3</button>
+            <button type="button" class="op-btn op-div" data-op="div" data-val="4">÷ 4</button>
+            <button type="button" class="op-btn op-div" data-op="div" data-val="5">÷ 5</button>
+            <button type="button" class="op-btn op-div" data-op="div" data-val="-1">÷ (−1)</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="bottom-row">
+        <div class="feedback-box" id="feedback-box" aria-live="polite">
+          Aplique operações equivalentes nos dois pratos para isolar <strong>x</strong>. Use <strong>💡 Dica</strong> se precisar rever a operação inversa.
+        </div>
+        <button type="button" id="btn-next" class="btn-next" hidden>
+          Próxima Equação →
+        </button>
+      </div>
+
+      <div class="record-strip">
+        <span>Dica: mantenha a igualdade aplicando sempre a mesma operação nos dois membros.</span>
+        <span>Melhor pontuação: <strong id="best-score-display">—</strong></span>
+      </div>
+    </main>
+
+    <section id="summary-modal" class="summary-overlay" hidden aria-modal="true" role="dialog" aria-labelledby="summary-title">
+      <div class="summary-card">
+        <div class="summary-icon" id="summary-icon">⚖️</div>
+        <h2 id="summary-title">Série Concluída!</h2>
+        <p id="summary-subtitle" class="summary-subtitle"></p>
+
+        <div class="summary-stats">
+          <div class="stat-box">
+            <span>Pontuação</span>
+            <strong id="sum-score">0</strong>
+          </div>
+          <div class="stat-box">
+            <span>Resolvidas</span>
+            <strong id="sum-hits">0 / 8</strong>
+          </div>
+          <div class="stat-box">
+            <span>Passos Totais</span>
+            <strong id="sum-steps">0</strong>
+          </div>
+        </div>
+
+        <div class="summary-actions">
+          <button type="button" id="btn-play-again" class="btn-confirm">Jogar Novamente</button>
+          <button type="button" id="btn-next-level" class="btn-next">Avançar Nível →</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="../../shared/hub-bridge.js"></script>
+  <script src="./game.js"></script>
+</body>
+</html>
