@@ -1,9 +1,10 @@
 // ============================================================================
-// Service Worker — Portal de Jogos Didáticos (Cache-First Offline)
-// IMPORTANTE: Ao atualizar qualquer jogo ou arquivo do Hub, incremente
-// CACHE_NAME (ex.: v1 -> v2) para que os dispositivos baixem a nova versão.
+// Service Worker — Portal de Jogos Didáticos (Network-First + Offline Completo)
+// Online: busca sempre a versão mais recente no GitHub Pages e atualiza o cache.
+// Offline: entrega automaticamente a cópia salva no cache local.
+// Ao adicionar novos arquivos/jogos, atualize PRECACHE_URLS e CACHE_NAME.
 // ============================================================================
-const CACHE_NAME = "jogos-didaticos-v21";
+const CACHE_NAME = "jogos-didaticos-v22";
 
 const PRECACHE_URLS = [
     "./",
@@ -156,21 +157,21 @@ self.addEventListener("fetch", (event) => {
     if (url.origin !== self.location.origin) return;
 
     event.respondWith(
-        caches.match(req, { ignoreSearch: true }).then((cached) => {
-            if (cached) return cached;
-            return fetch(req)
-                .then((response) => {
-                    if (response && response.status === 200 && response.type === "basic") {
-                        const clone = response.clone();
-                        caches.open(CACHE_NAME).then((cache) => cache.put(req, clone));
-                    }
-                    return response;
-                })
-                .catch(() => {
+        fetch(req, { cache: "no-cache" })
+            .then((response) => {
+                if (response && response.status === 200 && response.type === "basic") {
+                    const clone = response.clone();
+                    caches.open(CACHE_NAME).then((cache) => cache.put(req, clone));
+                }
+                return response;
+            })
+            .catch(() =>
+                caches.match(req, { ignoreSearch: true }).then((cached) => {
+                    if (cached) return cached;
                     if (req.mode === "navigate") {
                         return caches.match("./index.html");
                     }
-                });
-        })
+                })
+            )
     );
 });
