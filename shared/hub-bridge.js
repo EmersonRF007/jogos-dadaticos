@@ -37,7 +37,11 @@
         "missao-notacao-cientifica": 23,
         "sistemas-lineares-feira": 24,
         "simulador-conta-luz": 25,
-        "montador-circuitos": 26
+        "montador-circuitos": 26,
+        "missao-pitagoras-tales": 27,
+        "produtos-notaveis-areas": 28,
+        "pista-graficos-mru-mruv": 29,
+        "estudio-ondas-som": 30
     };
 
     function safeGet(key, fallback) {

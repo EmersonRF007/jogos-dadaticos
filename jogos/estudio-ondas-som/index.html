@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estúdio de Ondas e Som — 9º Ano EF</title>
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="app">
+    <nav class="top-bar" aria-label="Navegação e controles rápidos">
+      <a href="../../index.html" class="home-link">← Voltar para Home</a>
+      <div class="top-actions">
+        <button type="button" id="btn-audio" class="btn-pill btn-audio" aria-pressed="false" aria-label="Ativar ou silenciar o gerador de tom suave">
+          🔇 Áudio: Mudo (Ouvir Tom)
+        </button>
+        <button type="button" id="btn-hint" class="btn-pill btn-hint">
+          💡 Dica de Ondulatória
+        </button>
+        <button type="button" id="btn-restart" class="btn-pill">
+          ↻ Reiniciar
+        </button>
+      </div>
+    </nav>
+
+    <header class="game-header">
+      <div class="badges-row">
+        <span class="badge badge-grade">9º Ano EF • Física</span>
+        <span class="badge badge-bncc">BNCC: EF09CI06 / EF09CI07</span>
+        <span class="badge badge-rev">Revisão: 2º Ano EM, 3º Ano EM / ENEM</span>
+      </div>
+      <h1>Estúdio de Ondas e Som</h1>
+      <p class="subtitle">
+        Explore um osciloscópio interativo variando <strong>frequência (f)</strong>, <strong>amplitude (A)</strong> e <strong>velocidade (v)</strong> para observar cristas, vales e <strong>λ = v / f</strong> ao vivo, ouça a diferença entre sons graves/agudos e fortes/fracos e cumpra missões de ondulatória e espectro eletromagnético!
+      </p>
+
+      <!-- Seletor de Modos -->
+      <div class="mode-tabs" role="tablist" aria-label="Escolher modo de uso">
+        <button type="button" class="mode-tab active" data-mode="estudio" role="tab" aria-selected="true">
+          🎛️ Modo 1: Estúdio &amp; Espectro Livre
+        </button>
+        <button type="button" class="mode-tab" data-mode="desafio" role="tab" aria-selected="false">
+          🎯 Modo 2: Missões &amp; Desafios (3 Níveis)
+        </button>
+      </div>
+
+      <!-- Seletor de Níveis (Modo 2) -->
+      <div id="level-selector" class="level-selector" role="group" aria-label="Selecionar nível de dificuldade" hidden>
+        <button type="button" class="level-btn active" data-level="facil" aria-pressed="true">
+          <span class="lvl-title">Fácil</span>
+          <span class="lvl-desc">Altura (f) e intensidade (A) no osciloscópio</span>
+        </button>
+        <button type="button" class="level-btn" data-level="medio" aria-pressed="false">
+          <span class="lvl-title">Médio</span>
+          <span class="lvl-desc">Cálculo de v = λ · f com números limpos</span>
+        </button>
+        <button type="button" class="level-btn" data-level="dificil" aria-pressed="false">
+          <span class="lvl-title">Difícil</span>
+          <span class="lvl-desc">Espectro eletromagnético &amp; desafios combinados</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- HUD (Modo 2) -->
+    <section id="hud-bar" class="hud" hidden aria-label="Placar da série de missões">
+      <div class="hud-card">
+        <span class="hud-label">Missão</span>
+        <span class="hud-value" id="hud-round">1 / 6</span>
+      </div>
+      <div class="hud-card">
+        <span class="hud-label">Sequência</span>
+        <span class="hud-value streak" id="hud-streak">0 🔥</span>
+      </div>
+      <div class="hud-card">
+        <span class="hud-label">Pontuação</span>
+        <span class="hud-value score" id="hud-score">0</span>
+      </div>
+      <div class="hud-card">
+        <span class="hud-label">Acertos</span>
+        <span class="hud-value good" id="hud-hits">0</span>
+      </div>
+    </section>
+
+    <main class="stage-panel" aria-label="Osciloscópio e painel de desafios">
+      <!-- Banner -->
+      <div class="mission-banner">
+        <div class="mission-meta">
+          <span class="mission-tag" id="mission-tag">MODO 1 • ESTÚDIO DE ONDAS</span>
+          <span class="sound-badge" id="sound-badge">🎵 Som Médio • Intensidade Moderada</span>
+        </div>
+        <h2 class="mission-prompt" id="mission-prompt">
+          Ajuste f, A e v no osciloscópio e observe como λ = v / f, cristas e vales mudam em tempo real!
+        </h2>
+        <p class="mission-context" id="mission-context">
+          O gerador de tom suave inicia mutado por padrão — clique em "Áudio: Mudo" no topo quando quiser ouvir a onda sonora.
+        </p>
+      </div>
+
+      <!-- Osciloscópio em Canvas HiDPI -->
+      <section class="canvas-panel" aria-label="Osciloscópio interativo">
+        <div class="scope-toolbar">
+          <div class="scope-btns">
+            <button type="button" id="btn-freeze" class="btn-chip" aria-pressed="false">
+              ⏸ Congelar Onda
+            </button>
+            <button type="button" id="btn-toggle-markers" class="btn-chip" aria-pressed="true">
+              📐 Mostrar λ, A, Cristas e Vales
+            </button>
+          </div>
+          <div class="wave-readout" aria-live="polite">
+            <span>λ = v / f = <strong id="val-lambda">4,0 m</strong></span>
+            <span>T = 1 / f = <strong id="val-period">0,25 s</strong></span>
+          </div>
+        </div>
+
+        <div class="canvas-wrapper">
+          <canvas
+            id="wave-canvas"
+            width="940"
+            height="350"
+            role="application"
+            aria-label="Osciloscópio exibindo onda senoidal com cristas, vales, comprimento de onda lambda e amplitude A."
+          ></canvas>
+        </div>
+      </section>
+
+      <!-- Controles de f, A e v (visíveis no Modo Estúdio e no Nível Fácil do Desafio) -->
+      <section id="wave-controls" class="controls-grid" aria-label="Controles de frequência, amplitude e velocidade">
+        <div class="control-card">
+          <div class="ctrl-top">
+            <label for="slider-f">Frequência <strong>f</strong> (Altura)</label>
+            <strong class="ctrl-val" id="disp-f">4 Hz</strong>
+          </div>
+          <div class="slider-row">
+            <button type="button" class="step-btn" data-target="f" data-delta="-1" aria-label="Diminuir frequência">−</button>
+            <input type="range" id="slider-f" min="1" max="8" step="1" value="4">
+            <button type="button" class="step-btn" data-target="f" data-delta="1" aria-label="Aumentar frequência">+</button>
+          </div>
+          <span class="ctrl-help">Baixa f → som grave • Alta f → som agudo</span>
+        </div>
+
+        <div class="control-card">
+          <div class="ctrl-top">
+            <label for="slider-a">Amplitude <strong>A</strong> (Intensidade)</label>
+            <strong class="ctrl-val" id="disp-a">3 u</strong>
+          </div>
+          <div class="slider-row">
+            <button type="button" class="step-btn" data-target="A" data-delta="-1" aria-label="Diminuir amplitude">−</button>
+            <input type="range" id="slider-a" min="1" max="5" step="1" value="3">
+            <button type="button" class="step-btn" data-target="A" data-delta="1" aria-label="Aumentar amplitude">+</button>
+          </div>
+          <span class="ctrl-help">Pequena A → som fraco • Grande A → som forte</span>
+        </div>
+
+        <div class="control-card" id="ctrl-v-card">
+          <div class="ctrl-top">
+            <label for="slider-v">Velocidade <strong>v</strong> (Meio)</label>
+            <strong class="ctrl-val" id="disp-v">16 m/s</strong>
+          </div>
+          <div class="slider-row">
+            <button type="button" class="step-btn" data-target="v" data-delta="-4" aria-label="Diminuir velocidade">−</button>
+            <input type="range" id="slider-v" min="8" max="40" step="4" value="16">
+            <button type="button" class="step-btn" data-target="v" data-delta="4" aria-label="Aumentar velocidade">+</button>
+          </div>
+          <span class="ctrl-help">Equação fundamental: v = λ · f</span>
+        </div>
+      </section>
+
+      <!-- Faixa Interativa do Espectro Eletromagnético (Modo 1: Estúdio) -->
+      <section id="spectrum-explorer" class="spectrum-card" aria-label="Explorador interativo do espectro eletromagnético">
+        <div class="spectrum-header">
+          <span class="spectrum-title">🌈 Espectro Eletromagnético (clique em uma faixa para explorar)</span>
+          <span class="spectrum-trend">← Maior λ (menor f) • Menor λ (maior f e energia) →</span>
+        </div>
+        <div class="spectrum-bands" id="spectrum-bands" role="group" aria-label="Faixas do espectro eletromagnético"></div>
+        <div class="spectrum-detail" id="spectrum-detail" aria-live="polite"></div>
+      </section>
+
+      <!-- Área de Resposta do Modo Desafio: Tipo 1 (Ajustar Onda-Alvo) -->
+      <section id="challenge-wave-match" class="challenge-card" hidden aria-label="Verificação da onda-alvo">
+        <span class="challenge-note">Ajuste <strong>f</strong> e <strong>A</strong> até a onda ciano coincidir com a <strong>Onda-Alvo tracejada</strong>!</span>
+        <button type="button" id="btn-verify-wave" class="btn-confirm">✓ Verificar Onda-Alvo</button>
+      </section>
+
+      <!-- Área de Resposta do Modo Desafio: Tipo 2 (Cálculo Numérico v = λ·f) -->
+      <section id="challenge-calc" class="challenge-card" hidden aria-label="Cálculo de v, lambda ou f">
+        <form id="calc-form" class="calc-form" novalidate>
+          <div class="calc-formula-pill" id="calc-formula-pill">v = λ · f</div>
+          <div class="calc-input-row">
+            <label for="calc-input" id="calc-label">Valor procurado:</label>
+            <div class="calc-input-group">
+              <input type="text" id="calc-input" inputmode="decimal" autocomplete="off" placeholder="Ex.: 4 ou 2,5">
+              <span class="unit-pill" id="calc-unit">m</span>
+            </div>
+            <button type="submit" id="btn-submit-calc" class="btn-confirm">✓ Verificar</button>
+          </div>
+          <div class="keypad" id="keypad" role="group" aria-label="Teclado numérico tátil">
+            <button type="button" class="key-btn" data-key="7">7</button>
+            <button type="button" class="key-btn" data-key="8">8</button>
+            <button type="button" class="key-btn" data-key="9">9</button>
+            <button type="button" class="key-btn" data-key="4">4</button>
+            <button type="button" class="key-btn" data-key="5">5</button>
+            <button type="button" class="key-btn" data-key="6">6</button>
+            <button type="button" class="key-btn" data-key="1">1</button>
+            <button type="button" class="key-btn" data-key="2">2</button>
+            <button type="button" class="key-btn" data-key="3">3</button>
+            <button type="button" class="key-btn" data-key="0">0</button>
+            <button type="button" class="key-btn" data-key="," aria-label="Vírgula decimal">,</button>
+            <button type="button" class="key-btn key-back" data-key="back" aria-label="Apagar">⌫</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Área de Resposta do Modo Desafio: Tipo 3 (Classificação / Múltipla Escolha) -->
+      <section id="challenge-quiz" class="challenge-card" hidden aria-label="Classificação no espectro eletromagnético">
+        <div class="options-grid" id="quiz-options" role="group" aria-label="Alternativas"></div>
+      </section>
+
+      <!-- Feedback e Botão Próxima -->
+      <div class="bottom-row">
+        <div class="feedback-box" id="feedback-box" aria-live="polite">
+          Varie <strong>f</strong> para notar a altura (grave/agudo) e <strong>A</strong> para a intensidade (fraco/forte). Observe <strong>λ = v / f</strong> no osciloscópio!
+        </div>
+        <button type="button" id="btn-next" class="btn-next" hidden>
+          Próxima Missão →
+        </button>
+      </div>
+
+      <!-- Resolução Passo a Passo Comentada -->
+      <section id="solution-card" class="solution-card" hidden aria-label="Explicação passo a passo">
+        <div class="solution-header">
+          <span class="solution-badge">📐 Explicação &amp; Passo a Passo</span>
+          <span class="solution-tag">BNCC EF09CI06 / EF09CI07</span>
+        </div>
+        <ol class="solution-steps" id="solution-steps"></ol>
+      </section>
+
+      <div class="record-strip">
+        <span>Ondulatória: <strong>v = λ · f</strong> • <strong>Altura</strong> depende de <strong>f</strong> • <strong>Intensidade</strong> depende de <strong>A</strong> • Som é onda mecânica; luz é eletromagnética.</span>
+        <span>Melhor pontuação: <strong id="best-score-display">—</strong></span>
+      </div>
+    </main>
+
+    <!-- Modal de Resumo -->
+    <section id="summary-modal" class="summary-overlay" hidden aria-modal="true" role="dialog" aria-labelledby="summary-title">
+      <div class="summary-card">
+        <div class="summary-icon" id="summary-icon">🎛️</div>
+        <h2 id="summary-title">Série Concluída!</h2>
+        <p id="summary-subtitle" class="summary-subtitle"></p>
+
+        <div class="summary-stats">
+          <div class="stat-box">
+            <span>Pontuação</span>
+            <strong id="sum-score">0</strong>
+          </div>
+          <div class="stat-box">
+            <span>Acertos</span>
+            <strong id="sum-hits">0 / 6</strong>
+          </div>
+          <div class="stat-box">
+            <span>Melhor Sequência</span>
+            <strong id="sum-streak">0</strong>
+          </div>
+        </div>
+
+        <div class="summary-actions">
+          <button type="button" id="btn-play-again" class="btn-confirm">Jogar Novamente</button>
+          <button type="button" id="btn-next-level" class="btn-next">Avançar Nível →</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="../../shared/hub-bridge.js"></script>
+  <script src="./game.js"></script>
+</body>
+</html>

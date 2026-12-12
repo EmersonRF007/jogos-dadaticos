@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" role="img" aria-label="Capa do jogo Estúdio de Ondas e Som">
+  <defs>
+    <linearGradient id="bg-wav" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#06101f"/>
+      <stop offset="52%" stop-color="#0c1932"/>
+      <stop offset="100%" stop-color="#07182b"/>
+    </linearGradient>
+    <linearGradient id="card-wav" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="em-spectrum" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ef4444"/>
+      <stop offset="18%" stop-color="#f97316"/>
+      <stop offset="35%" stop-color="#eab308"/>
+      <stop offset="52%" stop-color="#22c55e"/>
+      <stop offset="70%" stop-color="#06b6d4"/>
+      <stop offset="85%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Fundo -->
+  <rect width="640" height="340" fill="url(#bg-wav)"/>
+
+  <!-- Faixa superior y=0..56 livre para badges do Hub -->
+
+  <!-- Painel Principal do Osciloscópio (x=28..612, y=62..212) -->
+  <rect x="28" y="62" width="584" height="150" rx="14" fill="url(#card-wav)" stroke="#22d3ee" stroke-width="2"/>
+
+  <!-- Grade do osciloscópio -->
+  <g stroke="#334155" stroke-width="0.9" opacity="0.5">
+    <line x1="56" y1="96" x2="584" y2="96"/>
+    <line x1="56" y1="138" x2="584" y2="138" stroke="#64748b" stroke-width="1.4" stroke-dasharray="5 4"/>
+    <line x1="56" y1="180" x2="584" y2="180"/>
+    <line x1="144" y1="76" x2="144" y2="198"/>
+    <line x1="232" y1="76" x2="232" y2="198"/>
+    <line x1="320" y1="76" x2="320" y2="198"/>
+    <line x1="408" y1="76" x2="408" y2="198"/>
+    <line x1="496" y1="76" x2="496" y2="198"/>
+  </g>
+
+  <!-- Onda senoidal (3 ciclos completos: período = 176 px) -->
+  <path d="M 56 138 C 85 78, 115 78, 144 138 C 173 198, 203 198, 232 138 C 261 78, 291 78, 320 138 C 349 198, 379 198, 408 138 C 437 78, 467 78, 496 138 C 525 198, 555 198, 584 138"
+        fill="none" stroke="#22d3ee" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Cristas e Vales destacados -->
+  <circle cx="100" cy="93" r="5" fill="#fbbf24" stroke="#0f172a" stroke-width="1.5"/>
+  <circle cx="276" cy="93" r="5" fill="#fbbf24" stroke="#0f172a" stroke-width="1.5"/>
+  <circle cx="452" cy="93" r="5" fill="#fbbf24" stroke="#0f172a" stroke-width="1.5"/>
+  <circle cx="188" cy="183" r="4.5" fill="#a78bfa" stroke="#0f172a" stroke-width="1.5"/>
+  <circle cx="364" cy="183" r="4.5" fill="#a78bfa" stroke="#0f172a" stroke-width="1.5"/>
+
+  <!-- Marcação de 1 comprimento de onda λ (de crista 100 até crista 276) -->
+  <line x1="100" y1="76" x2="276" y2="76" stroke="#fbbf24" stroke-width="2.2"/>
+  <line x1="100" y1="71" x2="100" y2="85" stroke="#fbbf24" stroke-width="2"/>
+  <line x1="276" y1="71" x2="276" y2="85" stroke="#fbbf24" stroke-width="2"/>
+  <rect x="166" y="65" width="44" height="20" rx="6" fill="#451a03" stroke="#fbbf24" stroke-width="1.4"/>
+  <text x="188" y="79" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12.5" font-weight="900" fill="#fef08a">λ</text>
+
+  <!-- Marcação de Amplitude A (na crista 452) -->
+  <line x1="452" y1="138" x2="452" y2="96" stroke="#4ade80" stroke-width="2.5"/>
+  <rect x="462" y="106" width="38" height="20" rx="6" fill="#052e16" stroke="#4ade80" stroke-width="1.4"/>
+  <text x="481" y="120" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="900" fill="#bbf7d0">A</text>
+
+  <!-- Rótulos Crista / Vale -->
+  <text x="276" y="114" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#fde68a">Crista</text>
+  <text x="364" y="201" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#ddd6fe">Vale</text>
+
+  <!-- Faixa do Espectro Eletromagnético (x=28..612, y=224..272) -->
+  <rect x="28" y="224" width="584" height="48" rx="11" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+  <rect x="44" y="233" width="552" height="12" rx="6" fill="url(#em-spectrum)"/>
+  <g font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#cbd5e1" text-anchor="middle">
+    <text x="80" y="262">Rádio</text>
+    <text x="160" y="262">Micro-ondas</text>
+    <text x="248" y="262">Infravermelho</text>
+    <text x="336" y="262">Luz Visível</text>
+    <text x="418" y="262">UV</text>
+    <text x="492" y="262">Raios X</text>
+    <text x="564" y="262">Gama</text>
+  </g>
+
+  <!-- Barra inferior (y=282..320) -->
+  <rect x="28" y="282" width="584" height="38" rx="10" fill="#0f172a" fill-opacity="0.94" stroke="#334155" stroke-width="1.5"/>
+  <text x="320" y="306" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13.5" font-weight="700" fill="#e2e8f0">
+    v = λ · f  •  Som (Altura &amp; Intensidade)  •  Espectro EM (EF09CI06 / EF09CI07)
+  </text>
+</svg>

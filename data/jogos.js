@@ -570,5 +570,89 @@ const jogos = [
         tags: ["Circuito Elétrico", "Série e Paralelo", "Eletricidade", "Corrente Elétrica", "Simulador"],
         link: "./jogos/montador-circuitos/index.html",
         imagem: "./assets/capa-montador-circuitos.svg"
+    },
+    {
+        id: 27,
+        slug: "missao-pitagoras-tales",
+        titulo: "Missão Pitágoras & Tales",
+        area: "Matemática",
+        turmaPrincipal: "9º Ano EF",
+        turmasRevisao: ["1º Ano EM", "3º Ano EM / ENEM"],
+        bncc: "EF09MA13 / EF09MA14",
+        tempo: "10–15 min",
+        modo: "Cenários Visuais & Desafios (3 Níveis)",
+        status: "disponivel",
+        descricao: "Resolva desafios geométricos em cenários visuais interativos (escada na parede, rampa de acessibilidade, diagonal de quadra, altura de prédio pela sombra e feixe de retas paralelas cortadas por transversais) aplicando o Teorema de Pitágoras (a² = b² + c²) e o Teorema de Tales com destaque dos segmentos correspondentes e resolução passo a passo comentada.",
+        objetivos: [
+            "Aplicar o Teorema de Pitágoras (a² = b² + c²) para calcular hipotenusas e catetos em triângulos pitagóricos e situações práticas (BNCC EF09MA13 / EF09MA14).",
+            "Utilizar o Teorema de Tales e a semelhança de triângulos para determinar medidas desconhecidas em feixes de paralelas e projeções de sombras (BNCC EF09MA14).",
+            "Relacionar visualmente lados e segmentos correspondentes em figuras geométricas e acompanhar a resolução algébrica passo a passo."
+        ],
+        tags: ["Teorema de Pitágoras", "Teorema de Tales", "Semelhança de Triângulos", "Geometria", "Proporcionalidade"],
+        link: "./jogos/missao-pitagoras-tales/index.html",
+        imagem: "./assets/capa-missao-pitagoras-tales.svg"
+    },
+    {
+        id: 28,
+        slug: "produtos-notaveis-areas",
+        titulo: "Quebra-Cabeça dos Produtos Notáveis",
+        area: "Matemática",
+        turmaPrincipal: "9º Ano EF",
+        turmasRevisao: ["1º Ano EM", "3º Ano EM / ENEM"],
+        bncc: "EF09MA09",
+        tempo: "10–15 min",
+        modo: "Montagem Geométrica & Fatoração (2 Modos)",
+        status: "disponivel",
+        descricao: "Encaixe blocos de áreas (a², ab e b²) em um tabuleiro interativo para construir visualmente (a + b)², (a − b)² e a² − b² = (a + b)(a − b), desmistificando o erro clássico de esquecer o termo 2ab, e treine expansão e fatoração inversa no modo Fatoração Relâmpago.",
+        objetivos: [
+            "Compreender geometricamente os produtos notáveis (a + b)², (a − b)² e a² − b² = (a + b)(a − b) por decomposição e conservação de áreas (BNCC EF09MA09).",
+            "Superar o erro clássico de omitir o termo central ±2ab ao visualizar os dois retângulos de área ab.",
+            "Expandir produtos notáveis e fatorar trinômios quadrados perfeitos e diferenças de quadrados com coeficientes numéricos."
+        ],
+        tags: ["Produtos Notáveis", "Fatoração", "Álgebra", "Áreas Geométricas", "Polinômios"],
+        link: "./jogos/produtos-notaveis-areas/index.html",
+        imagem: "./assets/capa-produtos-notaveis-areas.svg"
+    },
+    {
+        id: 29,
+        slug: "pista-graficos-mru-mruv",
+        titulo: "Pista dos Gráficos (MRU e MRUV)",
+        area: "Física",
+        turmaPrincipal: "9º Ano EF",
+        turmasRevisao: ["1º Ano EM", "3º Ano EM / ENEM"],
+        bncc: "EF09CI01",
+        tempo: "10–15 min",
+        modo: "Simulador Sincronizado & Desafios (2 Modos)",
+        status: "disponivel",
+        descricao: "Simulador sincronizado em Canvas HiDPI com pista horizontal (carrinho com vetor velocidade) acoplada em tempo real aos gráficos S × t e v × t. Varie S₀, v₀ e aceleração a no Laboratório Livre para observar retas e parábolas ao vivo ou ajuste os parâmetros no Desafio da Curva-Alvo e calcule o deslocamento ΔS pela área do gráfico v × t.",
+        objetivos: [
+            "Interpretar e construir gráficos S × t (retas no MRU vs. parábolas no MRUV) e v × t (retas horizontais vs. inclinadas) em tempo real (BNCC EF09CI01).",
+            "Relacionar posição inicial (S₀), velocidade inicial (v₀) e aceleração (a) às equações horárias S(t) = S₀ + v₀t + ½at² e v(t) = v₀ + at.",
+            "Determinar o deslocamento ΔS por meio da área sob o gráfico v × t em movimentos acelerados e retardados."
+        ],
+        tags: ["Cinemática", "MRU e MRUV", "Gráficos S×t e v×t", "Aceleração", "Simulador"],
+        link: "./jogos/pista-graficos-mru-mruv/index.html",
+        imagem: "./assets/capa-pista-graficos-mru-mruv.svg"
+    },
+    {
+        id: 30,
+        slug: "estudio-ondas-som",
+        titulo: "Estúdio de Ondas e Som",
+        area: "Física",
+        turmaPrincipal: "9º Ano EF",
+        turmasRevisao: ["2º Ano EM", "3º Ano EM / ENEM"],
+        bncc: "EF09CI06 / EF09CI07",
+        tempo: "10–15 min",
+        modo: "Osciloscópio & Desafios (2 Modos)",
+        status: "disponivel",
+        descricao: "Explore um osciloscópio interativo em Canvas HiDPI com controles de frequência (f), amplitude (A) e velocidade (v), visualizando cristas, vales e λ = v / f em tempo real, com gerador de tom suave opcional (mutado por padrão), explorador do espectro eletromagnético e missões em 3 níveis.",
+        objetivos: [
+            "Relacionar frequência à altura (grave/agudo) e amplitude à intensidade (fraco/forte) de ondas sonoras no osciloscópio (BNCC EF09CI06 / EF09CI07).",
+            "Aplicar a equação fundamental da ondulatória v = λ · f com valores limpos identificando cristas, vales e comprimento de onda λ.",
+            "Classificar as faixas do espectro eletromagnético (rádio, micro-ondas, infravermelho, luz visível, UV, raios X e gama) e suas aplicações tecnológicas."
+        ],
+        tags: ["Ondulatória", "Som e Acústica", "Espectro Eletromagnético", "Osciloscópio", "Simulador"],
+        link: "./jogos/estudio-ondas-som/index.html",
+        imagem: "./assets/capa-estudio-ondas-som.svg"
     }
 ];

@@ -12,7 +12,7 @@ Projetado para funcionar tanto via **GitHub Pages (com suporte a PWA offline)** 
 - **100% Sem Dependências Externas:** zero CDNs externas, capas vetoriais em SVG leve (`~53 KB` no total) e Service Worker (`sw.js`) para cache offline.
 - **Compatível com Celulares e Tablets:** controles táteis, `Pointer Events` e escalonamento HiDPI (`devicePixelRatio`) nos simuladores em `<canvas>`.
 
-## Catálogo de Atividades (26 Módulos)
+## Catálogo de Atividades (30 Módulos)
 
 | # | Jogo / Simulador | Área | 1º Contato | Revisão | BNCC |
 |---|------------------|------|------------|---------|------|
@@ -42,6 +42,10 @@ Projetado para funcionar tanto via **GitHub Pages (com suporte a PWA offline)** 
 | 24 | [Mistério dos Sistemas Lineares](./jogos/sistemas-lineares-feira/index.html) | Matemática | 8º Ano EF | 9º Ano EF, 1º EM | EF08MA08 |
 | 25 | [Simulador da Conta de Luz](./jogos/simulador-conta-luz/index.html) | Física | 8º Ano EF | 9º Ano EF, 3º EM / ENEM | EF08CI01 / EF08CI04 |
 | 26 | [Montador de Circuitos (Série vs. Paralelo)](./jogos/montador-circuitos/index.html) | Física | 8º Ano EF | 9º Ano EF, 3º EM / ENEM | EF08CI02 |
+| 27 | [Missão Pitágoras & Tales](./jogos/missao-pitagoras-tales/index.html) | Matemática | 9º Ano EF | 1º Ano EM, 3º Ano EM / ENEM | EF09MA13 / EF09MA14 |
+| 28 | [Quebra-Cabeça dos Produtos Notáveis](./jogos/produtos-notaveis-areas/index.html) | Matemática | 9º Ano EF | 1º Ano EM, 3º Ano EM / ENEM | EF09MA09 |
+| 29 | [Pista dos Gráficos (MRU e MRUV)](./jogos/pista-graficos-mru-mruv/index.html) | Física | 9º Ano EF | 1º Ano EM, 3º Ano EM / ENEM | EF09CI01 |
+| 30 | [Estúdio de Ondas e Som](./jogos/estudio-ondas-som/index.html) | Física | 9º Ano EF | 2º Ano EM, 3º Ano EM / ENEM | EF09CI06 / EF09CI07 |
 
 ## Estrutura do Repositório
 
@@ -57,8 +61,8 @@ Projetado para funcionar tanto via **GitHub Pages (com suporte a PWA offline)** 
 │   └── jogos.js        # Catálogo pedagógico (CONFIG_HUB, ORDEM_TURMAS e jogos[])
 ├── shared/
 │   └── hub-bridge.js   # Ponte Hub <-> Jogos (tema e progresso/recordes no localStorage)
-├── assets/             # 26 capas padronizadas em SVG (640x340)
-└── jogos/              # 26 pastas autocontidas (cada uma com seu index.html)
+├── assets/             # 30 capas padronizadas em SVG (640x340)
+└── jogos/              # 30 pastas autocontidas (cada uma com seu index.html)
 ```
 
 ## Como Executar Localmente (Offline)
