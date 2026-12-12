@@ -12,7 +12,7 @@ Projetado para funcionar tanto via **GitHub Pages (com suporte a PWA offline)** 
 - **100% Sem Dependências Externas:** zero CDNs externas, capas vetoriais em SVG leve (`~53 KB` no total) e Service Worker (`sw.js`) para cache offline.
 - **Compatível com Celulares e Tablets:** controles táteis, `Pointer Events` e escalonamento HiDPI (`devicePixelRatio`) nos simuladores em `<canvas>`.
 
-## Catálogo de Atividades (15 Módulos)
+## Catálogo de Atividades (18 Módulos)
 
 | # | Jogo / Simulador | Área | 1º Contato | Revisão | BNCC |
 |---|------------------|------|------------|---------|------|
@@ -31,6 +31,9 @@ Projetado para funcionar tanto via **GitHub Pages (com suporte a PWA offline)** 
 | 13 | [Batalha Naval no 1º Quadrante](./jogos/batalha-naval-cartesiano/index.html) | Matemática | 5º Ano EF | 6º Ano EF | EF05MA14 / EF05MA15 |
 | 14 | [Fábrica de Plantas Baixas](./jogos/fabrica-plantas-baixas/index.html) | Matemática | 5º Ano EF | 6º, 7º Ano EF | EF05MA19 / EF05MA20 |
 | 15 | [Circuito da Lanterna](./jogos/circuito-lanterna/index.html) | Física | 5º Ano EF | 6º, 8º Ano EF | EF05CI01 / EF05CI02 |
+| 16 | [Mira a Laser de Ângulos](./jogos/mira-laser-angulos/index.html) | Matemática | 6º Ano EF | 7º, 8º Ano EF | EF06MA25 / EF06MA26 |
+| 17 | [Resgate na Reta Numérica](./jogos/resgate-reta-numerica/index.html) | Matemática | 6º Ano EF | 5º, 7º Ano EF | EF06MA07 / EF06MA08 |
+| 18 | [Afunda ou Flutua? (Densidade e Misturas)](./jogos/densidade-e-misturas/index.html) | Física | 6º Ano EF | 7º, 9º Ano EF | EF06CI01 / EF06CI03 |
 
 ## Estrutura do Repositório
 
@@ -46,8 +49,8 @@ Projetado para funcionar tanto via **GitHub Pages (com suporte a PWA offline)** 
 │   └── jogos.js        # Catálogo pedagógico (CONFIG_HUB, ORDEM_TURMAS e jogos[])
 ├── shared/
 │   └── hub-bridge.js   # Ponte Hub <-> Jogos (tema e progresso/recordes no localStorage)
-├── assets/             # 15 capas padronizadas em SVG (640x340)
-└── jogos/              # 15 pastas autocontidas (cada uma com seu index.html)
+├── assets/             # 18 capas padronizadas em SVG (640x340)
+└── jogos/              # 18 pastas autocontidas (cada uma com seu index.html)
 ```
 
 ## Como Executar Localmente (Offline)

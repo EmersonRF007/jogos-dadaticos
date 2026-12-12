@@ -339,5 +339,68 @@ const jogos = [
         tags: ["Eletricidade", "Condutores e Isolantes", "Circuito Elétrico", "Segurança Elétrica", "Laboratório"],
         link: "./jogos/circuito-lanterna/index.html",
         imagem: "./assets/capa-circuito-lanterna.svg"
+    },
+    {
+        id: 16,
+        slug: "mira-laser-angulos",
+        titulo: "Mira a Laser de Ângulos",
+        area: "Matemática",
+        turmaPrincipal: "6º Ano EF",
+        turmasRevisao: ["7º Ano EF", "8º Ano EF"],
+        bncc: "EF06MA25 / EF06MA26",
+        tempo: "8–12 min",
+        modo: "Transferidor Interativo (3 Níveis)",
+        status: "disponivel",
+        descricao: "Gire o emissor de laser sobre um transferidor interativo (0° a 180°) para atingir alvos com precisão, classificar ângulos (agudo, reto, obtuso ou raso) e resolver desafios com ângulos complementares e suplementares.",
+        objetivos: [
+            "Medir e ajustar aberturas angulares de 0° a 180° utilizando o transferidor interativo.",
+            "Classificar ângulos em agudo, reto, obtuso e raso associando a representação geométrica à medida em graus.",
+            "Determinar ângulos complementares (soma 90°) e suplementares (soma 180°) em desafios progressivos."
+        ],
+        tags: ["Ângulos", "Geometria", "Transferidor", "Complementares e Suplementares", "Simulador"],
+        link: "./jogos/mira-laser-angulos/index.html",
+        imagem: "./assets/capa-mira-laser-angulos.svg"
+    },
+    {
+        id: 17,
+        slug: "resgate-reta-numerica",
+        titulo: "Resgate na Reta Numérica",
+        area: "Matemática",
+        turmaPrincipal: "6º Ano EF",
+        turmasRevisao: ["5º Ano EF", "7º Ano EF"],
+        bncc: "EF06MA07 / EF06MA08",
+        tempo: "8–12 min",
+        modo: "Reta Numérica Interativa (3 Níveis)",
+        status: "disponivel",
+        descricao: "Arraste ou clique no ponto exato da reta numérica para resgatar marcadores de frações próprias, impróprias, números mistos e decimais equivalentes, com Dica Visual de subdivisão e explicação passo a passo.",
+        objetivos: [
+            "Associar frações próprias, frações impróprias, números mistos e números decimais equivalentes a pontos na reta numérica.",
+            "Comparar e ordenar pares de frações com denominadores diferentes sem grade auxiliar fixa.",
+            "Converter frações em decimais (e vice-versa) por meio de divisões exatas e subdivisões de intervalos."
+        ],
+        tags: ["Frações", "Reta Numérica", "Números Decimais", "Números Mistos", "Comparação de Frações"],
+        link: "./jogos/resgate-reta-numerica/index.html",
+        imagem: "./assets/capa-resgate-reta-numerica.svg"
+    },
+    {
+        id: 18,
+        slug: "densidade-e-misturas",
+        titulo: "Afunda ou Flutua? (Densidade e Misturas)",
+        area: "Física",
+        turmaPrincipal: "6º Ano EF",
+        turmasRevisao: ["7º Ano EF", "9º Ano EF"],
+        bncc: "EF06CI01 / EF06CI03",
+        tempo: "10–15 min",
+        modo: "Laboratório Visual (2 Modos)",
+        status: "disponivel",
+        descricao: "Laboratório interativo com dois modos: no Tanque de Densidade, analise massa e volume (d = m/V) de objetos em diferentes líquidos para prever se afundam ou flutuam; em Separação de Misturas, escolha os métodos adequados em 1 ou 2 etapas.",
+        objetivos: [
+            "Calcular e comparar densidades (d = m/V) de materiais do cotidiano em líquidos como óleo, água, água salgada e mel.",
+            "Distinguir misturas homogêneas e heterogêneas observando suas fases e propriedades físicas.",
+            "Selecionar métodos de separação adequados (filtração, decantação, imantação, evaporação e peneiração), inclusive em sequências de duas etapas."
+        ],
+        tags: ["Densidade", "Misturas", "Separação de Misturas", "Simulador", "Laboratório"],
+        link: "./jogos/densidade-e-misturas/index.html",
+        imagem: "./assets/capa-densidade-e-misturas.svg"
     }
 ];

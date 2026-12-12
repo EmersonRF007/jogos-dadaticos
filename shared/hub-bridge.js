@@ -26,7 +26,10 @@
         "bingo-porcentagem": 12,
         "batalha-naval-cartesiano": 13,
         "fabrica-plantas-baixas": 14,
-        "circuito-lanterna": 15
+        "circuito-lanterna": 15,
+        "mira-laser-angulos": 16,
+        "resgate-reta-numerica": 17,
+        "densidade-e-misturas": 18
     };
 
     function safeGet(key, fallback) {

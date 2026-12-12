@@ -3,7 +3,7 @@
 // IMPORTANTE: Ao atualizar qualquer jogo ou arquivo do Hub, incremente
 // CACHE_NAME (ex.: v1 -> v2) para que os dispositivos baixem a nova versão.
 // ============================================================================
-const CACHE_NAME = "jogos-didaticos-v4";
+const CACHE_NAME = "jogos-didaticos-v5";
 
 const PRECACHE_URLS = [
     "./",
@@ -17,6 +17,7 @@ const PRECACHE_URLS = [
     "./assets/capa-batalha-naval-cartesiano.svg",
     "./assets/capa-bingo-porcentagem.svg",
     "./assets/capa-circuito-lanterna.svg",
+    "./assets/capa-densidade-e-misturas.svg",
     "./assets/capa-fabrica-plantas-baixas.svg",
     "./assets/capa-fatoracao.svg",
     "./assets/capa-grafico-log.svg",
@@ -25,21 +26,26 @@ const PRECACHE_URLS = [
     "./assets/capa-log-existencia.svg",
     "./assets/capa-memoria-fracoes.svg",
     "./assets/capa-mercadinho.svg",
+    "./assets/capa-mira-laser-angulos.svg",
     "./assets/capa-mmc.svg",
     "./assets/capa-pratica-log.svg",
     "./assets/capa-problemas-lancamento.svg",
     "./assets/capa-problemas-newton.svg",
+    "./assets/capa-resgate-reta-numerica.svg",
+    "./jogos/batalha-naval-cartesiano/game.js",
     "./jogos/batalha-naval-cartesiano/index.html",
     "./jogos/batalha-naval-cartesiano/style.css",
-    "./jogos/batalha-naval-cartesiano/game.js",
     "./jogos/bingo-porcentagem/index.html",
+    "./jogos/circuito-lanterna/game.js",
     "./jogos/circuito-lanterna/index.html",
     "./jogos/circuito-lanterna/style.css",
-    "./jogos/circuito-lanterna/game.js",
     "./jogos/corrida-fatoracao/index.html",
+    "./jogos/densidade-e-misturas/game.js",
+    "./jogos/densidade-e-misturas/index.html",
+    "./jogos/densidade-e-misturas/style.css",
+    "./jogos/fabrica-plantas-baixas/game.js",
     "./jogos/fabrica-plantas-baixas/index.html",
     "./jogos/fabrica-plantas-baixas/style.css",
-    "./jogos/fabrica-plantas-baixas/game.js",
     "./jogos/grafico-logaritmo/index.html",
     "./jogos/jogo-mmc/index.html",
     "./jogos/lancamento-obliquo/index.html",
@@ -47,9 +53,15 @@ const PRECACHE_URLS = [
     "./jogos/log-existencia/index.html",
     "./jogos/memoria-fracoes/index.html",
     "./jogos/mercadinho-descontos/index.html",
+    "./jogos/mira-laser-angulos/game.js",
+    "./jogos/mira-laser-angulos/index.html",
+    "./jogos/mira-laser-angulos/style.css",
     "./jogos/pratica-logaritmos/index.html",
     "./jogos/problemas-lancamento/index.html",
-    "./jogos/problemas-newton/index.html"
+    "./jogos/problemas-newton/index.html",
+    "./jogos/resgate-reta-numerica/game.js",
+    "./jogos/resgate-reta-numerica/index.html",
+    "./jogos/resgate-reta-numerica/style.css"
 ];
 
 self.addEventListener("install", (event) => {
