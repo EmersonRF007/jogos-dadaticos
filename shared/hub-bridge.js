@@ -33,7 +33,11 @@
         "elevador-numeros-inteiros": 19,
         "balanca-equacoes-1grau": 20,
         "oficina-maquinas-simples": 21,
-        "casa-termica-calor": 22
+        "casa-termica-calor": 22,
+        "missao-notacao-cientifica": 23,
+        "sistemas-lineares-feira": 24,
+        "simulador-conta-luz": 25,
+        "montador-circuitos": 26
     };
 
     function safeGet(key, fallback) {

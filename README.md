@@ -12,7 +12,7 @@ Projetado para funcionar tanto via **GitHub Pages (com suporte a PWA offline)** 
 - **100% Sem Dependências Externas:** zero CDNs externas, capas vetoriais em SVG leve (`~53 KB` no total) e Service Worker (`sw.js`) para cache offline.
 - **Compatível com Celulares e Tablets:** controles táteis, `Pointer Events` e escalonamento HiDPI (`devicePixelRatio`) nos simuladores em `<canvas>`.
 
-## Catálogo de Atividades (22 Módulos)
+## Catálogo de Atividades (26 Módulos)
 
 | # | Jogo / Simulador | Área | 1º Contato | Revisão | BNCC |
 |---|------------------|------|------------|---------|------|
@@ -38,6 +38,10 @@ Projetado para funcionar tanto via **GitHub Pages (com suporte a PWA offline)** 
 | 20 | [Balança das Equações do 1º Grau](./jogos/balanca-equacoes-1grau/index.html) | Matemática | 7º Ano EF | 8º, 9º Ano EF | EF07MA18 |
 | 21 | [Oficina de Máquinas Simples](./jogos/oficina-maquinas-simples/index.html) | Física | 7º Ano EF | 8º Ano EF, 1º EM | EF07CI01 |
 | 22 | [Casa Térmica (Calor e Temperatura)](./jogos/casa-termica-calor/index.html) | Física | 7º Ano EF | 8º Ano EF, 2º EM | EF07CI02 / EF07CI03 |
+| 23 | [Missão Notação Científica](./jogos/missao-notacao-cientifica/index.html) | Matemática | 8º Ano EF | 9º Ano EF, 1º EM, 3º EM / ENEM | EF08MA01 |
+| 24 | [Mistério dos Sistemas Lineares](./jogos/sistemas-lineares-feira/index.html) | Matemática | 8º Ano EF | 9º Ano EF, 1º EM | EF08MA08 |
+| 25 | [Simulador da Conta de Luz](./jogos/simulador-conta-luz/index.html) | Física | 8º Ano EF | 9º Ano EF, 3º EM / ENEM | EF08CI01 / EF08CI04 |
+| 26 | [Montador de Circuitos (Série vs. Paralelo)](./jogos/montador-circuitos/index.html) | Física | 8º Ano EF | 9º Ano EF, 3º EM / ENEM | EF08CI02 |
 
 ## Estrutura do Repositório
 
@@ -53,8 +57,8 @@ Projetado para funcionar tanto via **GitHub Pages (com suporte a PWA offline)** 
 │   └── jogos.js        # Catálogo pedagógico (CONFIG_HUB, ORDEM_TURMAS e jogos[])
 ├── shared/
 │   └── hub-bridge.js   # Ponte Hub <-> Jogos (tema e progresso/recordes no localStorage)
-├── assets/             # 22 capas padronizadas em SVG (640x340)
-└── jogos/              # 22 pastas autocontidas (cada uma com seu index.html)
+├── assets/             # 26 capas padronizadas em SVG (640x340)
+└── jogos/              # 26 pastas autocontidas (cada uma com seu index.html)
 ```
 
 ## Como Executar Localmente (Offline)

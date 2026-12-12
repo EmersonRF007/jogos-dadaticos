@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" role="img" aria-label="Capa do jogo Montador de Circuitos Série vs. Paralelo">
+  <defs>
+    <linearGradient id="bg-cir" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070e1b"/>
+      <stop offset="100%" stop-color="#172038"/>
+    </linearGradient>
+    <radialGradient id="glow-hi" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fef08a" stop-opacity="0.95"/>
+      <stop offset="55%" stop-color="#facc15" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#facc15" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-lo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fde047" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#facc15" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Fundo -->
+  <rect width="640" height="340" fill="url(#bg-cir)"/>
+
+  <!-- Faixa superior y=0..56 livre para badges do Hub -->
+
+  <!-- Cartão Esquerdo: Circuito em SÉRIE (x=32..308, y=64..268) -->
+  <rect x="32" y="64" width="276" height="204" rx="14" fill="#0f172a" fill-opacity="0.94" stroke="#475569" stroke-width="1.8"/>
+  <text x="170" y="88" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#cbd5e1">EM SÉRIE (caminho único)</text>
+
+  <!-- Malha série -->
+  <rect x="64" y="122" width="212" height="104" rx="6" fill="none" stroke="#38bdf8" stroke-width="3"/>
+  <!-- Bateria esquerda -->
+  <rect x="52" y="154" width="24" height="40" rx="5" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8"/>
+  <text x="64" y="178" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" font-weight="900" fill="#facc15">12V</text>
+
+  <!-- 2 Lâmpadas com brilho menor (6V cada) -->
+  <circle cx="136" cy="122" r="24" fill="url(#glow-lo)"/>
+  <circle cx="136" cy="122" r="14" fill="#fef08a" fill-opacity="0.55" stroke="#facc15" stroke-width="2"/>
+  <text x="136" y="126" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="900" fill="#0f172a">L1</text>
+
+  <circle cx="218" cy="122" r="24" fill="url(#glow-lo)"/>
+  <circle cx="218" cy="122" r="14" fill="#fef08a" fill-opacity="0.55" stroke="#facc15" stroke-width="2"/>
+  <text x="218" y="126" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="900" fill="#0f172a">L2</text>
+
+  <text x="170" y="252" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#fca5a5">1 queimada → todas apagam</text>
+
+  <!-- Cartão Direito: Circuito em PARALELO (x=332..608, y=64..268) -->
+  <rect x="332" y="64" width="276" height="204" rx="14" fill="#0f172a" fill-opacity="0.94" stroke="#22c55e" stroke-width="1.8"/>
+  <text x="470" y="88" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#86efac">EM PARALELO (independente)</text>
+
+  <!-- Barramentos paralelo -->
+  <rect x="364" y="116" width="212" height="110" rx="6" fill="none" stroke="#38bdf8" stroke-width="3"/>
+  <line x1="408" y1="116" x2="408" y2="226" stroke="#38bdf8" stroke-width="3"/>
+  <line x1="408" y1="171" x2="576" y2="171" stroke="#38bdf8" stroke-width="3"/>
+
+  <!-- Bateria esquerda -->
+  <rect x="352" y="152" width="24" height="40" rx="5" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8"/>
+  <text x="364" y="176" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" font-weight="900" fill="#facc15">12V</text>
+
+  <!-- Lâmpada L1 acesa forte (100%) -->
+  <circle cx="512" cy="116" r="28" fill="url(#glow-hi)"/>
+  <circle cx="512" cy="116" r="14" fill="#fef08a" stroke="#facc15" stroke-width="2"/>
+  <text x="512" y="120" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="900" fill="#0f172a">L1</text>
+
+  <!-- Lâmpada L2 acesa forte (100%) -->
+  <circle cx="512" cy="171" r="28" fill="url(#glow-hi)"/>
+  <circle cx="512" cy="171" r="14" fill="#fef08a" stroke="#facc15" stroke-width="2"/>
+  <text x="512" y="175" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="900" fill="#0f172a">L2</text>
+
+  <text x="470" y="252" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#86efac">Brilho 100% • Ramos independentes ✓</text>
+
+  <!-- Barra inferior (y=282..320) -->
+  <rect x="28" y="282" width="584" height="38" rx="10" fill="#0f172a" fill-opacity="0.92" stroke="#334155" stroke-width="1.5"/>
+  <text x="320" y="306" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13.5" font-weight="700" fill="#e2e8f0">
+    Circuitos Elétricos  •  Série vs. Paralelo  •  Corrente &amp; Brilho (EF08CI02)
+  </text>
+</svg>

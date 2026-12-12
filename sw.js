@@ -3,7 +3,7 @@
 // IMPORTANTE: Ao atualizar qualquer jogo ou arquivo do Hub, incremente
 // CACHE_NAME (ex.: v1 -> v2) para que os dispositivos baixem a nova versão.
 // ============================================================================
-const CACHE_NAME = "jogos-didaticos-v9";
+const CACHE_NAME = "jogos-didaticos-v13";
 
 const PRECACHE_URLS = [
     "./",
@@ -30,12 +30,16 @@ const PRECACHE_URLS = [
     "./assets/capa-memoria-fracoes.svg",
     "./assets/capa-mercadinho.svg",
     "./assets/capa-mira-laser-angulos.svg",
+    "./assets/capa-missao-notacao-cientifica.svg",
     "./assets/capa-mmc.svg",
+    "./assets/capa-montador-circuitos.svg",
     "./assets/capa-oficina-maquinas-simples.svg",
     "./assets/capa-pratica-log.svg",
     "./assets/capa-problemas-lancamento.svg",
     "./assets/capa-problemas-newton.svg",
     "./assets/capa-resgate-reta-numerica.svg",
+    "./assets/capa-simulador-conta-luz.svg",
+    "./assets/capa-sistemas-lineares-feira.svg",
     "./jogos/balanca-equacoes-1grau/game.js",
     "./jogos/balanca-equacoes-1grau/index.html",
     "./jogos/balanca-equacoes-1grau/style.css",
@@ -69,6 +73,12 @@ const PRECACHE_URLS = [
     "./jogos/mira-laser-angulos/game.js",
     "./jogos/mira-laser-angulos/index.html",
     "./jogos/mira-laser-angulos/style.css",
+    "./jogos/missao-notacao-cientifica/game.js",
+    "./jogos/missao-notacao-cientifica/index.html",
+    "./jogos/missao-notacao-cientifica/style.css",
+    "./jogos/montador-circuitos/game.js",
+    "./jogos/montador-circuitos/index.html",
+    "./jogos/montador-circuitos/style.css",
     "./jogos/oficina-maquinas-simples/game.js",
     "./jogos/oficina-maquinas-simples/index.html",
     "./jogos/oficina-maquinas-simples/style.css",
@@ -77,7 +87,13 @@ const PRECACHE_URLS = [
     "./jogos/problemas-newton/index.html",
     "./jogos/resgate-reta-numerica/game.js",
     "./jogos/resgate-reta-numerica/index.html",
-    "./jogos/resgate-reta-numerica/style.css"
+    "./jogos/resgate-reta-numerica/style.css",
+    "./jogos/simulador-conta-luz/game.js",
+    "./jogos/simulador-conta-luz/index.html",
+    "./jogos/simulador-conta-luz/style.css",
+    "./jogos/sistemas-lineares-feira/game.js",
+    "./jogos/sistemas-lineares-feira/index.html",
+    "./jogos/sistemas-lineares-feira/style.css"
 ];
 
 self.addEventListener("install", (event) => {

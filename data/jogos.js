@@ -486,5 +486,89 @@ const jogos = [
         tags: ["Calor e Temperatura", "Propagação de Calor", "Equilíbrio Térmico", "Escalas Termométricas", "Isolantes e Condutores"],
         link: "./jogos/casa-termica-calor/index.html",
         imagem: "./assets/capa-casa-termica-calor.svg"
+    },
+    {
+        id: 23,
+        slug: "missao-notacao-cientifica",
+        titulo: "Missão Notação Científica",
+        area: "Matemática",
+        turmaPrincipal: "8º Ano EF",
+        turmasRevisao: ["9º Ano EF", "1º Ano EM", "3º Ano EM / ENEM"],
+        bncc: "EF08MA01",
+        tempo: "10–15 min",
+        modo: "Painel de Escalas & Desafios (3 Níveis)",
+        status: "disponivel",
+        descricao: "Explore um painel interativo de escalas (de átomos, vírus, bactérias e células até distâncias planetárias e astronômicas), mova a vírgula com animação visual para escrever números na forma a × 10ⁿ (1 ≤ a < 10), compare ordens de grandeza e resolva operações simples.",
+        objetivos: [
+            "Converter números muito grandes (expoente positivo) e decimais muito pequenos (expoente negativo) para notação científica a × 10ⁿ com 1 ≤ a < 10 (BNCC EF08MA01).",
+            "Relacionar visualmente o deslocamento da vírgula (esquerda → expoente positivo; direita → expoente negativo) à ordem de grandeza em escalas microscópicas e astronômicas.",
+            "Comparar ordens de grandeza (> / < / =) e resolver multiplicações e divisões simples em notação científica com normalização do resultado."
+        ],
+        tags: ["Notação Científica", "Potenciação", "Ordens de Grandeza", "Escalas", "Simulador"],
+        link: "./jogos/missao-notacao-cientifica/index.html",
+        imagem: "./assets/capa-missao-notacao-cientifica.svg"
+    },
+    {
+        id: 24,
+        slug: "sistemas-lineares-feira",
+        titulo: "Mistério dos Sistemas Lineares",
+        area: "Matemática",
+        turmaPrincipal: "8º Ano EF",
+        turmasRevisao: ["9º Ano EF", "1º Ano EM"],
+        bncc: "EF08MA08",
+        tempo: "10–15 min",
+        modo: "Sistemas 2×2 & Plano Cartesiano (3 Níveis)",
+        status: "disponivel",
+        descricao: "Resolva desafios contextualizados (combos de feira/lanchonete e problemas numéricos) com sistemas lineares 2×2 de soluções inteiras limpas, acompanhe as duas retas no plano cartesiano em Canvas HiDPI, marque o ponto de interseção (x, y) e consulte a Resolução Passo a Passo pelos métodos da adição e da substituição.",
+        objetivos: [
+            "Modelar e resolver sistemas lineares 2×2 de 1º grau com soluções inteiras por adição e por substituição (BNCC EF08MA08).",
+            "Interpretar geometricamente a solução (x, y) de um sistema como o ponto de interseção de duas retas no plano cartesiano.",
+            "Traduzir situações cotidianas de combos e preços em equações lineares simultâneas e verificar a consistência da resposta."
+        ],
+        tags: ["Sistemas Lineares", "Álgebra", "Plano Cartesiano", "Equações do 1º Grau", "Simulador"],
+        link: "./jogos/sistemas-lineares-feira/index.html",
+        imagem: "./assets/capa-sistemas-lineares-feira.svg"
+    },
+    {
+        id: 25,
+        slug: "simulador-conta-luz",
+        titulo: "Simulador da Conta de Luz",
+        area: "Física",
+        turmaPrincipal: "8º Ano EF",
+        turmasRevisao: ["9º Ano EF", "3º Ano EM / ENEM"],
+        bncc: "EF08CI01 / EF08CI04",
+        tempo: "10–15 min",
+        modo: "Simulador Residencial (2 Modos)",
+        status: "disponivel",
+        descricao: "Explore um painel residencial interativo com aparelhos reais (chuveiro 5500 W, ar-condicionado 1500 W, geladeira, ferro elétrico, TV, computador e lâmpadas LED vs. incandescentes), calcule E (kWh) = (P / 1000) · Δt com bandeiras tarifárias, acompanhe o gráfico de barras em tempo real e cumpra metas de economia sem desligar itens essenciais.",
+        objetivos: [
+            "Calcular o consumo de energia elétrica em kWh (E = (P / 1000) · Δt) e o custo mensal em reais sob diferentes bandeiras tarifárias (BNCC EF08CI04).",
+            "Identificar os maiores consumidores residenciais em um gráfico de barras em tempo real e comparar eficiência energética (LED vs. incandescente, Verão vs. Inverno, Inverter e Selo Procel A).",
+            "Propor estratégias práticas de uso consciente e economia de energia elétrica sem comprometer necessidades essenciais (BNCC EF08CI01)."
+        ],
+        tags: ["Consumo Elétrico", "Potência", "Energia (kWh)", "Eficiência Energética", "Simulador"],
+        link: "./jogos/simulador-conta-luz/index.html",
+        imagem: "./assets/capa-simulador-conta-luz.svg"
+    },
+    {
+        id: 26,
+        slug: "montador-circuitos",
+        titulo: "Montador de Circuitos (Série vs. Paralelo)",
+        area: "Física",
+        turmaPrincipal: "8º Ano EF",
+        turmasRevisao: ["9º Ano EF", "3º Ano EM / ENEM"],
+        bncc: "EF08CI02",
+        tempo: "10–15 min",
+        modo: "Bancada Interativa & Desafios (2 Modos)",
+        status: "disponivel",
+        descricao: "Conecte fonte (6 V ou 12 V), interruptores e lâmpadas em associação em série ou em paralelo numa bancada interativa em Canvas HiDPI, observe a corrente elétrica e o brilho real de cada lâmpada, teste o efeito de lâmpada queimada e cumpra desafios de instalação residencial independente.",
+        objetivos: [
+            "Diferenciar circuitos elétricos em série e em paralelo quanto ao caminho da corrente, divisão de tensão e brilho das lâmpadas (BNCC EF08CI02).",
+            "Observar na prática o efeito de uma lâmpada queimada: interrupção total no circuito em série versus funcionamento independente no circuito em paralelo.",
+            "Montar instalações residenciais com interruptores independentes por cômodo e comparar os dois tipos de associação."
+        ],
+        tags: ["Circuito Elétrico", "Série e Paralelo", "Eletricidade", "Corrente Elétrica", "Simulador"],
+        link: "./jogos/montador-circuitos/index.html",
+        imagem: "./assets/capa-montador-circuitos.svg"
     }
 ];

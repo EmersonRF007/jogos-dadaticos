@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" role="img" aria-label="Capa do jogo Mistério dos Sistemas Lineares">
+  <defs>
+    <linearGradient id="bg-sys" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#09101d"/>
+      <stop offset="100%" stop-color="#172038"/>
+    </linearGradient>
+    <linearGradient id="card-sys" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Fundo -->
+  <rect width="640" height="340" fill="url(#bg-sys)"/>
+
+  <!-- Faixa superior y=0..56 livre para badges do Hub -->
+
+  <!-- Cartão Esquerdo: Sistema 2x2 + Combos da Feira (x=32..300, y=64..268) -->
+  <rect x="32" y="64" width="268" height="204" rx="14" fill="url(#card-sys)" stroke="#334155" stroke-width="1.8"/>
+
+  <!-- Chave e Equações -->
+  <text x="58" y="132" font-family="system-ui, sans-serif" font-size="68" font-weight="300" fill="#64748b">{</text>
+  <circle cx="88" cy="100" r="5" fill="#38bdf8"/>
+  <text x="102" y="106" font-family="ui-monospace, monospace" font-size="19" font-weight="900" fill="#f8fafc">x + y = 7</text>
+
+  <circle cx="88" cy="136" r="5" fill="#f59e0b"/>
+  <text x="102" y="142" font-family="ui-monospace, monospace" font-size="19" font-weight="900" fill="#f8fafc">2x − y = 5</text>
+
+  <!-- Linha divisória -->
+  <line x1="52" y1="164" x2="280" y2="164" stroke="#334155" stroke-width="1.2" stroke-dasharray="4 4"/>
+
+  <!-- Cartões de resolução -->
+  <rect x="52" y="178" width="228" height="34" rx="8" fill="#082f49" stroke="#38bdf8" stroke-width="1.4"/>
+  <text x="166" y="200" text-anchor="middle" font-family="ui-monospace, monospace" font-size="14" font-weight="800" fill="#bae6fd">Adição: 3x = 12 → x = 4</text>
+
+  <rect x="52" y="222" width="228" height="32" rx="8" fill="#052e16" stroke="#22c55e" stroke-width="1.6"/>
+  <text x="166" y="243" text-anchor="middle" font-family="ui-monospace, monospace" font-size="14.5" font-weight="900" fill="#86efac">Solução: (4, 3) ✓</text>
+
+  <!-- Cartão Direito: Plano Cartesiano com Interseção (x=318..608, y=64..268) -->
+  <rect x="318" y="64" width="290" height="204" rx="14" fill="#070e1c" stroke="#334155" stroke-width="1.8"/>
+
+  <!-- Grade cartesiana -->
+  <g stroke="#334155" stroke-width="1" opacity="0.55">
+    <line x1="364" y1="80" x2="364" y2="246"/>
+    <line x1="406" y1="80" x2="406" y2="246"/>
+    <line x1="448" y1="80" x2="448" y2="246"/>
+    <line x1="490" y1="80" x2="490" y2="246"/>
+    <line x1="532" y1="80" x2="532" y2="246"/>
+    <line x1="574" y1="80" x2="574" y2="246"/>
+
+    <line x1="340" y1="100" x2="592" y2="100"/>
+    <line x1="340" y1="136" x2="592" y2="136"/>
+    <line x1="340" y1="172" x2="592" y2="172"/>
+    <line x1="340" y1="208" x2="592" y2="208"/>
+  </g>
+
+  <!-- Eixos X e Y -->
+  <line x1="364" y1="80" x2="364" y2="252" stroke="#94a3b8" stroke-width="2"/>
+  <line x1="336" y1="234" x2="592" y2="234" stroke="#94a3b8" stroke-width="2"/>
+  <text x="586" y="250" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#cbd5e1">x</text>
+  <text x="352" y="90" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#cbd5e1">y</text>
+
+  <!-- Reta I (ciano): x + y = 7 -->
+  <line x1="368" y1="90" x2="574" y2="244" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Reta II (âmbar): 2x - y = 5 -->
+  <line x1="432" y1="246" x2="536" y2="90" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Ponto de interseção (4, 3) em (490, 162) -->
+  <line x1="490" y1="162" x2="490" y2="234" stroke="#22c55e" stroke-width="1.6" stroke-dasharray="4 4"/>
+  <line x1="364" y1="162" x2="490" y2="162" stroke="#22c55e" stroke-width="1.6" stroke-dasharray="4 4"/>
+  <circle cx="490" cy="162" r="12" fill="#22c55e" fill-opacity="0.28"/>
+  <circle cx="490" cy="162" r="6" fill="#22c55e" stroke="#052e16" stroke-width="2"/>
+
+  <rect x="504" y="136" width="80" height="24" rx="6" fill="#052e16" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="544" y="152" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12.5" font-weight="900" fill="#86efac">(4, 3)</text>
+
+  <!-- Barra inferior (y=282..320) -->
+  <rect x="28" y="282" width="584" height="38" rx="10" fill="#0f172a" fill-opacity="0.92" stroke="#334155" stroke-width="1.5"/>
+  <text x="320" y="306" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13.5" font-weight="700" fill="#e2e8f0">
+    Sistemas Lineares 2×2  •  Interseção de Retas  •  Adição e Substituição (EF08MA08)
+  </text>
+</svg>

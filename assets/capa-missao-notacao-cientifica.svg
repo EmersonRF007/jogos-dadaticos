@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" role="img" aria-label="Capa do jogo Missão Notação Científica">
+  <defs>
+    <linearGradient id="bg-sci" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b0820"/>
+      <stop offset="50%" stop-color="#0b152c"/>
+      <stop offset="100%" stop-color="#072136"/>
+    </linearGradient>
+    <linearGradient id="ruler-sci" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#fb923c"/>
+      <stop offset="50%" stop-color="#94a3b8"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
+    </linearGradient>
+    <linearGradient id="card-glow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Fundo cósmico-atômico -->
+  <rect width="640" height="340" fill="url(#bg-sci)"/>
+
+  <!-- Estrelas sutis no fundo -->
+  <g fill="#e2e8f0" opacity="0.35">
+    <circle cx="52" cy="76" r="1.4"/>
+    <circle cx="118" cy="92" r="1.2"/>
+    <circle cx="540" cy="72" r="1.6"/>
+    <circle cx="595" cy="108" r="1.3"/>
+    <circle cx="486" cy="84" r="1.1"/>
+    <circle cx="88" cy="176" r="1.2"/>
+  </g>
+
+  <!-- Faixa superior y=0..56 livre para badges do Hub -->
+
+  <!-- Cartão Central: Animação do salto da vírgula (y=64..150) -->
+  <rect x="44" y="64" width="552" height="86" rx="14" fill="url(#card-glow)" stroke="#38bdf8" stroke-width="2"/>
+
+  <!-- Lado esquerdo do cartão: número grande com arcos -->
+  <text x="172" y="128" text-anchor="middle" font-family="ui-monospace, monospace" font-size="26" font-weight="900" fill="#f8fafc">3 8 4 0 0 0</text>
+  <!-- Arcos da vírgula andando para a esquerda (5 casas) -->
+  <g fill="none" stroke="#22d3ee" stroke-width="2.2" stroke-linecap="round">
+    <path d="M 254 102 Q 241 82 228 102"/>
+    <path d="M 228 102 Q 214 82 200 102"/>
+    <path d="M 200 102 Q 186 82 172 102"/>
+    <path d="M 172 102 Q 158 82 144 102"/>
+    <path d="M 144 102 Q 130 82 116 102"/>
+  </g>
+  <rect x="108" y="109" width="14" height="22" rx="4" fill="#22d3ee"/>
+  <text x="115" y="126" text-anchor="middle" font-family="ui-monospace, monospace" font-size="18" font-weight="900" fill="#06121f">,</text>
+  <text x="184" y="81" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" font-weight="800" fill="#67e8f9">← 5 casas (expoente +5)</text>
+
+  <!-- Seta de conversão -->
+  <text x="322" y="118" text-anchor="middle" font-family="ui-monospace, monospace" font-size="24" font-weight="900" fill="#94a3b8">=</text>
+
+  <!-- Resultado em notação científica -->
+  <rect x="356" y="82" width="218" height="50" rx="11" fill="#082f49" stroke="#22d3ee" stroke-width="2"/>
+  <text x="454" y="116" text-anchor="middle" font-family="ui-monospace, monospace" font-size="27" font-weight="900" fill="#f8fafc">3,84 × 10</text>
+  <text x="546" y="102" text-anchor="middle" font-family="ui-monospace, monospace" font-size="18" font-weight="900" fill="#38bdf8">5</text>
+
+  <!-- Painel de Escalas do Universo (y=166..268) -->
+  <rect x="44" y="166" width="552" height="102" rx="14" fill="#0f172a" fill-opacity="0.92" stroke="#334155" stroke-width="1.6"/>
+
+  <!-- Ícone Átomo (esquerda, 10^-10) -->
+  <g transform="translate(106, 204)">
+    <ellipse rx="18" ry="7" fill="none" stroke="#fb923c" stroke-width="1.8" transform="rotate(30)"/>
+    <ellipse rx="18" ry="7" fill="none" stroke="#fb923c" stroke-width="1.8" transform="rotate(-30)"/>
+    <circle r="4" fill="#fdba74"/>
+  </g>
+  <text x="106" y="232" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="800" fill="#fdba74">Átomo 10⁻¹⁰</text>
+
+  <!-- Ícone Célula (meio-esquerda, 10^-5) -->
+  <circle cx="242" cy="204" r="13" fill="#7c2d12" stroke="#fb923c" stroke-width="2"/>
+  <circle cx="242" cy="204" r="5" fill="#fdba74"/>
+  <text x="242" y="232" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="800" fill="#fdba74">Célula 10⁻⁵</text>
+
+  <!-- Ícone Terra (meio-direita, 10^7) -->
+  <circle cx="398" cy="204" r="14" fill="#0369a1" stroke="#38bdf8" stroke-width="2"/>
+  <path d="M 390 198 Q 398 194 404 202 Q 400 210 392 208 Z" fill="#4ade80"/>
+  <text x="398" y="232" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="800" fill="#67e8f9">Terra 10⁷</text>
+
+  <!-- Ícone Sol (direita, 10^11) -->
+  <circle cx="534" cy="204" r="14" fill="#f59e0b" stroke="#fde047" stroke-width="2"/>
+  <text x="534" y="232" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="800" fill="#67e8f9">Sol 10¹¹</text>
+
+  <!-- Régua logarítmica inferior dentro do painel -->
+  <line x1="76" y1="250" x2="564" y2="250" stroke="url(#ruler-sci)" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="106" cy="250" r="5" fill="#fb923c"/>
+  <circle cx="242" cy="250" r="5" fill="#fb923c"/>
+  <circle cx="320" cy="250" r="4.5" fill="#f8fafc"/>
+  <circle cx="398" cy="250" r="5" fill="#22d3ee"/>
+  <circle cx="534" cy="250" r="5" fill="#22d3ee"/>
+
+  <!-- Barra inferior (y=282..320) -->
+  <rect x="28" y="282" width="584" height="38" rx="10" fill="#0f172a" fill-opacity="0.92" stroke="#334155" stroke-width="1.5"/>
+  <text x="320" y="306" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13.5" font-weight="700" fill="#e2e8f0">
+    Notação Científica  •  a × 10ⁿ (1 ≤ a &lt; 10)  •  Escalas (EF08MA01)
+  </text>
+</svg>
