@@ -3,7 +3,7 @@
 // IMPORTANTE: Ao atualizar qualquer jogo ou arquivo do Hub, incremente
 // CACHE_NAME (ex.: v1 -> v2) para que os dispositivos baixem a nova versão.
 // ============================================================================
-const CACHE_NAME = "jogos-didaticos-v1";
+const CACHE_NAME = "jogos-didaticos-v4";
 
 const PRECACHE_URLS = [
     "./",
@@ -14,7 +14,10 @@ const PRECACHE_URLS = [
     "./manifest.json",
     "./data/jogos.js",
     "./shared/hub-bridge.js",
+    "./assets/capa-batalha-naval-cartesiano.svg",
     "./assets/capa-bingo-porcentagem.svg",
+    "./assets/capa-circuito-lanterna.svg",
+    "./assets/capa-fabrica-plantas-baixas.svg",
     "./assets/capa-fatoracao.svg",
     "./assets/capa-grafico-log.svg",
     "./assets/capa-lancamento-obliquo.svg",
@@ -26,8 +29,17 @@ const PRECACHE_URLS = [
     "./assets/capa-pratica-log.svg",
     "./assets/capa-problemas-lancamento.svg",
     "./assets/capa-problemas-newton.svg",
+    "./jogos/batalha-naval-cartesiano/index.html",
+    "./jogos/batalha-naval-cartesiano/style.css",
+    "./jogos/batalha-naval-cartesiano/game.js",
     "./jogos/bingo-porcentagem/index.html",
+    "./jogos/circuito-lanterna/index.html",
+    "./jogos/circuito-lanterna/style.css",
+    "./jogos/circuito-lanterna/game.js",
     "./jogos/corrida-fatoracao/index.html",
+    "./jogos/fabrica-plantas-baixas/index.html",
+    "./jogos/fabrica-plantas-baixas/style.css",
+    "./jogos/fabrica-plantas-baixas/game.js",
     "./jogos/grafico-logaritmo/index.html",
     "./jogos/jogo-mmc/index.html",
     "./jogos/lancamento-obliquo/index.html",

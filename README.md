@@ -9,10 +9,10 @@ Projetado para funcionar tanto via **GitHub Pages (com suporte a PWA offline)** 
 - **Filtros Pedagógicos:** busca sem acento, filtro por Área, Série de 1º Contato vs. Revisão/Aprofundamento, Tópicos e códigos BNCC.
 - **Links Compartilháveis por Turma:** os filtros são sincronizados na URL (ex.: `?turma=6º+Ano+EF`) com botão para copiar o link pronto para enviar aos alunos.
 - **Progresso e Recordes Locais:** integração via `shared/hub-bridge.js` usando `localStorage` para registrar rodadas concluídas e melhores pontuações sem necessidade de login.
-- **100% Sem Dependências Externas:** zero CDNs externas, capas vetoriais em SVG leve (`~38 KB` no total) e Service Worker (`sw.js`) para cache offline.
+- **100% Sem Dependências Externas:** zero CDNs externas, capas vetoriais em SVG leve (`~53 KB` no total) e Service Worker (`sw.js`) para cache offline.
 - **Compatível com Celulares e Tablets:** controles táteis, `Pointer Events` e escalonamento HiDPI (`devicePixelRatio`) nos simuladores em `<canvas>`.
 
-## Catálogo de Atividades (12 Módulos)
+## Catálogo de Atividades (15 Módulos)
 
 | # | Jogo / Simulador | Área | 1º Contato | Revisão | BNCC |
 |---|------------------|------|------------|---------|------|
@@ -28,6 +28,9 @@ Projetado para funcionar tanto via **GitHub Pages (com suporte a PWA offline)** 
 | 10 | [Memória das Frações e Porcentagens](./jogos/memoria-fracoes/index.html) | Matemática | 5º Ano EF | 6º, 7º Ano EF | EF05MA03 / EF05MA06 |
 | 11 | [Mercadinho dos Descontos](./jogos/mercadinho-descontos/index.html) | Matemática | 5º Ano EF | 6º Ano EF | EF05MA06 / EF05MA07 / EF05MA08 |
 | 12 | [Bingo das Frações e Porcentagens](./jogos/bingo-porcentagem/index.html) | Matemática | 5º Ano EF | 6º ao 9º Ano EF | EF05MA06 / EF06MA13 / EF07MA02 / EF09MA05 |
+| 13 | [Batalha Naval no 1º Quadrante](./jogos/batalha-naval-cartesiano/index.html) | Matemática | 5º Ano EF | 6º Ano EF | EF05MA14 / EF05MA15 |
+| 14 | [Fábrica de Plantas Baixas](./jogos/fabrica-plantas-baixas/index.html) | Matemática | 5º Ano EF | 6º, 7º Ano EF | EF05MA19 / EF05MA20 |
+| 15 | [Circuito da Lanterna](./jogos/circuito-lanterna/index.html) | Física | 5º Ano EF | 6º, 8º Ano EF | EF05CI01 / EF05CI02 |
 
 ## Estrutura do Repositório
 
@@ -43,8 +46,8 @@ Projetado para funcionar tanto via **GitHub Pages (com suporte a PWA offline)** 
 │   └── jogos.js        # Catálogo pedagógico (CONFIG_HUB, ORDEM_TURMAS e jogos[])
 ├── shared/
 │   └── hub-bridge.js   # Ponte Hub <-> Jogos (tema e progresso/recordes no localStorage)
-├── assets/             # 12 capas padronizadas em SVG (640x340)
-└── jogos/              # 12 pastas autocontidas (cada uma com seu index.html)
+├── assets/             # 15 capas padronizadas em SVG (640x340)
+└── jogos/              # 15 pastas autocontidas (cada uma com seu index.html)
 ```
 
 ## Como Executar Localmente (Offline)

@@ -276,5 +276,68 @@ const jogos = [
         tags: ["Porcentagem", "Frações", "Bingo", "Números Decimais", "Operações Fundamentais"],
         link: "./jogos/bingo-porcentagem/index.html",
         imagem: "./assets/capa-bingo-porcentagem.svg"
+    },
+    {
+        id: 13,
+        slug: "batalha-naval-cartesiano",
+        titulo: "Batalha Naval no 1º Quadrante",
+        area: "Matemática",
+        turmaPrincipal: "5º Ano EF",
+        turmasRevisao: ["6º Ano EF"],
+        bncc: "EF05MA14 / EF05MA15",
+        tempo: "8–15 min",
+        modo: "Plano Cartesiano (2 Modos)",
+        status: "disponivel",
+        descricao: "Localize navios posicionados proceduralmente no 1º quadrante do plano cartesiano alternando entre ler o par ordenado (x, y) de um alvo marcado e tocar no ponto exato correspondente à coordenada sorteada.",
+        objetivos: [
+            "Identificar e escrever pares ordenados (x, y) no 1º quadrante do plano cartesiano (BNCC EF05MA14 / EF05MA15).",
+            "Distinguir a ordem de leitura das coordenadas: primeiro o eixo X (horizontal) e depois o eixo Y (vertical).",
+            "Desenvolver agilidade espacial em grades 5×5, 8×8 e 10×10 com cronômetro e bônus de sequência."
+        ],
+        tags: ["Plano Cartesiano", "Par Ordenado", "Coordenadas", "Geometria", "1º Quadrante"],
+        link: "./jogos/batalha-naval-cartesiano/index.html",
+        imagem: "./assets/capa-batalha-naval-cartesiano.svg"
+    },
+    {
+        id: 14,
+        slug: "fabrica-plantas-baixas",
+        titulo: "Fábrica de Plantas Baixas",
+        area: "Matemática",
+        turmaPrincipal: "5º Ano EF",
+        turmasRevisao: ["6º Ano EF", "7º Ano EF"],
+        bncc: "EF05MA19 / EF05MA20",
+        tempo: "10–15 min",
+        modo: "Malha Quadriculada Interativa",
+        status: "disponivel",
+        descricao: "Pinte e construa retângulos e cômodos compostos em L numa malha quadriculada interativa para atender encomendas com metas exatas de Área (m²), Perímetro (m) e conversões entre cm e m.",
+        objetivos: [
+            "Compreender a diferença entre área (preenchimento interno em m²) e perímetro (contorno externo em m) na malha quadriculada (BNCC EF05MA20).",
+            "Investigar figuras retangulares de mesma área com perímetros diferentes e figuras compostas simples em formato de L.",
+            "Aplicar conversões diretas entre centímetros e metros (100 cm = 1 m) na resolução de encomendas (BNCC EF05MA19)."
+        ],
+        tags: ["Área e Perímetro", "Malha Quadriculada", "Geometria", "Medidas", "Conversão cm e m"],
+        link: "./jogos/fabrica-plantas-baixas/index.html",
+        imagem: "./assets/capa-fabrica-plantas-baixas.svg"
+    },
+    {
+        id: 15,
+        slug: "circuito-lanterna",
+        titulo: "Circuito da Lanterna",
+        area: "Física",
+        turmaPrincipal: "5º Ano EF",
+        turmasRevisao: ["6º Ano EF", "8º Ano EF"],
+        bncc: "EF05CI01 / EF05CI02",
+        tempo: "8–15 min",
+        modo: "Bancada Interativa & Missões",
+        status: "disponivel",
+        descricao: "Feche o circuito elétrico de uma lanterna com pilha, fios, interruptor e lâmpada, testando materiais do cotidiano na lacuna para distinguir condutores e isolantes elétricos e praticar segurança elétrica.",
+        objetivos: [
+            "Investigar na prática quais materiais do cotidiano conduzem ou isolam a corrente elétrica (BNCC EF05CI01).",
+            "Compreender a necessidade de um circuito fechado (pilha, fios, interruptor e condutor) para o funcionamento de uma lâmpada.",
+            "Relacionar materiais condutores e isolantes a cuidados essenciais de segurança elétrica no dia a dia."
+        ],
+        tags: ["Eletricidade", "Condutores e Isolantes", "Circuito Elétrico", "Segurança Elétrica", "Laboratório"],
+        link: "./jogos/circuito-lanterna/index.html",
+        imagem: "./assets/capa-circuito-lanterna.svg"
     }
 ];

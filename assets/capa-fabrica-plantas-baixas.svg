@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" role="img" aria-label="Capa da Fábrica de Plantas Baixas">
+  <defs>
+    <linearGradient id="bg-fpb" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#172554"/>
+    </linearGradient>
+    <linearGradient id="blueprint-fpb" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0c1e3a"/>
+      <stop offset="100%" stop-color="#081326"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="340" fill="url(#bg-fpb)"/>
+
+  <!-- Prancheta esquerda: Malha quadriculada com cômodo em L -->
+  <g transform="translate(28, 62)">
+    <rect x="0" y="0" width="352" height="210" rx="14" fill="url(#blueprint-fpb)" stroke="#334155" stroke-width="1.8"/>
+
+    <!-- Grade 8x5 (célula 34px) -->
+    <g stroke="#1e3a5f" stroke-width="1">
+      <line x1="40" y1="20" x2="40" y2="190"/>
+      <line x1="74" y1="20" x2="74" y2="190"/>
+      <line x1="108" y1="20" x2="108" y2="190"/>
+      <line x1="142" y1="20" x2="142" y2="190"/>
+      <line x1="176" y1="20" x2="176" y2="190"/>
+      <line x1="210" y1="20" x2="210" y2="190"/>
+      <line x1="244" y1="20" x2="244" y2="190"/>
+      <line x1="278" y1="20" x2="278" y2="190"/>
+      <line x1="312" y1="20" x2="312" y2="190"/>
+
+      <line x1="40" y1="20" x2="312" y2="20"/>
+      <line x1="40" y1="54" x2="312" y2="54"/>
+      <line x1="40" y1="88" x2="312" y2="88"/>
+      <line x1="40" y1="122" x2="312" y2="122"/>
+      <line x1="40" y1="156" x2="312" y2="156"/>
+      <line x1="40" y1="190" x2="312" y2="190"/>
+    </g>
+
+    <!-- Figura em L (preenchimento = Área 12 m², contorno = Perímetro 16 m) -->
+    <path d="M 74 54 L 176 54 L 176 122 L 244 122 L 244 156 L 74 156 Z"
+          fill="#38bdf8" fill-opacity="0.28" stroke="#fbbf24" stroke-width="3.6" stroke-linejoin="round"/>
+
+    <!-- Linhas internas sutis dos quadradinhos da figura -->
+    <g stroke="#7dd3fc" stroke-width="1" stroke-dasharray="3 3" opacity="0.65">
+      <line x1="108" y1="54" x2="108" y2="156"/>
+      <line x1="142" y1="54" x2="142" y2="156"/>
+      <line x1="176" y1="122" x2="176" y2="156"/>
+      <line x1="210" y1="122" x2="210" y2="156"/>
+      <line x1="74" y1="88" x2="176" y2="88"/>
+      <line x1="74" y1="122" x2="176" y2="122"/>
+    </g>
+
+    <!-- Cotas de medidas -->
+    <text x="125" y="44" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="800" fill="#fde68a">3 m</text>
+    <text x="58" y="109" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="800" fill="#fde68a">3 m</text>
+    <text x="159" y="176" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="800" fill="#fde68a">5 m (500 cm)</text>
+    <text x="125" y="110" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#e0f2fe">SALA EM L</text>
+  </g>
+
+  <!-- Painel direito: Área vs Perímetro -->
+  <g transform="translate(396, 62)">
+    <rect x="0" y="0" width="216" height="210" rx="14" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+    <text x="108" y="28" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="800" fill="#7dd3fc">PROJETO DA PLANTA</text>
+
+    <!-- Card Área -->
+    <g transform="translate(16, 42)">
+      <rect x="0" y="0" width="184" height="58" rx="10" fill="#082f49" stroke="#38bdf8" stroke-width="1.4"/>
+      <text x="14" y="22" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#7dd3fc">ÁREA (PREENCHIMENTO)</text>
+      <text x="14" y="47" font-family="ui-monospace, monospace" font-size="22" font-weight="800" fill="#ffffff">11 m²</text>
+    </g>
+
+    <!-- Card Perímetro -->
+    <g transform="translate(16, 110)">
+      <rect x="0" y="0" width="184" height="58" rx="10" fill="#451a03" stroke="#fbbf24" stroke-width="1.4"/>
+      <text x="14" y="22" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#fde68a">PERÍMETRO (CONTORNO)</text>
+      <text x="14" y="47" font-family="ui-monospace, monospace" font-size="22" font-weight="800" fill="#ffffff">16 m</text>
+    </g>
+
+    <!-- Conversão -->
+    <text x="108" y="194" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#cbd5e1">1 m = 100 cm</text>
+  </g>
+
+  <!-- Barra inferior -->
+  <rect x="28" y="282" width="584" height="38" rx="10" fill="#0f172a" fill-opacity="0.92" stroke="#334155" stroke-width="1.5"/>
+  <text x="320" y="306" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#e2e8f0">
+    5º Ano EF • Área (m²) • Perímetro (m / cm) • Retângulos &amp; Figuras em L
+  </text>
+</svg>

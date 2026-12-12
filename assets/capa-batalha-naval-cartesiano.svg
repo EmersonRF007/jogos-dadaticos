@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" role="img" aria-label="Capa da Batalha Naval no 1º Quadrante">
+  <defs>
+    <linearGradient id="bg-bn" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#0c2d48"/>
+    </linearGradient>
+    <linearGradient id="sea-bn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0b1f3a"/>
+      <stop offset="100%" stop-color="#081529"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="340" fill="url(#bg-bn)"/>
+
+  <!-- Painel esquerdo: Plano Cartesiano (1º Quadrante) -->
+  <g transform="translate(28, 62)">
+    <rect x="0" y="0" width="346" height="210" rx="14" fill="url(#sea-bn)" stroke="#334155" stroke-width="1.8"/>
+
+    <!-- Grade do 1º quadrante -->
+    <g stroke="#1e3a5f" stroke-width="1">
+      <line x1="54" y1="24" x2="54" y2="178"/>
+      <line x1="104" y1="24" x2="104" y2="178"/>
+      <line x1="154" y1="24" x2="154" y2="178"/>
+      <line x1="204" y1="24" x2="204" y2="178"/>
+      <line x1="254" y1="24" x2="254" y2="178"/>
+      <line x1="304" y1="24" x2="304" y2="178"/>
+
+      <line x1="54" y1="38" x2="316" y2="38"/>
+      <line x1="54" y1="73" x2="316" y2="73"/>
+      <line x1="54" y1="108" x2="316" y2="108"/>
+      <line x1="54" y1="143" x2="316" y2="143"/>
+      <line x1="54" y1="178" x2="316" y2="178"/>
+    </g>
+
+    <!-- Eixo Y (vertical) -->
+    <line x1="54" y1="184" x2="54" y2="18" stroke="#fbbf24" stroke-width="2.6"/>
+    <polygon points="54,12 49,22 59,22" fill="#fbbf24"/>
+    <text x="38" y="24" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#fbbf24">Y</text>
+
+    <!-- Eixo X (horizontal) -->
+    <line x1="48" y1="178" x2="322" y2="178" stroke="#38bdf8" stroke-width="2.6"/>
+    <polygon points="328,178 318,173 318,183" fill="#38bdf8"/>
+    <text x="320" y="198" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#38bdf8">X</text>
+
+    <!-- Números nos eixos -->
+    <g font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#94a3b8" text-anchor="middle">
+      <text x="44" y="193">0</text>
+      <text x="104" y="195" fill="#7dd3fc">1</text>
+      <text x="154" y="195" fill="#7dd3fc">2</text>
+      <text x="204" y="195" fill="#7dd3fc">3</text>
+      <text x="254" y="195" fill="#7dd3fc">4</text>
+      <text x="304" y="195" fill="#7dd3fc">5</text>
+
+      <text x="39" y="147" fill="#fde68a">1</text>
+      <text x="39" y="112" fill="#fde68a">2</text>
+      <text x="39" y="77" fill="#fde68a">3</text>
+      <text x="39" y="42" fill="#fde68a">4</text>
+    </g>
+
+    <!-- Barco horizontal em (2,1)-(4,1) -->
+    <rect x="142" y="131" width="124" height="24" rx="12" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+    <circle cx="154" cy="143" r="4.5" fill="#34d399"/>
+    <circle cx="204" cy="143" r="4.5" fill="#34d399"/>
+    <circle cx="254" cy="143" r="4.5" fill="#34d399"/>
+
+    <!-- Linhas tracejadas de projeção para o alvo (4, 3) -->
+    <line x1="254" y1="178" x2="254" y2="73" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5 4"/>
+    <line x1="54" y1="73" x2="254" y2="73" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5 4"/>
+
+    <!-- Alvo Radar em (4, 3) -->
+    <circle cx="254" cy="73" r="18" fill="#f43f5e" fill-opacity="0.18" stroke="#fb7185" stroke-width="1.8"/>
+    <circle cx="254" cy="73" r="9" fill="#f43f5e" stroke="#ffffff" stroke-width="2"/>
+    <line x1="254" y1="50" x2="254" y2="96" stroke="#fda4af" stroke-width="1.4"/>
+    <line x1="231" y1="73" x2="277" y2="73" stroke="#fda4af" stroke-width="1.4"/>
+  </g>
+
+  <!-- Painel direito: Coordenada e Regra Pedagógica -->
+  <g transform="translate(390, 62)">
+    <rect x="0" y="0" width="222" height="210" rx="14" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+    <text x="111" y="30" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="800" fill="#7dd3fc">ALVO DETECTADO</text>
+
+    <!-- Par ordenado grande -->
+    <rect x="24" y="44" width="174" height="58" rx="12" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+    <text x="111" y="84" text-anchor="middle" font-family="ui-monospace, monospace" font-size="34" font-weight="800">
+      <tspan fill="#e2e8f0">(</tspan><tspan fill="#38bdf8">4</tspan><tspan fill="#94a3b8">, </tspan><tspan fill="#fbbf24">3</tspan><tspan fill="#e2e8f0">)</tspan>
+    </text>
+
+    <!-- Legenda X e Y -->
+    <g transform="translate(18, 118)">
+      <rect x="0" y="0" width="186" height="34" rx="8" fill="#082f49" stroke="#38bdf8" stroke-width="1.2"/>
+      <text x="93" y="21" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#bae6fd">1º Eixo X (horizontal)</text>
+    </g>
+    <g transform="translate(18, 160)">
+      <rect x="0" y="0" width="186" height="34" rx="8" fill="#451a03" stroke="#fbbf24" stroke-width="1.2"/>
+      <text x="93" y="21" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#fde68a">2º Eixo Y (vertical)</text>
+    </g>
+  </g>
+
+  <!-- Barra inferior -->
+  <rect x="28" y="282" width="584" height="38" rx="10" fill="#0f172a" fill-opacity="0.92" stroke="#334155" stroke-width="1.5"/>
+  <text x="320" y="306" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#e2e8f0">
+    5º Ano EF • 1º Quadrante • Par Ordenado (x, y) • 5×5, 8×8 e 10×10
+  </text>
+</svg>

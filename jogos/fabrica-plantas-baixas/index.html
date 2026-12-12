@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fábrica de Plantas Baixas — Área e Perímetro (5º Ano EF)</title>
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="stylesheet" href="./style.css">
+  <script src="../../shared/hub-bridge.js"></script>
+</head>
+<body>
+  <div class="app">
+    <nav class="top-bar" aria-label="Navegação e controles rápidos">
+      <a href="../../index.html" class="home-link">← Voltar para Home</a>
+      <div class="top-actions">
+        <button id="btn-mute" type="button" class="btn-pill" aria-pressed="false" aria-label="Alternar som do jogo">
+          🔊 Som ligado
+        </button>
+        <button id="btn-live-counter" type="button" class="btn-pill btn-counter" aria-pressed="true" aria-label="Alternar contador em tempo real de área e perímetro">
+          👁️ Contador: Ligado
+        </button>
+        <button id="btn-help" type="button" class="btn-pill btn-help" aria-label="Abrir guia de área, perímetro e conversão">
+          💡 Área vs. Perímetro
+        </button>
+        <button id="btn-restart" type="button" class="btn-pill btn-restart" aria-label="Reiniciar rodada de encomendas">
+          ↻ Nova Rodada
+        </button>
+      </div>
+    </nav>
+
+    <header class="game-header">
+      <span class="grade-pill">5º Ano EF • BNCC EF05MA19 / EF05MA20</span>
+      <h1>Fábrica de Plantas Baixas</h1>
+      <p class="subtitle">
+        Construa cômodos na malha quadriculada respeitando a
+        <strong class="tag-area">Área (preenchimento em m²)</strong> e o
+        <strong class="tag-perim">Perímetro (contorno em m ou cm)</strong>.
+      </p>
+    </header>
+
+    <!-- Seleção de Nível -->
+    <section class="controls-bar" aria-label="Nível de dificuldade">
+      <div class="control-group">
+        <span class="control-label">Nível:</span>
+        <div class="segmented" role="group" aria-label="Escolha a dificuldade">
+          <button type="button" class="seg-btn active" data-level="facil">Fácil (Área em Retângulos)</button>
+          <button type="button" class="seg-btn" data-level="medio">Médio (Área + Perímetro)</button>
+          <button type="button" class="seg-btn" data-level="dificil">Difícil (Em L + cm ↔ m)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- HUD -->
+    <section class="hud-grid" aria-label="Placar da fábrica">
+      <div class="hud-card">
+        <span class="hud-label">Pontuação</span>
+        <strong id="hud-score" class="hud-value">0</strong>
+      </div>
+      <div class="hud-card">
+        <span class="hud-label">Encomendas</span>
+        <strong id="hud-progress" class="hud-value">1 / 6</strong>
+      </div>
+      <div class="hud-card">
+        <span class="hud-label">Acertos</span>
+        <strong id="hud-hits" class="hud-value">0</strong>
+      </div>
+      <div class="hud-card">
+        <span class="hud-label">Sequência</span>
+        <strong id="hud-streak" class="hud-value">0×</strong>
+      </div>
+    </section>
+
+    <!-- Área Principal -->
+    <main class="main-layout">
+      <section class="board-panel" aria-label="Prancheta quadriculada interativa">
+        <div class="board-toolbar">
+          <div class="tool-group" role="group" aria-label="Ferramenta de desenho">
+            <button id="tool-paint" type="button" class="tool-btn active" aria-pressed="true">🖌️ Pintar</button>
+            <button id="tool-erase" type="button" class="tool-btn" aria-pressed="false">🧽 Apagar</button>
+            <button id="tool-clear" type="button" class="tool-btn tool-clear">🗑️ Limpar</button>
+          </div>
+          <span class="scale-badge">Escala: 1 quadradinho = <strong>1 m × 1 m</strong> (100 cm)</span>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="blueprint-canvas" role="img" aria-label="Malha quadriculada interativa para desenhar plantas baixas"></canvas>
+        </div>
+
+        <div class="board-legend">
+          <span class="legend-item"><i class="swatch swatch-area"></i> Área = quadradinhos preenchidos (m²)</span>
+          <span class="legend-item"><i class="swatch swatch-perim"></i> Perímetro = contorno externo (m)</span>
+        </div>
+      </section>
+
+      <aside class="order-panel" aria-label="Encomenda atual e medidor">
+        <!-- Ficha de Encomenda -->
+        <div class="order-card">
+          <div class="order-top">
+            <span id="order-badge" class="order-badge">ENCOMENDA #1</span>
+            <span id="order-shape-pill" class="shape-pill">Formato: Retângulo</span>
+          </div>
+          <h2 id="order-room" class="order-room">Quarto de Estudos</h2>
+          <p id="order-desc" class="order-desc">
+            Pinte um retângulo na malha quadriculada atendendo exatamente às medidas abaixo:
+          </p>
+
+          <div class="targets-grid" id="targets-grid">
+            <div class="target-box target-area" id="req-area-box">
+              <span class="target-label">Meta de Área</span>
+              <strong id="req-area-val" class="target-val">12 m²</strong>
+            </div>
+            <div class="target-box target-perim" id="req-perim-box">
+              <span class="target-label">Meta de Perímetro</span>
+              <strong id="req-perim-val" class="target-val">14 m</strong>
+            </div>
+          </div>
+
+          <div id="conversion-note" class="conversion-note" hidden>
+            📏 Lembrete: <strong>1 m = 100 cm</strong> (divida os centímetros por 100 para achar em metros).
+          </div>
+
+          <!-- Medidor em Tempo Real (opcional) -->
+          <div class="live-meter" id="live-meter">
+            <div class="live-meter-header">
+              <span>Sua Planta Atual</span>
+              <span id="live-shape-tag" class="live-shape-tag">Vazia</span>
+            </div>
+            <div id="live-values" class="live-values">
+              <div class="live-pill live-pill-area">
+                <span>Área</span>
+                <strong id="live-area">0 m²</strong>
+              </div>
+              <div class="live-pill live-pill-perim">
+                <span>Perímetro</span>
+                <strong id="live-perim">0 m</strong>
+              </div>
+            </div>
+            <p id="live-hidden-msg" class="live-hidden-msg" hidden>
+              🔒 Contador ao vivo desligado — conte os quadradinhos (área) e as bordas (perímetro) mentalmente para ganhar <strong>+40 pts extras</strong>!
+            </p>
+          </div>
+
+          <div class="order-actions">
+            <button id="btn-submit" type="button" class="btn-primary">
+              ✅ Entregar Planta
+            </button>
+            <button id="btn-next-order" type="button" class="btn-next" hidden>
+              Próxima Encomenda →
+            </button>
+          </div>
+        </div>
+
+        <!-- Feedback Pedagógico (aria-live) -->
+        <div id="feedback-box" class="feedback-box" role="status" aria-live="polite">
+          <strong>Prancheta pronta!</strong>
+          <p>Clique ou arraste na malha para pintar os quadradinhos do cômodo. Toque em um quadradinho pintado para apagá-lo.</p>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Modal de Fim de Rodada -->
+  <div id="result-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div id="modal-emoji" class="modal-emoji" aria-hidden="true">🏗️</div>
+      <h2 id="modal-title">Todas as Encomendas Entregues!</h2>
+      <p id="modal-summary" class="modal-summary"></p>
+      <div class="modal-stats">
+        <div>
+          <span>Pontuação</span>
+          <strong id="modal-score">0</strong>
+        </div>
+        <div>
+          <span>Precisão</span>
+          <strong id="modal-accuracy">100%</strong>
+        </div>
+        <div>
+          <span>Maior Sequência</span>
+          <strong id="modal-best-streak">0×</strong>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button id="btn-play-again" type="button" class="btn-primary">Nova Rodada</button>
+        <button id="btn-next-level" type="button" class="btn-pill btn-restart">Subir de Nível →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Ajuda Pedagógica -->
+  <div id="help-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="help-title">
+    <div class="modal-card modal-card-help">
+      <h2 id="help-title">Diferença entre Área e Perímetro</h2>
+      <ul class="help-list">
+        <li><strong class="tag-area">Área (m²):</strong> é o <strong>preenchimento interno</strong> — conte quantos quadradinhos de 1 m × 1 m estão pintados dentro do cômodo.</li>
+        <li><strong class="tag-perim">Perímetro (m):</strong> é o <strong>contorno externo</strong> — conte quantos ladinhos de 1 m formam a parede de fora da figura.</li>
+        <li><strong>Mesma área, perímetros diferentes:</strong> um retângulo <strong>3 × 4</strong> e um <strong>2 × 6</strong> têm ambos <strong>12 m²</strong> de área, mas perímetros de <strong>14 m</strong> e <strong>16 m</strong>!</li>
+        <li><strong>Figura em L:</strong> é formada por dois retângulos unidos formando um único canto interno (como a letra L).</li>
+        <li><strong>Conversão cm ↔ m:</strong> cada <strong>100 cm</strong> equivalem a <strong>1 m</strong> (ex.: 1600 cm = 16 m).</li>
+      </ul>
+      <div class="modal-actions">
+        <button id="btn-close-help" type="button" class="btn-primary">Entendi!</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./game.js"></script>
+</body>
+</html>

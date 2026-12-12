@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Circuito da Lanterna — Condutores e Isolantes (5º Ano EF)</title>
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="stylesheet" href="./style.css">
+  <script src="../../shared/hub-bridge.js"></script>
+</head>
+<body>
+  <div class="app">
+    <nav class="top-bar" aria-label="Navegação e controles rápidos">
+      <a href="../../index.html" class="home-link">← Voltar para Home</a>
+      <div class="top-actions">
+        <button id="btn-mute" type="button" class="btn-pill" aria-pressed="false" aria-label="Alternar som do jogo">
+          🔊 Som ligado
+        </button>
+        <button id="btn-help" type="button" class="btn-pill btn-help" aria-label="Ver guia sobre condutores, isolantes e segurança elétrica">
+          💡 Guia Elétrico
+        </button>
+        <button id="btn-reset" type="button" class="btn-pill btn-restart" aria-label="Reiniciar bancada ou missões">
+          ↻ Reiniciar
+        </button>
+      </div>
+    </nav>
+
+    <header class="game-header">
+      <span class="grade-pill">5º Ano EF • Física • BNCC EF05CI01 / EF05CI02</span>
+      <h1>Circuito da Lanterna</h1>
+      <p class="subtitle">
+        Feche o interruptor e encaixe materiais do cotidiano na lacuna para descobrir quais são
+        <strong class="tag-cond">condutores</strong> e quais são <strong class="tag-iso">isolantes elétricos</strong>.
+      </p>
+    </header>
+
+    <!-- Seletor de Modos -->
+    <section class="controls-bar" aria-label="Escolha o modo de jogo">
+      <div class="control-group">
+        <span class="control-label">Modo:</span>
+        <div class="segmented" role="group" aria-label="Modos do Circuito da Lanterna">
+          <button type="button" class="seg-btn active" data-mode="lab">1. Laboratório Livre</button>
+          <button type="button" class="seg-btn" data-mode="missoes">2. Missões Desafio</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- HUD -->
+    <section class="hud-grid" aria-label="Status da bancada">
+      <div class="hud-card">
+        <span class="hud-label">Lâmpada</span>
+        <strong id="hud-lamp" class="hud-value">Apagada</strong>
+      </div>
+      <div class="hud-card">
+        <span class="hud-label">Interruptor</span>
+        <strong id="hud-switch" class="hud-value">Aberto</strong>
+      </div>
+      <div class="hud-card">
+        <span class="hud-label" id="hud-stat3-label">Testados</span>
+        <strong id="hud-stat3-val" class="hud-value">0 / 7</strong>
+      </div>
+      <div class="hud-card">
+        <span class="hud-label">Pontuação</span>
+        <strong id="hud-score" class="hud-value">0</strong>
+      </div>
+    </section>
+
+    <!-- Bancada + Painel Lateral -->
+    <main class="main-layout">
+      <section class="bench-panel" aria-label="Bancada do circuito elétrico">
+        <div class="bench-toolbar">
+          <button id="btn-switch" type="button" class="btn-switch" aria-pressed="false">
+            🔘 Interruptor: ABERTO (clique para fechar)
+          </button>
+          <button id="btn-clear-slot" type="button" class="btn-clear-slot">
+            ⏏️ Retirar material
+          </button>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="circuit-canvas" role="img" aria-label="Bancada interativa com pilha, fios, interruptor, lacuna de teste e lâmpada"></canvas>
+        </div>
+
+        <!-- Bandeja de Materiais (arrastar ou tocar) -->
+        <div class="tray-section">
+          <div class="tray-header">
+            <span>Materiais do Cotidiano</span>
+            <small>Arraste até a lacuna ou toque para encaixar</small>
+          </div>
+          <div id="materials-tray" class="materials-tray" role="group" aria-label="Materiais para testar na lacuna"></div>
+        </div>
+      </section>
+
+      <aside class="side-panel" aria-label="Explicação e missões">
+        <!-- Painel do Modo 1: Laboratório -->
+        <div id="lab-card" class="side-card">
+          <div class="card-badge">MODO 1 • LABORATÓRIO LIVRE</div>
+          <h2>Caderno de Descobertas</h2>
+          <p class="card-desc">
+            Feche o interruptor e teste os 7 materiais na lacuna para observar o fluxo de elétrons e o brilho da lâmpada.
+          </p>
+          <div class="notebook-cols">
+            <div class="nb-box nb-cond">
+              <h3>⚡ Condutores</h3>
+              <ul id="nb-cond-list" class="nb-list">
+                <li class="nb-empty">Nenhum testado ainda</li>
+              </ul>
+            </div>
+            <div class="nb-box nb-iso">
+              <h3>🛡️ Isolantes</h3>
+              <ul id="nb-iso-list" class="nb-list">
+                <li class="nb-empty">Nenhum testado ainda</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Painel do Modo 2: Missões Desafio -->
+        <div id="mission-card" class="side-card" hidden>
+          <div class="mission-top">
+            <span id="mission-badge" class="card-badge">MISSÃO 1 / 9</span>
+            <span id="mission-type-pill" class="type-pill">Classificação</span>
+          </div>
+          <h2 id="mission-title">Teste e classifique o material</h2>
+          <p id="mission-desc" class="card-desc"></p>
+
+          <!-- Botões de ação da missão (Classificação, Conserto ou Quiz) -->
+          <div id="mission-actions" class="mission-actions"></div>
+
+          <button id="btn-next-mission" type="button" class="btn-next" hidden>
+            Próxima Missão →
+          </button>
+        </div>
+
+        <!-- Feedback Pedagógico (aria-live) -->
+        <div id="feedback-box" class="feedback-box" role="status" aria-live="polite">
+          <strong>Bancada pronta!</strong>
+          <p>Toque ou arraste um material para a lacuna entre as garras e feche o interruptor para testar a passagem de corrente elétrica.</p>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Elemento flutuante durante o arraste por toque/mouse -->
+  <div id="drag-ghost" class="drag-ghost" hidden aria-hidden="true"></div>
+
+  <!-- Modal de Fim das Missões -->
+  <div id="result-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-emoji" aria-hidden="true">💡</div>
+      <h2 id="modal-title">Missões Concluídas!</h2>
+      <p id="modal-summary" class="modal-summary"></p>
+      <div class="modal-stats">
+        <div>
+          <span>Pontuação</span>
+          <strong id="modal-score">0</strong>
+        </div>
+        <div>
+          <span>Acertos</span>
+          <strong id="modal-hits">0 / 9</strong>
+        </div>
+        <div>
+          <span>Precisão</span>
+          <strong id="modal-accuracy">100%</strong>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button id="btn-play-again" type="button" class="btn-primary">Jogar Missões Novamente</button>
+        <button id="btn-go-lab" type="button" class="btn-pill btn-restart">Ir ao Laboratório</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Guia Elétrico -->
+  <div id="help-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="help-title">
+    <div class="modal-card modal-card-help">
+      <h2 id="help-title">Condutores, Isolantes e Segurança Elétrica</h2>
+      <ul class="help-list">
+        <li><strong>Circuito fechado:</strong> a lâmpada só acende quando existe um caminho contínuo da pilha, passando pelo interruptor fechado, pelo material condutor e voltando à pilha.</li>
+        <li><strong class="tag-cond">Condutores elétricos:</strong> deixam a corrente elétrica passar (cobre, aço do clipe, papel alumínio e grafite). O grafite conduz com mais resistência, gerando brilho moderado.</li>
+        <li><strong class="tag-iso">Isolantes elétricos:</strong> bloqueiam a passagem da corrente (borracha, plástico e madeira seca) — por isso revestem fios, tomadas e ferramentas!</li>
+        <li><strong>Segurança:</strong> pilhas comuns (1,5 V) são seguras para experimentos didáticos, mas tomadas residenciais (127 V / 220 V) oferecem risco grave de choque. Nunca mexa em tomadas com objetos metálicos ou mãos molhadas.</li>
+      </ul>
+      <div class="modal-actions">
+        <button id="btn-close-help" type="button" class="btn-primary">Entendi!</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./game.js"></script>
+</body>
+</html>

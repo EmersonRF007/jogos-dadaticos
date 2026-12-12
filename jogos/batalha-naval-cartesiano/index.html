@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Batalha Naval no 1º Quadrante — Plano Cartesiano (5º Ano EF)</title>
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="stylesheet" href="./style.css">
+  <script src="../../shared/hub-bridge.js"></script>
+</head>
+<body>
+  <div class="app">
+    <nav class="top-bar" aria-label="Navegação e controles rápidos">
+      <a href="../../index.html" class="home-link">← Voltar para Home</a>
+      <div class="top-actions">
+        <button id="btn-mute" type="button" class="btn-pill" aria-pressed="false" aria-label="Alternar som do jogo">
+          🔊 Som ligado
+        </button>
+        <button id="btn-help" type="button" class="btn-pill btn-help" aria-label="Mostrar dica de leitura do par ordenado">
+          💡 Regra (x, y)
+        </button>
+        <button id="btn-restart" type="button" class="btn-pill btn-restart" aria-label="Iniciar nova frota">
+          ↻ Nova Frota
+        </button>
+      </div>
+    </nav>
+
+    <header class="game-header">
+      <span class="grade-pill">5º Ano EF • BNCC EF05MA14 / EF05MA15</span>
+      <h1>Batalha Naval no 1º Quadrante</h1>
+      <p class="subtitle">
+        Localize navios no plano cartesiano lendo e marcando pares ordenados
+        <strong class="tag-x">X (horizontal)</strong> e <strong class="tag-y">Y (vertical)</strong>.
+      </p>
+    </header>
+
+    <!-- Barra de Nível e Modo -->
+    <section class="controls-bar" aria-label="Configurações da missão">
+      <div class="control-group">
+        <span class="control-label">Nível:</span>
+        <div class="segmented" role="group" aria-label="Escolha a dificuldade">
+          <button type="button" class="seg-btn active" data-level="facil">Fácil (5×5)</button>
+          <button type="button" class="seg-btn" data-level="medio">Médio (8×8)</button>
+          <button type="button" class="seg-btn" data-level="dificil">Difícil (10×10 ⏱)</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <span class="control-label">Modo:</span>
+        <div class="segmented" role="group" aria-label="Escolha o modo de jogo">
+          <button type="button" class="seg-btn active" data-mode="ler">1. Ler (x, y)</button>
+          <button type="button" class="seg-btn" data-mode="marcar">2. Marcar no Plano</button>
+          <button type="button" class="seg-btn" data-mode="alternado">Alternado (1 ↔ 2)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- HUD de Estatísticas -->
+    <section class="hud-grid" aria-label="Placar da partida">
+      <div class="hud-card">
+        <span class="hud-label">Pontuação</span>
+        <strong id="hud-score" class="hud-value">0</strong>
+      </div>
+      <div class="hud-card">
+        <span class="hud-label">Alvos</span>
+        <strong id="hud-targets" class="hud-value">0 / 6</strong>
+      </div>
+      <div class="hud-card">
+        <span class="hud-label">Navios</span>
+        <strong id="hud-ships" class="hud-value">0 / 3</strong>
+      </div>
+      <div class="hud-card">
+        <span class="hud-label">Sequência</span>
+        <strong id="hud-streak" class="hud-value">0×</strong>
+      </div>
+      <div class="hud-card" id="hud-timer-card" hidden>
+        <span class="hud-label">Tempo</span>
+        <strong id="hud-timer" class="hud-value">02:30</strong>
+      </div>
+    </section>
+
+    <!-- Área Principal: Canvas + Painel de Comando -->
+    <main class="main-layout">
+      <section class="board-panel" aria-label="Tabuleiro do plano cartesiano">
+        <div class="canvas-wrap">
+          <canvas id="cartesian-canvas" role="img" aria-label="Plano cartesiano do primeiro quadrante com navios e grade interativa"></canvas>
+        </div>
+        <div class="board-legend">
+          <span class="legend-item"><i class="dot dot-x"></i> Eixo X (horizontal)</span>
+          <span class="legend-item"><i class="dot dot-y"></i> Eixo Y (vertical)</span>
+          <span class="legend-item"><i class="dot dot-hit"></i> Acerto</span>
+          <span class="legend-item"><i class="dot dot-target"></i> Alvo do Radar</span>
+        </div>
+      </section>
+
+      <aside class="command-panel" aria-label="Painel de missão e controles">
+        <!-- Cartão de Missão Atual -->
+        <div class="mission-card" id="mission-card">
+          <div class="mission-badge" id="mission-mode-badge">MODO 1 • LER PAR ORDENADO</div>
+          <h2 id="mission-title" class="mission-title">Qual é o par ordenado do alvo?</h2>
+          <p id="mission-prompt" class="mission-prompt">
+            Observe o ponto vermelho pulsante no plano e informe <strong>(x, y)</strong>.
+          </p>
+
+          <!-- Display grande de coordenada (usado no Modo 2) -->
+          <div id="target-coord-box" class="target-coord-box" hidden>
+            <span class="coord-paren">(</span><span id="target-x-val" class="coord-x">3</span><span class="coord-comma">, </span><span id="target-y-val" class="coord-y">4</span><span class="coord-paren">)</span>
+          </div>
+
+          <!-- Controles do Modo 1 (digitar ou selecionar) -->
+          <form id="coord-form" class="coord-form" novalidate>
+            <div class="coord-inputs">
+              <label class="axis-input axis-x">
+                <span>Eixo X <small>(horizontal)</small></span>
+                <input id="input-x" type="number" inputmode="numeric" min="0" max="10" step="1" placeholder="x" autocomplete="off" aria-label="Valor da coordenada X horizontal">
+              </label>
+              <span class="comma-sep" aria-hidden="true">,</span>
+              <label class="axis-input axis-y">
+                <span>Eixo Y <small>(vertical)</small></span>
+                <input id="input-y" type="number" inputmode="numeric" min="0" max="10" step="1" placeholder="y" autocomplete="off" aria-label="Valor da coordenada Y vertical">
+              </label>
+            </div>
+
+            <!-- Teclado tátil rápido para mobile/tablet -->
+            <div class="touch-pad" aria-label="Seleção rápida por toque">
+              <div class="pad-row">
+                <span class="pad-label pad-label-x">X:</span>
+                <div id="pad-x" class="pad-buttons" role="group" aria-label="Botões de escolha para X"></div>
+              </div>
+              <div class="pad-row">
+                <span class="pad-label pad-label-y">Y:</span>
+                <div id="pad-y" class="pad-buttons" role="group" aria-label="Botões de escolha para Y"></div>
+              </div>
+            </div>
+
+            <button id="btn-fire" type="submit" class="btn-primary">
+              🎯 Disparar em (x, y)
+            </button>
+          </form>
+
+          <!-- Instrução interativa do Modo 2 -->
+          <div id="mode2-helper" class="mode2-helper" hidden>
+            <p class="helper-hint">
+              Toque ou clique exatamente no cruzamento das linhas da coordenada sorteada no plano ao lado.
+            </p>
+            <div class="hover-readout" id="hover-readout">
+              Mira atual: <strong>passe o cursor ou toque no plano</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Feedback Pedagógico (aria-live) -->
+        <div id="feedback-box" class="feedback-box" role="status" aria-live="polite">
+          <strong>Pronto para zarpar!</strong>
+          <p>Lembre-se sempre: primeiro o <strong>eixo X (horizontal)</strong>, depois o <strong>eixo Y (vertical)</strong>.</p>
+        </div>
+
+        <!-- Estado da Frota -->
+        <div class="fleet-card" aria-label="Navios da missão">
+          <div class="fleet-header">
+            <span>Frota Inimiga</span>
+            <span id="fleet-bonus-pill" class="bonus-pill" hidden>Bônus de sequência ativo!</span>
+          </div>
+          <ul id="fleet-list" class="fleet-list"></ul>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Modal de Vitória / Fim de Tempo -->
+  <div id="result-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div id="modal-emoji" class="modal-emoji" aria-hidden="true">🏆</div>
+      <h2 id="modal-title">Frota Localizada!</h2>
+      <p id="modal-summary" class="modal-summary"></p>
+      <div class="modal-stats">
+        <div>
+          <span>Pontuação</span>
+          <strong id="modal-score">0</strong>
+        </div>
+        <div>
+          <span>Precisão</span>
+          <strong id="modal-accuracy">100%</strong>
+        </div>
+        <div>
+          <span>Maior Sequência</span>
+          <strong id="modal-best-streak">0×</strong>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button id="btn-play-again" type="button" class="btn-primary">Jogar Novamente</button>
+        <button id="btn-next-level" type="button" class="btn-pill btn-restart">Subir de Nível →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Rápido da Regra (x, y) -->
+  <div id="help-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="help-title">
+    <div class="modal-card modal-card-help">
+      <h2 id="help-title">Como ler e marcar o par ordenado (x, y)</h2>
+      <ol class="help-steps">
+        <li>Comece sempre pela origem <strong>(0, 0)</strong>, no canto inferior esquerdo.</li>
+        <li>Ande primeiro na <strong>horizontal (eixo X, em azul)</strong> para a direita até o primeiro número.</li>
+        <li>Depois suba na <strong>vertical (eixo Y, em dourado)</strong> até o segundo número.</li>
+        <li>O cruzamento dessas duas linhas é o ponto exato <strong>(x, y)</strong>!</li>
+      </ol>
+      <p class="help-example">
+        Exemplo: em <strong>(4, 2)</strong>, avançamos <strong>4</strong> na horizontal (X) e subimos <strong>2</strong> na vertical (Y). Note que <strong>(4, 2)</strong> é diferente de <strong>(2, 4)</strong>!
+      </p>
+      <div class="modal-actions">
+        <button id="btn-close-help" type="button" class="btn-primary">Entendi!</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./game.js"></script>
+</body>
+</html>

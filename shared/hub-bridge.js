@@ -23,7 +23,10 @@
         "problemas-newton": 9,
         "memoria-fracoes": 10,
         "mercadinho-descontos": 11,
-        "bingo-porcentagem": 12
+        "bingo-porcentagem": 12,
+        "batalha-naval-cartesiano": 13,
+        "fabrica-plantas-baixas": 14,
+        "circuito-lanterna": 15
     };
 
     function safeGet(key, fallback) {
